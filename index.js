@@ -103,6 +103,34 @@ function getRandomNum() {
     console.log(randomNum);
 };
 
+function getChecked() {
+    const myCheckBox = document.getElementById("myCheckBox");
+
+    const masterCardBtn = document.getElementById("masterCardBtn");
+    const payPalBtn = document.getElementById("payPalBtn");
+    const visaBtn = document.getElementById("visaBtn");
+    const mySubmit = document.getElementById("mySubmit");
+
+    const subResult = document.getElementById("subResult");
+    const paymentResult = document.getElementById("paymentResult");
+
+    mySubmit.onclick = function () {
+        if (myCheckBox.checked) {
+            subResult.textContent = "You are subscribed!"
+        } else {
+            subResult.textContent = "You are not subscribed."
+        }
+
+        if (masterCardBtn.checked) {
+            paymentResult.textContent = "You are paying with MasterCard!"
+        } else if (payPalBtn.checked) {
+            paymentResult.textContent = "You are paying with PayPal!"
+        } else if (visaBtn.checked) {
+            paymentResult.textContent = "You are paying with Visa!"
+        }
+    };
+}
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -111,3 +139,4 @@ checkType();
 constantsCheck();
 myCounter();
 getRandomNum();
+getChecked();
