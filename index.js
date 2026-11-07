@@ -13,7 +13,7 @@ function myGPA() {
 };
 
 function myPrompt() {
-    let prompt_ = window.prompt("What's on your mind?");
+    let prompt_ = window.prompt("What's on your mind ? ");
     document.getElementById("mySpan").textContent = prompt_;
 
     console.log(prompt_);
@@ -133,15 +133,15 @@ function getChecked() {
 
 function mapArr() {
     const usersArr = [
-        { id: 0, name: 'Bob', age: 28, status: true },
-        { id: 1, name: 'Joe', age: 19, status: false },
-        { id: 2, name: 'Bill', age: 37, status: true },
-        { id: 3, name: 'Ellie', age: 46, status: false }];
+        { id: 0, name: "Bob", age: 28, status: true },
+        { id: 1, name: "Joe", age: 19, status: false },
+        { id: 2, name: "Bill", age: 37, status: true },
+        { id: 3, name: "Ellie", age: 46, status: false }];
     function addNewUser(newUser) {
         usersArr.push(newUser)
         console.log(usersArr)
     };
-    addNewUser({ id: 4, name: 'Moroe', age: 55, status: true });
+    addNewUser({ id: 4, name: "Moroe", age: 55, status: true });
     function getUsers(user) {
         return [user.id, user.name, user.age, user.status];
     };
@@ -149,30 +149,51 @@ function mapArr() {
 };
 
 function stringParams() {
-    let userName = ' Venedictus ';
-    let leftSpace = ' leftSpace'
-    let lrightSpace = 'rightSpace '
-    let someLargeWord = 'LOHANTAELEMALOCCA'
-    let repeatMe = '*_repeat_me_*'
-    let telPhone = '-123-456-7890-'
+    let userName = " Venedictus ";
+    let leftSpace = " leftSpace"
+    let lrightSpace = "rightSpace "
+    let someLargeWord = "LOHANTAELEMALOCCA"
+    let repeatMe = "*_repeat_me_*"
+    let telPhone = "-123-456-7890-"
+    let email = "labubu@gmail.com"
 
     console.log(leftSpace.trimStart());
     console.log(lrightSpace.trimEnd());
     console.log(userName.trim().toUpperCase());
     console.log(someLargeWord.toLowerCase());
     console.log(repeatMe.repeat(5));
-    console.log(repeatMe.startsWith('*'));
-    console.log(repeatMe.endsWith('_'));
-    console.log(repeatMe.includes('_', '*'));
-    console.log(telPhone.replace('-', '+'));
-    console.log(telPhone.replaceAll('-', '+'));
-    console.log(telPhone.padStart(20, '0'));
-    console.log(telPhone.padEnd(20, '0'));
+    console.log(repeatMe.startsWith("*"));
+    console.log(repeatMe.endsWith("_"));
+    console.log(repeatMe.includes("_", "*"));
+    console.log(telPhone.replace("-", "+"));
+    console.log(telPhone.replaceAll("-", "+"));
+    console.log(telPhone.padStart(20, "0"));
+    console.log(telPhone.padEnd(20, "0"));
 
     console.log(userName.charAt(4));
-    console.log(userName.indexOf('i'));
-    console.log(userName.lastIndexOf('c'));
+    console.log(userName.indexOf("i"));
+    console.log(userName.lastIndexOf("c"));
     console.log(userName.length);
+
+    console.log(email.slice(0, 7));
+    console.log(email.slice(0, email.indexOf("@")));
+    console.log(email.slice(email.indexOf("@")));
+    console.log(email.slice(email.indexOf("@") + 1));
+};
+
+function chainingMethods() {
+    // let username = window.prompt("Enter your username: ");
+    let username = " kenny_loom "
+    username =
+        username.trim()
+            .charAt(0)
+            .toUpperCase()
+        +
+        username.trim()
+            .slice(1)
+            .toLocaleLowerCase();
+
+    console.log(username);
 };
 
 
@@ -187,3 +208,4 @@ getRandomNum();
 getChecked();
 mapArr();
 stringParams();
+chainingMethods();
