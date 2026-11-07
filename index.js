@@ -129,7 +129,52 @@ function getChecked() {
             paymentResult.textContent = "You are paying with Visa!"
         }
     };
-}
+};
+
+function mapArr() {
+    const usersArr = [
+        { id: 0, name: 'Bob', age: 28, status: true },
+        { id: 1, name: 'Joe', age: 19, status: false },
+        { id: 2, name: 'Bill', age: 37, status: true },
+        { id: 3, name: 'Ellie', age: 46, status: false }];
+    function addNewUser(newUser) {
+        usersArr.push(newUser)
+        console.log(usersArr)
+    };
+    addNewUser({ id: 4, name: 'Moroe', age: 55, status: true });
+    function getUsers(user) {
+        return [user.id, user.name, user.age, user.status];
+    };
+    console.log(usersArr.map(getUsers));
+};
+
+function stringParams() {
+    let userName = ' Venedictus ';
+    let leftSpace = ' leftSpace'
+    let lrightSpace = 'rightSpace '
+    let someLargeWord = 'LOHANTAELEMALOCCA'
+    let repeatMe = '*_repeat_me_*'
+    let telPhone = '-123-456-7890-'
+
+    console.log(leftSpace.trimStart());
+    console.log(lrightSpace.trimEnd());
+    console.log(userName.trim().toUpperCase());
+    console.log(someLargeWord.toLowerCase());
+    console.log(repeatMe.repeat(5));
+    console.log(repeatMe.startsWith('*'));
+    console.log(repeatMe.endsWith('_'));
+    console.log(repeatMe.includes('_', '*'));
+    console.log(telPhone.replace('-', '+'));
+    console.log(telPhone.replaceAll('-', '+'));
+    console.log(telPhone.padStart(20, '0'));
+    console.log(telPhone.padEnd(20, '0'));
+
+    console.log(userName.charAt(4));
+    console.log(userName.indexOf('i'));
+    console.log(userName.lastIndexOf('c'));
+    console.log(userName.length);
+};
+
 
 myGPA();
 // myPrompt();
@@ -140,3 +185,5 @@ constantsCheck();
 myCounter();
 getRandomNum();
 getChecked();
+mapArr();
+stringParams();
