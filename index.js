@@ -196,6 +196,31 @@ function chainingMethods() {
     console.log(username);
 };
 
+function logOps() {
+    let temp = 0;
+    let age = 21;
+    let isBoss = true;
+    let name = "Vencho";
+
+    if (age < 21) {
+        console.log(`You are not old enough, ${name}.`)
+    } else {
+        console.log(`Come in, ${name}.`)
+    }
+
+    if (isBoss) {
+        console.log("Come in, Boss.")
+    } else if (!isBoss && age >= 21) {
+        console.log("Come in, Bro.")
+    }
+
+    if (temp < -30 || temp > 30) {
+        console.log("Weather is BAD.")
+    } else {
+        console.log("Weather is GOOD.")
+    }
+};
+
 
 myGPA();
 // myPrompt();
@@ -209,3 +234,4 @@ getChecked();
 mapArr();
 stringParams();
 chainingMethods();
+logOps();
