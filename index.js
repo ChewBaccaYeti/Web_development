@@ -307,6 +307,7 @@ function guessNumGame() { // commented
     } while (answer !== guess);
 
     window.alert(`The answer is: ${answer}! It took you #${attempts} attempts to guess.`);
+    console.log(`The answer is: ${answer}! It took you #${attempts} attempts to guess.`);
 };
 
 myGPA();
