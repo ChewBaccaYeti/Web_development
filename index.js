@@ -12,7 +12,7 @@ function myGPA() {
     console.log(`Data type of your GPA(${gpa}) is a:`, typeof gpa);
 };
 
-function myPrompt() {
+function myPrompt() { // commented
     let prompt_ = window.prompt("What's on your mind ? ");
     document.getElementById("mySpan").textContent = prompt_;
 
@@ -28,7 +28,7 @@ function myUserName() {
     };
 };
 
-function myAge() {
+function myAge() { // commented
     let age = window.prompt("How old are you?");
     console.log(age, typeof age);
     age = Number(age);
@@ -221,6 +221,60 @@ function logOps() {
     }
 };
 
+function strictEqu() {
+    let age = 21;
+    let isBoss = true;
+    let name = "Vencho";
+    let pi = 3.14159;
+
+    let userNameChekc = name === "Vencho" ? `Hello, ${name}.` : "Please, confirm identity.";
+    let ageCheck = age == 21 ? `You are old enough, ${name}.` : `You are not old enough, ${name}.`;
+    let statusCheck = isBoss !== true ? "Welcome to the slave cave, brother." : "Good day, Master...";
+    let piCheck = pi == 3.14159 ? "Yes" : "No";
+
+    console.log(userNameChekc, ageCheck, statusCheck, piCheck);
+};
+
+function whileLoop() { // commented
+    let loggedIn = false; // switch to see functionality
+    let userName;
+    let password;
+
+    while (loggedIn) {
+        userName = window.prompt("Enter your name, please.");
+        password = window.prompt("Enter your password, please.");
+
+        if (userName === "Vencho" && password === "12345") {
+            loggedIn = true; //! <-
+            console.log("You are logged in.")
+        }
+        else {
+            console.log("Invalid credentials.")
+        }
+    }
+    /*
+        do {
+            password = window.prompt("Enter your password, please.");
+        } while (!loggedIn)
+    */
+    console.log(`Here you go again, ${userName}`);
+};
+
+function forLoop() {
+    for (let i = 0; i < 11; i++) {
+        if (i === 0) { // remove 0 from stack
+            continue;
+        } else if (i === 11) {
+            break;
+        } else {
+            console.log(i);
+        }
+    }
+
+    for (let j = 10; j > 0; j--) {
+        console.log(j);
+    }
+};
 
 myGPA();
 // myPrompt();
@@ -235,3 +289,6 @@ mapArr();
 stringParams();
 chainingMethods();
 logOps();
+strictEqu();
+// whileLoop();
+forLoop();
