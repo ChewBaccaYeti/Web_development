@@ -276,6 +276,39 @@ function forLoop() {
     }
 };
 
+function guessNumGame() { // commented
+    let guess;
+    let attempts = 0;
+
+    const _r = Math.random();
+
+    const min = 1;
+    const max = 100;
+    const answer = Math.floor(_r * (max - min + 1) + min);
+
+    do {
+        guess = window.prompt(`Guess the number between ${min} - ${max}.`);
+        guess = Number(guess);
+
+        if (isNaN(guess)) {
+            window.alert(`Please enter a valid number.`);
+        } else if (guess < min || guess > max) {
+            window.alert(`Please enter a valid number.`);
+        } else {
+            attempts++;
+            if (guess < answer) {
+                window.alert(`TOO LOW!`);
+            } else if (guess > answer) {
+                window.alert(`TOO HIGH!`);
+            } else if (guess === answer) {
+                window.alert(`CORRECT!`);
+            }
+        }
+    } while (answer !== guess);
+
+    window.alert(`The answer is: ${answer}! It took you #${attempts} attempts to guess.`);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -292,3 +325,4 @@ logOps();
 strictEqu();
 // whileLoop();
 forLoop();
+// guessNumGame();
