@@ -311,7 +311,7 @@ function guessNumGame() { // commented
 };
 
 function tempConvert(event) {
-    event.preventDefault();
+    // event.preventDefault();
     const tempInput = document.getElementById("tempInput");
     const cel_fah_radio = document.getElementById("cel_fah_radio");
     const fah_cel_radio = document.getElementById("fah_cel_radio");
@@ -335,6 +335,44 @@ function tempConvert(event) {
     }
 };
 
+function funcParams(username, age, a, b, c, d, e) {
+    function quack(a, b, c, d, e) {
+        return ((a + b) * (c - d)) / e;
+    };
+    function kek(z, x, y) {
+        return z * (x / y)
+    };
+    console.log(`Hello, ${username}, you are ${age} years old. Can you resolve this -> ((${a} + ${b}) * (${c} - ${d})) / ${e} = ${quack(3, 7, 8, 2, 10)}`);
+    console.log(`${kek(3, 5, 7)}`);
+
+    function isEven(num) {
+        if (num % 2 === 0) {
+            console.log(`${num} is even -> ${true}`);
+        } else {
+            console.log(`${num} is not even -> ${false}`);
+        }
+        return num;
+    };
+    console.log(`${isEven(3)}`);
+
+    function isEvenTernary(num) {
+        return num % 2 === 0 ? `${num} is even -> ${true}` : `${num} is not even -> ${false}`;
+    };
+    console.log(`${isEvenTernary(8)}`);
+
+    function isValidEmail(email) {
+        let emailStatus = false;
+        if (email.includes("@")) {
+            emailStatus = true;
+            console.log(`Your ${email} e-mail is valid -> ${emailStatus}`);
+        } else {
+            console.log(`Your ${email} e-mail is valid -> ${emailStatus}`);
+        }
+        return email;
+    };
+    console.log(`${isValidEmail("ololo@Jkawai.com")}`);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -353,3 +391,4 @@ strictEqu();
 forLoop();
 // guessNumGame();
 tempConvert(onclick);
+funcParams("Venedykt", 29, 3, 7, 8, 2, 10)
