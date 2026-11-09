@@ -1,76 +1,144 @@
 body {
+    background-color: white;
+    border-radius: 12px;
+    border: 6px solid orange;
     font-family: Verdana, Geneva, Tahoma, sans-serif;
     font-size: 1em;
-    border: 6px solid orange;
-    border-radius: 12px;
     margin: 0.5em;
     padding: 0.5em;
 }
 
 .comments {
-    display: flex;
     align-items: flex-start;
+    display: flex;
     gap: 12px;
     margin-top: 12px;
 }
 
 .JS_container {
+    align-items: start;
+    border-radius: 0.5em;
+    border: 4px dashed gold;
     display: flex;
     flex-direction: column;
-    align-items: start;
-    justify-content: center;
     gap: 4px;
-    border: 4px dashed gold;
-    border-radius: 0.5em;
+    justify-content: center;
     margin: 12px 0 0 0;
     padding: 6px;
 
     #labelCounter {
         display: block;
-        text-align: center;
         font-size: 10em;
+        text-align: center;
     }
 
     #containerCounter {
-        gap: 10px;
-        margin: 10px 20px;
         text-align: center;
+        margin: 10px 20px;
+        gap: 10px;
+
         .btnCounter {
-            border: 2px solid burlywood;
-            border-radius: 4px;
-            padding: 10px 20px;
-            font-size: 1.5em;
-            color: white;
             background-color: lightskyblue;
+            border-radius: 4px;
+            border: 2px solid burlywood;
+            color: white;
             cursor: pointer;
+            font-size: 1.5em;
+            padding: 10px 20px;
             transition: background-color 0.25s;
         }
+
         .btnCounter:hover {
             background-color: deepskyblue;
         }
     }
 
     .labelGetRandomNum {
+        background-color: azure;
+        border-radius: 4px;
+        border: 2px solid aquamarine;
+        color: seagreen;
+        font-size: 1.5em;
         padding: 10px 20px;
         text-align: center;
-        font-size: 1.5em;
-        color: seagreen;
-        border: 2px solid aquamarine;
-        border-radius: 4px;
-        background-color: azure;
     }
 
     #btnGetRandomNum {
-        border: 2px solid burlywood;
-        border-radius: 4px;
-        padding: 10px 20px;
-        font-size: 1.5em;
-        color: white;
         background-color: lightskyblue;
+        border-radius: 4px;
+        border: 2px solid burlywood;
+        color: white;
         cursor: pointer;
+        font-size: 1.5em;
+        padding: 10px 20px;
         transition: background-color 0.25s;
     }
+
     #btnGetRandomNum:hover {
         background-color: deepskyblue;
+    }
+
+    .tempContainer {
+        margin: 1em;
+        padding: 1em;
+        .tempForm {
+            align-items: center;
+            background-color: greenyellow;
+            border-radius: 0.5em;
+            border: 0.25em solid deepskyblue;
+            box-shadow: 5px 5px 15px hsl(84, 100%, 49%);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin: 1em;
+            padding: 1em;
+            text-align: center;
+
+            #tempHeader {
+                color: deeppink;
+            }
+
+            #tempInput {
+                background-color: deepskyblue;
+                border-radius: 0.5em;
+                border: 0.25em solid deeppink;
+                color: greenyellow;
+                font-size: 1em;
+                margin-bottom: 15px;
+                text-align: center;
+                width: 50%;
+            }
+
+            label {
+                font-weight: bold;
+                font-size: 1.5em;
+            }
+
+            #tempBtn {
+                background-color: deeppink;
+                border-radius: 0.5em;
+                border: 0.25em solid deepskyblue;
+                color: greenyellow;
+                cursor: pointer;
+                font-size: 1em;
+                font-weight: bold;
+                height: auto;
+                margin-bottom: 15px;
+                padding: 0.5em;
+                text-align: center;
+                width: 25%;
+            }
+            #tempBtn:hover {
+                background-color: hsl(328, 80%, 44%);
+                border: 0.25em solid hsl(195, 80%, 40%);
+                box-shadow: 0px 0px 10px black;
+                color: hsl(84, 100%, 49%);
+            }
+
+            #tempResult {
+                font-weight: bold;
+                font-size: 1.5em;
+            }
+        }
     }
 }

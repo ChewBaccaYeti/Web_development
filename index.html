@@ -625,6 +625,20 @@
             <p id="subResult"></p>
             <p id="paymentResult"></p>
         </div>
+        <div class="tempContainer">
+            <form class="tempForm" onsubmit="tempConvert(event)">
+                <h1 id="tempHeader">Temperature Conversion</h1>
+                <input id="tempInput" type="number" /> <br />
+
+                <label for="cel_fah_radio">Celsius -> Fahrenheit</label>
+                <input id="cel_fah_radio" type="radio" name="temp" /><br />
+                <label for="fah_cel_radio">Fahrenheit -> Celsius</label>
+                <input id="fah_cel_radio" type="radio" name="temp" /><br />
+
+                <button id="tempBtn" type="submit" onclick="tempConvert()">Submit</button><br />
+                <span id="tempResult"></span>
+            </form>
+        </div>
     </section>
 </body>
 

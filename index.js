@@ -310,6 +310,31 @@ function guessNumGame() { // commented
     console.log(`The answer is: ${answer}! It took you #${attempts} attempts to guess.`);
 };
 
+function tempConvert(event) {
+    event.preventDefault();
+    const tempInput = document.getElementById("tempInput");
+    const cel_fah_radio = document.getElementById("cel_fah_radio");
+    const fah_cel_radio = document.getElementById("fah_cel_radio");
+    const tempResult = document.getElementById("tempResult");
+    let temp;
+
+    if (cel_fah_radio.checked) {
+        temp = Number(tempInput.value);
+        temp = (temp * 9 / 5) + 32;
+        tempResult.textContent = `You selected Celsius -> Fahrenheit = ${temp.toFixed(1)}°F`;
+        console.log(`Celsius -> Fahrenheit = ${temp.toFixed(1)}°F`);
+    }
+    else if (fah_cel_radio.checked) {
+        temp = Number(tempInput.value);
+        temp = (5 / 9) * (temp - 32);
+        tempResult.textContent = `You selected Fahrenheit -> Celsius = ${temp.toFixed(1)}°C`;
+        console.log(`Fahrenheit -> Celsius = ${temp.toFixed(1)}°C`);
+    }
+    else {
+        tempResult.textContent = "Select a unit.";
+    }
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -327,3 +352,4 @@ strictEqu();
 // whileLoop();
 forLoop();
 // guessNumGame();
+tempConvert(onclick);
