@@ -408,6 +408,30 @@ function arrStruct() {
     console.log(armory);
 };
 
+function spreadArr() {
+    let notEvenNumbers = [7, 3, 9, 1, 5];
+    let evenNumbers = [8, 4, 6, 2];
+    let numbers = [...notEvenNumbers, ...evenNumbers];
+    let sortedNumbers = numbers.sort();
+    let min = Math.min(...sortedNumbers);
+    let max = Math.max(...sortedNumbers);
+    let quote = "Venedictus is the Best!";
+    let letters = [...quote];
+    let gatherBack = letters.join("_");
+    let persons = ["Fighter", "Megaman", "Batman", "Atlant", "Gector"];
+    let pets = ["SuperDoggo", "Dogmeat", "MissKitty", "PussInBoots", "Lol!"]
+
+    let newTeam = [...persons, ...pets, "Venedictus", "Chester"];
+    console.log(newTeam);
+
+    console.log(sortedNumbers);
+    console.log(min);
+    console.log(max);
+    console.log(quote);
+    console.log(letters);
+    console.log(gatherBack);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -428,3 +452,4 @@ forLoop();
 tempConvert(onclick);
 funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
 arrStruct();
+spreadArr();
