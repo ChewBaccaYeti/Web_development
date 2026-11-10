@@ -473,6 +473,40 @@ function restArr() {
     console.log(`My average is ±${average}`);
 };
 
+function callbackFunc() {
+
+    hello(goodbye);
+
+    function hello(callback) {
+        console.log("Hello!");
+        callback();
+    };
+    function wait() {
+        console.log("Wait!");
+    };
+    function leave() {
+        console.log("Leave!");
+    };
+    function goodbye() {
+        console.log("Goodbye!");
+    };
+
+    wait();
+    leave();
+    goodbye();
+
+    sum(displayResult, 6, 9);
+
+    function sum(callback, x, y) {
+        let result = x + y;
+        callback(result);
+    };
+    function displayResult(result) {
+        document.getElementById("callbackHeader").textContent = result;
+        console.log(result);
+    };
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -495,3 +529,4 @@ funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
 arrStruct();
 spreadArr();
 restArr();
+callbackFunc();
