@@ -1,3 +1,5 @@
+import math
+
 name = 'Venedykt'
 age = 29
 job = 'Programmer'
@@ -43,5 +45,49 @@ print(gpa)
 # item = input('What you would like to buy? ')
 # price = float(input('How much $ per each? '))
 # quantity = int(input('How many? '))
-# total = float(round(price * quantity))
+# total = float(round(price * quantity, 2))
 # print(f'Your bought {quantity} X {item}/s for {price} per each. You total is: ${total}')
+
+x = 8.44
+y = 4
+z = 6.2
+
+result = round(x)
+print(result)
+
+result = abs(y)
+print(result)
+
+result = pow(4, 3)
+print(result)
+
+result = max(x, y, z)
+print(result)
+
+result = min(x, y, z)
+print(result)
+
+print(math.pi)
+print(math.e)
+print(math.sqrt(z))
+print(math.ceil(x))
+print(math.floor(x))
+
+# Radius of the circle
+circleRadius = float(input('Enter the radius of circle: '))
+circumference = 2 * math.pi * circleRadius
+
+print(f'The circumference is: {round(circumference, 2)}cm')
+
+# Area of the circle
+areaRadius = float(input('Enter the area of circle: '))
+area = math.pi * pow(areaRadius, 2)
+
+print(f'The area is: {round(area, 2)}cm²')
+
+# Hypotenuse
+sideLegA_vertical_axis_Y = float(input('Enter the Y(side A) of square: '))
+sideLegB_horizontal_axis_X = float(input('Enter the X(side B) of square: '))
+hypotenuse = math.sqrt(pow(sideLegA_vertical_axis_Y, 2) * pow(sideLegB_horizontal_axis_X, 2))
+
+print(f'Hypotenuse(side C) is: {hypotenuse}')
