@@ -1,5 +1,6 @@
 import speedtest as st
 
+
 def Speed_Test():
     test = st.Speedtest()
 

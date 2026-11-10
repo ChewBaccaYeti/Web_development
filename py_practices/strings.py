@@ -25,15 +25,15 @@ print(name_and_age) # My name is John Doe and I am 26 years old
 print("Hello" in quote) # True
 print("B" in msg) # False
 print(msg, len(msg)) # 16
-print(msg[3]) # s 
+print(msg[3]) # s
 print(msg[-2]) # a
-print(msg[0:6]) 
+print(msg[0:6])
 print(msg[:6]) # same result
 print(msg[0:])
 print(msg[2:7:3]) # 'a
 print(my_str[::-1]) # dlrow olleH
-# print(msg[start:stop:step?]) 
+# print(msg[start:stop:step?])
 
-# string methods 
+# string methods
 print(my_str.upper())
 print(my_str.lower())

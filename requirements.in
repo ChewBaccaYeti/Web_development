@@ -1,1 +1,9 @@
+art
+Faker
+matplotlib
+numpy
+Pillow
 psutil>=6.0.0
+scipy
+speedtest-cli
+wifi-qrcode-generator
