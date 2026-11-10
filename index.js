@@ -373,6 +373,41 @@ function funcParams(username, age, a, b, c, d, e) {
     console.log(`${isValidEmail("ololo@Jkawai.com")}`);
 };
 
+function arrStruct() {
+    let persons = ["Fighter", "Megaman", "Batman", "Atlant", "Gector"];
+    persons.sort();
+    persons[4] = "Achilles";
+    persons.push("Agamemnon");
+    persons.sort().reverse();
+
+    console.log(persons.indexOf("Agamemnon"));
+
+    for (let i = 0; i < persons.length; i++) {
+        console.log(persons[i]);
+    };
+    // shortcut
+    for (let person of persons) {
+        console.log(person);
+    };
+    // vice-versa
+    for (let j = persons.length - 1; j >= 0; j--) {
+        console.log(persons[j]);
+    };
+
+    const armory = [
+        { id: 0, name: "Assault rifle M-16", Cartridge: 5.56 * 45 },
+        { id: 1, name: "Dynamite", Cartridge: null },
+        { id: 2, name: "Full-body armor with kinetic augmentation", Cartridge: null },
+        { id: 3, name: "Beretta M-9", Cartridge: "9x19mm Parabellum" },
+    ];
+    armory.pop();
+    armory.unshift({ id: 3, name: "Beretta M-9", Cartridge: "9x19mm Parabellum" });
+    armory.shift();
+
+    console.log(persons);
+    console.log(armory);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -391,4 +426,5 @@ strictEqu();
 forLoop();
 // guessNumGame();
 tempConvert(onclick);
-funcParams("Venedykt", 29, 3, 7, 8, 2, 10)
+funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
+arrStruct();
