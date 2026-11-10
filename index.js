@@ -419,7 +419,7 @@ function spreadArr() {
     let letters = [...quote];
     let gatherBack = letters.join("_");
     let persons = ["Fighter", "Megaman", "Batman", "Atlant", "Gector"];
-    let pets = ["SuperDoggo", "Dogmeat", "MissKitty", "PussInBoots", "Lol!"]
+    let pets = ["SuperDoggo", "Dogmeat", "MissKitty", "PussInBoots", "Lol!"];
 
     let newTeam = [...persons, ...pets, "Venedictus", "Chester"];
     console.log(newTeam);
@@ -430,6 +430,47 @@ function spreadArr() {
     console.log(quote);
     console.log(letters);
     console.log(gatherBack);
+};
+
+function restArr() {
+    function openList(...lifeBeing) {
+        console.log(lifeBeing);
+    };
+    let human = "Human";
+    let animal = "Animal";
+    let persons = ["Fighter", "Megaman", "Batman", "Atlant", "Gector"];
+    let pets = ["SuperDoggo", "Dogmeat", "MissKitty", "PussInBoots", "Lol!"];
+
+    openList(human, animal, persons, pets, ...persons, ...pets);
+
+    function getAll(...all) {
+        return all;
+    };
+
+    const all = getAll(human, animal, persons, pets, ...persons, ...pets);
+    console.log(all);
+
+    function sumNum(...nums) {
+        let sum = 0;
+        for (let num of nums) {
+            sum += num;
+        }
+        return sum;
+    };
+
+    const total = sumNum(165, 32, 505);
+    console.log(`My total is $${total}`);
+
+    function getAverageSumNum(...nums) {
+        let sum = 0;
+        for (let num of nums) {
+            sum += num;
+        }
+        return sum / nums.length;
+    };
+
+    const average = getAverageSumNum(75, 43, 62, 98);
+    console.log(`My average is ±${average}`);
 };
 
 myGPA();
@@ -453,3 +494,4 @@ tempConvert(onclick);
 funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
 arrStruct();
 spreadArr();
+restArr();
