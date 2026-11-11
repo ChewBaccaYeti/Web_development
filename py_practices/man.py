@@ -8,3 +8,6 @@
 # print(help(range))
 # print(help(list))
 # print(help(None))
+
+# print(help(math))
+# print(help(random))

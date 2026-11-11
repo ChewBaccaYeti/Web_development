@@ -265,3 +265,24 @@ def dictFunc():
 dictFunc()
 
 
+def randNumGenFunc():
+    min = 1
+    max = 100
+
+    options = ("rock", "paper", "scissors")
+    cards = ["2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K", "A"]
+
+    randNumber = random.randint(min, max)
+    number = random.random()
+    option = random.choice(options)
+
+    print(randNumber, "\n", number, "\n", option)
+
+    random.shuffle(cards)
+    hand = random.sample(cards, k=4)
+
+    print(cards)
+    print(hand)
+
+
+randNumGenFunc()
