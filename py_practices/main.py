@@ -126,7 +126,7 @@ def whileLoopFunc() : # commented
 
     print(f'Your name: {name}')
     
-    while age < 0 :
+    while age < 0 : # pyright: ignore[reportOperatorIssue]
             print('No age')
             age = str(input('Enter age: '))
 
@@ -140,7 +140,7 @@ def whileLoopFunc() : # commented
 
 # whileLoopFunc()
 
-def forInFunc() :
+def forInFunc() : # commented
     message = '1234-qwer-5678-tyui'
     for x in range(1, 11) :
         print(x)
@@ -159,4 +159,12 @@ def forInFunc() :
         else :
             print(y)
 
-forInFunc()
+# forInFunc()
+
+def nestedLoopFunc() :
+    for x in range(3) :
+        for y in range(1, 11) :
+            print(y, end='')
+        print()
+
+nestedLoopFunc()

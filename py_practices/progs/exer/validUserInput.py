@@ -10,3 +10,5 @@ def validateUserNameInput() :
         print('Your username must not contain digits')
     else :
         print(f'You are welcome: {username}')
+
+validateUserNameInput()
