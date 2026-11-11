@@ -1,4 +1,5 @@
 import math
+import random
 
 def interpolFunc() :
     name = 'Venedykt'
@@ -103,7 +104,7 @@ def ifStateFunc() :
     isSunny = True
     isCold = True
     isCloudly = False
-    
+
     if age < 18 :
         print('You can fuck, but not drink')
     elif age > 21 :
@@ -112,16 +113,27 @@ def ifStateFunc() :
         print('You are old enough')
 
     if isSunny and not isCold and not isCloudly:
-        print('⛅️👍🏼')
+        print('⛅️ 👍🏼')
     elif not isSunny and isCold and not isCloudly:
-        print('🥶👎🏼')
+        print('🥶 👎🏼')
     elif not isSunny and not isCold or not isCloudly:
-        print('❄️👍🏼')
+        print('❄️ 👍🏼')
     elif isSunny and not isCold :
-        print('☀️👍🏼')
+        print('☀️ 👍🏼')
     elif isSunny or isCold :
         print('Autumn') 
     else :
         print('OK')
 
-ifStateFunc()
+# ifStateFunc()
+
+def ternaryFunc() : # conditional expression
+    randNum = random.randint(-100, 100)
+    isEvenNum = random.random() % 2 == 0
+    ageCheck = random.randint(18, 60)
+
+    print(f'Positive: {randNum}' if randNum > 0 else f'Negative: {randNum}')
+    print(f'Even: {isEvenNum}' if isEvenNum else f'Odd: {isEvenNum}')
+    print(f'Age passed: {ageCheck}' if ageCheck > 18 else f'Too old or too young: {ageCheck}')
+
+ternaryFunc()
