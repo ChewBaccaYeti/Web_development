@@ -207,12 +207,61 @@ def twoDFunc():
     print(groceries[1][2])
 
     num_pad = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
-    
+
     print()
-    
+
     for row in num_pad:
         for num in row:
             print(num, end=" ")
         print()
 
+
 twoDFunc()
+
+
+def dictFunc():
+    capitals = {
+        "USA": "Washington D.C.",
+        "Germany": "Berlin",
+        "Poland": "Warsaw",
+        "Ukraine": "Kyiv",
+    }
+
+    if capitals.get("Ukraine"):
+        print("That capital exists")
+    else:
+        print("That capital doesn't exist")
+    capitals.update({"Australia": "Sydney"})
+
+    print(capitals)
+    capitals.update({"China": "Beijing"})
+
+    print(capitals)
+    capitals.pop("USA")
+
+    print(capitals)
+    capitals.popitem()
+
+    print(capitals)
+
+    keys = capitals.keys()
+    values = capitals.values()
+    items = capitals.items()
+
+    for key in keys:
+        print(key)
+
+    print()
+
+    for value in values:
+        print(value)
+
+    print()
+
+    for key, value in items:
+        print(f"{key}: {value}")
+
+
+dictFunc()
+
+
