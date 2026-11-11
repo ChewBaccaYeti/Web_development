@@ -1,44 +1,47 @@
 import math
 import random
 
-def interpolFunc() : # commented
-    name = 'Venedykt'
+
+def interpolFunc():  # commented
+    name = "Venedykt"
     age = 29
-    job = 'Programmer'
+    job = "Programmer"
     salary = 5500.67
     gpa = 4.45
 
-    message = f'Hello, {name}! You are {age} years old, you are a {job} and you have a good salary: ${salary}!'
+    message = f"Hello, {name}! You are {age} years old, you are a {job} and you have a good salary: ${salary}!"
 
     is_best = True
 
     if is_best:
-        print('You are the best!')
-    else: 
-        print('No another variant!!')
+        print("You are the best!")
+    else:
+        print("No another variant!!")
 
-    print(message) 
+    print(message)
 
     age = str(age)
-    age += '1'
+    age += "1"
 
     gpa = int(gpa)
 
     print(age)
     print(gpa)
 
-    input('How you doing?\n')
-    greeting = input('What is your name? ')
+    input("How you doing?\n")
+    greeting = input("What is your name? ")
 
     age = 29
-    age = int(input('How old are you? '))
+    age = int(input("How old are you? "))
     age += 1
 
-    print(f'Hello {greeting}!\nYou are {age} years old!')
+    print(f"Hello {greeting}!\nYou are {age} years old!")
+
 
 # interpolFunc()
 
-def mathFunc() :
+
+def mathFunc():
     x = 8.44
     y = 4
     z = 6.2
@@ -64,107 +67,152 @@ def mathFunc() :
     print(math.ceil(x))
     print(math.floor(x))
 
+
 mathFunc()
 
-def ifStateFunc() : # commented
-    age = int(input('Enter your age: '))
+
+def ifStateFunc():  # commented
+    age = int(input("Enter your age: "))
     isSunny = True
     isCold = True
     isCloudly = False
 
-    if age < 18 :
-        print('You can fuck, but not drink')
-    elif age > 21 :
-        print('Stop fucking around, go get drink and get serious')
-    else :
-        print('You are old enough')
+    if age < 18:
+        print("You can fuck, but not drink")
+    elif age > 21:
+        print("Stop fucking around, go get drink and get serious")
+    else:
+        print("You are old enough")
 
     if isSunny and not isCold and not isCloudly:
-        print('⛅️ 👍🏼')
+        print("⛅️ 👍🏼")
     elif not isSunny and isCold and not isCloudly:
-        print('🥶 👎🏼')
+        print("🥶 👎🏼")
     elif not isSunny and not isCold or not isCloudly:
-        print('❄️ 👍🏼')
-    elif isSunny and not isCold :
-        print('☀️ 👍🏼')
-    elif isSunny or isCold :
-        print('Autumn') 
-    else :
-        print('OK ')
+        print("❄️ 👍🏼")
+    elif isSunny and not isCold:
+        print("☀️ 👍🏼")
+    elif isSunny or isCold:
+        print("Autumn")
+    else:
+        print("OK ")
+
 
 # ifStateFunc()
 
-def ternaryFunc() : # conditional expression
+
+def ternaryFunc():  # conditional expression
     randNum = random.randint(-100, 100)
     isEvenNum = random.random() % 2 == 0
     ageCheck = random.randint(18, 60)
 
-    print(f'Positive: {randNum}' if randNum > 0 else f'Negative: {randNum}')
-    print(f'Even: {isEvenNum}' if isEvenNum else f'Odd: {isEvenNum}')
-    print(f'Age passed: {ageCheck}' if ageCheck > 18 else f'Too old or too young: {ageCheck}')
+    print(f"Positive: {randNum}" if randNum > 0 else f"Negative: {randNum}")
+    print(f"Even: {isEvenNum}" if isEvenNum else f"Odd: {isEvenNum}")
+    print(
+        f"Age passed: {ageCheck}"
+        if ageCheck > 18
+        else f"Too old or too young: {ageCheck}"
+    )
+
 
 ternaryFunc()
 
-def formatSpecifiersFunc() :
+
+def formatSpecifiersFunc():
     price1 = 8.1584
     price2 = -34.512465
     price3 = 101.10101010
     price4 = 1111.111
     price5 = 2222.222
-    
-    print(f'{price1:.2f} {price2:.3f} {price3:.4f} \n======\n {price4:10} / {price5:010} \n {price4:<10} / {price5:>10} \n {price4:^10} / {price5:^10} \n {price4:+} / {price5:-} \n {price4:,} / {price5:+,.1f}')
+
+    print(
+        f"{price1:.2f} {price2:.3f} {price3:.4f} \n======\n {price4:10} / {price5:010} \n {price4:<10} / {price5:>10} \n {price4:^10} / {price5:^10} \n {price4:+} / {price5:-} \n {price4:,} / {price5:+,.1f}"
+    )
+
 
 formatSpecifiersFunc()
 
-def whileLoopFunc() : # commented
-    name = str(input('Enter name: '))
-    age = int(input('Enter age: '))
-    num = int(input('Enter # betweem 1 - 10: '))
-    while name == '' :
-        print('No name')
-        name = str(input('Enter name: '))
 
-    print(f'Your name: {name}')
-    
-    while age < 0 : # pyright: ignore[reportOperatorIssue]
-            print('No age')
-            age = str(input('Enter age: '))
+def whileLoopFunc():  # commented
+    name = str(input("Enter name: "))
+    age = int(input("Enter age: "))
+    num = int(input("Enter # betweem 1 - 10: "))
+    while name == "":
+        print("No name")
+        name = str(input("Enter name: "))
 
-    print(f'Your age: {age}')
-    
-    while num < 1 or num > 10 :
-        print('Invalid num')
-        num = int(input('Enter # betweem 1 - 10: '))
-        
-    print(f'Your num is: {num}')
+    print(f"Your name: {name}")
+
+    while age < 0:  # pyright: ignore[reportOperatorIssue]
+        print("No age")
+        age = str(input("Enter age: "))
+
+    print(f"Your age: {age}")
+
+    while num < 1 or num > 10:
+        print("Invalid num")
+        num = int(input("Enter # betweem 1 - 10: "))
+
+    print(f"Your num is: {num}")
+
 
 # whileLoopFunc()
 
-def forInFunc() : # commented
-    message = '1234-qwer-5678-tyui'
-    for x in range(1, 11) :
+
+def forInFunc():  # commented
+    message = "1234-qwer-5678-tyui"
+    for x in range(1, 11):
         print(x)
 
-    for z in reversed(range(1, 11)) :
+    for z in reversed(range(1, 11)):
         print(z)
 
-    for counter in message :
+    for counter in message:
         print(counter)
 
-    for y in range(1, 21) :
-        if y == 13 :
+    for y in range(1, 21):
+        if y == 13:
             continue
-        elif y == 19 :
+        elif y == 19:
             break
-        else :
+        else:
             print(y)
+
 
 # forInFunc()
 
-def nestedLoopFunc() :
-    for x in range(3) :
-        for y in range(1, 11) :
-            print(y, end='')
+
+def nestedLoopFunc():
+    for x in range(3):
+        for y in range(1, 11):
+            print(y, end="")
         print()
 
+
 nestedLoopFunc()
+
+
+def twoDFunc():
+    fruits = ["apple", "banana", "pineapple", "coconut", "peach"]
+    vegetable = ["onion", "tomato", "potato", "cucumber", "carrots"]
+    meat = ["deer", "fish", "chicken", "pork", "turkey"]
+
+    groceries = [fruits, vegetable, meat]
+
+    for collection in groceries:
+        print(collection)
+        for grocerie in collection:
+            print(grocerie, end=" ")
+
+    print(groceries[1][2])
+
+    num_pad = ((1, 2, 3), (4, 5, 6), (7, 8, 9), ("*", 0, "#"))
+    
+    print()
+    
+    for row in num_pad:
+        for num in row:
+            print(num, end=" ")
+        print()
+
+twoDFunc()
