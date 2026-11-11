@@ -1,5 +1,6 @@
 import math
 import random
+import time
 from datetime import datetime as dt
 
 
@@ -291,10 +292,10 @@ randNumGenFunc()
 
 def ageCheck(age):
     # age = int(input("Enter age: "))
-    
-    if age < 18 :
-        print("You are too young ❌") 
-    else : 
+
+    if age < 18:
+        print("You are too young ❌")
+    else:
         print("Get in ✅")
 
 
@@ -303,7 +304,7 @@ ageCheck(27)
 
 def display_invoice(username, amount, due_date):
     # username = input("Please, validate yourself: ")
-    
+
     print(f"Greetings, {username}!")
     print(f"Your amount is ${amount}")
     print(f"Your due date is {due_date}")
@@ -324,8 +325,26 @@ def full_name(first_name, last_name):
     # first_name = input("Enter first name: ")
     # last_name = input("Enter last name: ")
     fullName = first_name.capitalize() + " " + last_name.capitalize()
-    
+
     return print(fullName)
 
 
 full_name("venedykt", "mitishov")
+
+
+def defaultArgsFunc(list_price, discount=0.2, tax=0.2):
+    return list_price * (1 - discount) * (1 + tax)
+
+
+print(defaultArgsFunc(500, 0.3, 0.05))
+
+
+def countFunc(end, start=0): # commented
+    for x in range(start, end + 1):
+        print(x)
+        time.sleep(1)
+    print("DONE")
+
+
+# countFunc(25, 20)
+
