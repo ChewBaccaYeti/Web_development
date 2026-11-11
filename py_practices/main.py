@@ -100,6 +100,9 @@ mathFunc()
 
 def ifStateFunc() :
     age = int(input('Enter your age: '))
+    isSunny = True
+    isCold = True
+    isCloudly = False
     
     if age < 18 :
         print('You can fuck, but not drink')
@@ -107,5 +110,18 @@ def ifStateFunc() :
         print('Stop fucking around, go get drink and get serious')
     else :
         print('You are old enough')
+
+    if isSunny and not isCold and not isCloudly:
+        print('⛅️👍🏼')
+    elif not isSunny and isCold and not isCloudly:
+        print('🥶👎🏼')
+    elif not isSunny and not isCold or not isCloudly:
+        print('❄️👍🏼')
+    elif isSunny and not isCold :
+        print('☀️👍🏼')
+    elif isSunny or isCold :
+        print('Autumn') 
+    else :
+        print('OK')
 
 ifStateFunc()
