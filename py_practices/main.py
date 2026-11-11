@@ -1,5 +1,6 @@
 import math
 import random
+from datetime import datetime as dt
 
 
 def interpolFunc():  # commented
@@ -286,3 +287,45 @@ def randNumGenFunc():
 
 
 randNumGenFunc()
+
+
+def ageCheck(age):
+    # age = int(input("Enter age: "))
+    
+    if age < 18 :
+        print("You are too young ❌") 
+    else : 
+        print("Get in ✅")
+
+
+ageCheck(27)
+
+
+def display_invoice(username, amount, due_date):
+    # username = input("Please, validate yourself: ")
+    
+    print(f"Greetings, {username}!")
+    print(f"Your amount is ${amount}")
+    print(f"Your due date is {due_date}")
+
+
+display_invoice("Venedykt", 1000000, dt.now())
+
+
+def divide(x, y):
+    z = x / y
+    return print(z)
+
+
+divide(974, 63)
+
+
+def full_name(first_name, last_name):
+    # first_name = input("Enter first name: ")
+    # last_name = input("Enter last name: ")
+    fullName = first_name.capitalize() + " " + last_name.capitalize()
+    
+    return print(fullName)
+
+
+full_name("venedykt", "mitishov")
