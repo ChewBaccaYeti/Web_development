@@ -90,7 +90,7 @@ def ifStateFunc() :
     elif isSunny or isCold :
         print('Autumn') 
     else :
-        print('OK')
+        print('OK ')
 
 # ifStateFunc()
 
@@ -104,3 +104,14 @@ def ternaryFunc() : # conditional expression
     print(f'Age passed: {ageCheck}' if ageCheck > 18 else f'Too old or too young: {ageCheck}')
 
 ternaryFunc()
+
+def formatSpecifiersFunc() :
+    price1 = 8.1584
+    price2 = -34.512465
+    price3 = 101.10101010
+    price4 = 1111.111
+    price5 = 2222.222
+    
+    print(f'{price1:.2f} {price2:.3f} {price3:.4f} \n======\n {price4:10} / {price5:010} \n {price4:<10} / {price5:>10} \n {price4:^10} / {price5:^10} \n {price4:+} / {price5:-} \n {price4:,} / {price5:+,.1f}')
+
+formatSpecifiersFunc()
