@@ -1,7 +1,7 @@
 import math
 import random
 
-def interpolFunc() :
+def interpolFunc() : # commented
     name = 'Venedykt'
     age = 29
     job = 'Programmer'
@@ -66,7 +66,7 @@ def mathFunc() :
 
 mathFunc()
 
-def ifStateFunc() :
+def ifStateFunc() : # commented
     age = int(input('Enter your age: '))
     isSunny = True
     isCold = True
@@ -116,7 +116,7 @@ def formatSpecifiersFunc() :
 
 formatSpecifiersFunc()
 
-def whileLoopFunc() :
+def whileLoopFunc() : # commented
     name = str(input('Enter name: '))
     age = int(input('Enter age: '))
     num = int(input('Enter # betweem 1 - 10: '))
@@ -138,4 +138,25 @@ def whileLoopFunc() :
         
     print(f'Your num is: {num}')
 
-whileLoopFunc()
+# whileLoopFunc()
+
+def forInFunc() :
+    message = '1234-qwer-5678-tyui'
+    for x in range(1, 11) :
+        print(x)
+
+    for z in reversed(range(1, 11)) :
+        print(z)
+
+    for counter in message :
+        print(counter)
+
+    for y in range(1, 21) :
+        if y == 13 :
+            continue
+        elif y == 19 :
+            break
+        else :
+            print(y)
+
+forInFunc()
