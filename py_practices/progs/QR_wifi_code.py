@@ -1,9 +1,9 @@
 from PIL import Image
 from wifi_qrcode_generator.generator import wifi_qrcode
 
-ssid = "CLCODING_WIFI" # your wi-fi name
-password = "superSecret12345" # your wi-fi password
-security = "WPA" # wi-fi protocol
+ssid = "CLCODING_WIFI"  # your wi-fi name
+password = "superSecret12345"  # your wi-fi password
+security = "WPA"  # wi-fi protocol
 
 qr = wifi_qrcode(ssid, False, security, password)
 

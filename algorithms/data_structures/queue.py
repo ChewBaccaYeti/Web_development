@@ -64,4 +64,4 @@ if __name__ == "__main__":
     q.enqueue("b")
     q.enqueue("c")
     print(q.dequeue())  # 'a'
-    print(q.peek())     # 'b'
+    print(q.peek())  # 'b'

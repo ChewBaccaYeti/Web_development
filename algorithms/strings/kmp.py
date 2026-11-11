@@ -51,6 +51,6 @@ def kmp_search(text: str, pattern: str) -> list[int]:
 
 
 if __name__ == "__main__":
-    print(build_lps("ABABAC"))                            # [0,0,1,2,3,0]
-    print(kmp_search("ABABDABACDABABCABAB", "ABABC"))     # [10]
-    print(kmp_search("AAAAAA", "AA"))                     # [0,1,2,3,4]
+    print(build_lps("ABABAC"))  # [0,0,1,2,3,0]
+    print(kmp_search("ABABDABACDABABCABAB", "ABABC"))  # [10]
+    print(kmp_search("AAAAAA", "AA"))  # [0,1,2,3,4]

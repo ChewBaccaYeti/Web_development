@@ -57,7 +57,7 @@ def miller_rabin(n: int, k: int = 10) -> bool:
 
 
 if __name__ == "__main__":
-    print(is_prime(2))     # True
-    print(is_prime(17))    # True
-    print(is_prime(100))   # False
+    print(is_prime(2))  # True
+    print(is_prime(17))  # True
+    print(is_prime(100))  # False
     print(miller_rabin(982451653))  # True

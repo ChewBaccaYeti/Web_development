@@ -55,8 +55,12 @@ def kruskal(nodes: list, edges: list[tuple]) -> dict:
 if __name__ == "__main__":
     nodes = ["A", "B", "C", "D", "E"]
     edges = [
-        ("A", "B", 1), ("A", "C", 7), ("B", "C", 5),
-        ("B", "D", 4), ("C", "D", 6), ("C", "E", 2),
+        ("A", "B", 1),
+        ("A", "C", 7),
+        ("B", "C", 5),
+        ("B", "D", 4),
+        ("C", "D", 6),
+        ("C", "E", 2),
         ("D", "E", 3),
     ]
     print(kruskal(nodes, edges))

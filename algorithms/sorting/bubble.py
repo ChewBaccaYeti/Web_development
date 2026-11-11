@@ -37,6 +37,6 @@ def bubble_sort(arr: list[int]) -> list[int]:
 # --- Пример ---
 if __name__ == "__main__":
     print(bubble_sort([5, 2, 9, 1, 5, 6]))  # [1, 2, 5, 5, 6, 9]
-    print(bubble_sort([]))                   # []
-    print(bubble_sort([1]))                  # [1]
-    print(bubble_sort([3, 3, 3]))            # [3, 3, 3]
+    print(bubble_sort([]))  # []
+    print(bubble_sort([1]))  # [1]
+    print(bubble_sort([3, 3, 3]))  # [3, 3, 3]

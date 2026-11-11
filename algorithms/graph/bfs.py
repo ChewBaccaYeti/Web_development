@@ -54,6 +54,6 @@ if __name__ == "__main__":
         "F": ["C", "E"],
     }
     res = bfs(graph, "A")
-    print(res["order"])                              # ['A','B','C','D','E','F']
+    print(res["order"])  # ['A','B','C','D','E','F']
     print(res["distance"])
-    print(reconstruct_path(res["parent"], "F"))      # путь A → F
+    print(reconstruct_path(res["parent"], "F"))  # путь A → F

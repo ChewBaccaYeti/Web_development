@@ -20,7 +20,9 @@ def knapsack(weights: list[int], values: list[int], capacity: int) -> int:
     return dp[capacity]
 
 
-def knapsack_2d(weights: list[int], values: list[int], capacity: int) -> tuple[int, list[int]]:
+def knapsack_2d(
+    weights: list[int], values: list[int], capacity: int
+) -> tuple[int, list[int]]:
     n = len(weights)
     dp = [[0] * (capacity + 1) for _ in range(n + 1)]
 
@@ -41,5 +43,5 @@ def knapsack_2d(weights: list[int], values: list[int], capacity: int) -> tuple[i
 
 
 if __name__ == "__main__":
-    print(knapsack([1, 3, 4, 5], [1, 4, 5, 7], 7))     # 9
+    print(knapsack([1, 3, 4, 5], [1, 4, 5, 7], 7))  # 9
     print(knapsack_2d([1, 3, 4, 5], [1, 4, 5, 7], 7))  # (9, [1, 2])

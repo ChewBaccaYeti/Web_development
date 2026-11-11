@@ -62,7 +62,7 @@ if __name__ == "__main__":
     t = Trie()
     for w in ["apple", "app", "apricot", "banana"]:
         t.insert(w)
-    print(t.search("app"))         # True
-    print(t.search("appl"))        # False
-    print(t.starts_with("appl"))   # True
-    print(t.autocomplete("ap"))    # ['app', 'apple', 'apricot']
+    print(t.search("app"))  # True
+    print(t.search("appl"))  # False
+    print(t.starts_with("appl"))  # True
+    print(t.autocomplete("ap"))  # ['app', 'apple', 'apricot']

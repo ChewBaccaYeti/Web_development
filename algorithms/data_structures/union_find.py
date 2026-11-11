@@ -51,9 +51,9 @@ if __name__ == "__main__":
     uf = UnionFind(5)
     uf.union(0, 1)
     uf.union(2, 3)
-    print(uf.connected(0, 1))   # True
-    print(uf.connected(0, 2))   # False
+    print(uf.connected(0, 1))  # True
+    print(uf.connected(0, 2))  # False
     uf.union(1, 2)
-    print(uf.connected(0, 3))   # True
-    print(uf.count)             # 2
-    print(uf.component_size(0)) # 4
+    print(uf.connected(0, 3))  # True
+    print(uf.count)  # 2
+    print(uf.component_size(0))  # 4

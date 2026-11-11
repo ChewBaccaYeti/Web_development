@@ -27,13 +27,12 @@ def rabin_karp(text: str, pattern: str) -> list[int]:
 
     matches = []
     for i in range(n - m + 1):
-        if window_hash == pattern_hash and text[i:i + m] == pattern:
+        if window_hash == pattern_hash and text[i : i + m] == pattern:
             matches.append(i)
 
         if i < n - m:
             window_hash = (
-                BASE * (window_hash - ord(text[i]) * high_pow)
-                + ord(text[i + m])
+                BASE * (window_hash - ord(text[i]) * high_pow) + ord(text[i + m])
             ) % MOD
 
     return matches
@@ -41,4 +40,4 @@ def rabin_karp(text: str, pattern: str) -> list[int]:
 
 if __name__ == "__main__":
     print(rabin_karp("GEEKS FOR GEEKS", "GEEK"))  # [0, 10]
-    print(rabin_karp("AAAAA", "AA"))              # [0, 1, 2, 3]
+    print(rabin_karp("AAAAA", "AA"))  # [0, 1, 2, 3]

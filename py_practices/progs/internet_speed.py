@@ -18,4 +18,6 @@ def Speed_Test():
     result = [down_speed, up_speed, ping]
     with open("internet_speed.txt", "a") as f:
         print(result, file=f)
+
+
 Speed_Test()

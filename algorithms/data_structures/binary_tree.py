@@ -117,8 +117,8 @@ if __name__ == "__main__":
     tree = BST()
     for v in [5, 3, 7, 1, 4, 6, 8]:
         tree.insert(v)
-    print(tree.inorder())     # [1, 3, 4, 5, 6, 7, 8]
-    print(tree.level_order()) # [5, 3, 7, 1, 4, 6, 8]
-    print(tree.search(4))     # True
+    print(tree.inorder())  # [1, 3, 4, 5, 6, 7, 8]
+    print(tree.level_order())  # [5, 3, 7, 1, 4, 6, 8]
+    print(tree.search(4))  # True
     tree.delete(5)
-    print(tree.inorder())     # [1, 3, 4, 6, 7, 8]
+    print(tree.inorder())  # [1, 3, 4, 6, 7, 8]

@@ -32,5 +32,5 @@ def z_search(text: str, pattern: str) -> list[int]:
 
 
 if __name__ == "__main__":
-    print(z_function("aabcaab"))            # [0, 1, 0, 0, 3, 1, 0]
-    print(z_search("aabaacaabaa", "aab"))   # [0, 5]
+    print(z_function("aabcaab"))  # [0, 1, 0, 0, 3, 1, 0]
+    print(z_search("aabaacaabaa", "aab"))  # [0, 5]

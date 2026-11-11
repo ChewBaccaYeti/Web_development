@@ -35,6 +35,6 @@ def coin_change_ways(coins: list[int], amount: int) -> int:
 
 
 if __name__ == "__main__":
-    print(coin_change([1, 2, 5], 11))     # 3
-    print(coin_change([2], 3))            # -1
-    print(coin_change_ways([1, 2, 5], 5)) # 4
+    print(coin_change([1, 2, 5], 11))  # 3
+    print(coin_change([2], 3))  # -1
+    print(coin_change_ways([1, 2, 5], 5))  # 4

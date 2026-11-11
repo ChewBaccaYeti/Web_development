@@ -36,4 +36,4 @@ def lis_fast(arr: list[int]) -> int:
 
 if __name__ == "__main__":
     print(lis_quadratic([10, 9, 2, 5, 3, 7, 101, 18]))  # 4
-    print(lis_fast([10, 9, 2, 5, 3, 7, 101, 18]))       # 4
+    print(lis_fast([10, 9, 2, 5, 3, 7, 101, 18]))  # 4

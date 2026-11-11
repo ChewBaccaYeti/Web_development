@@ -35,6 +35,6 @@ def fast_pow_mod(base: int, exp: int, mod: int) -> int:
 
 
 if __name__ == "__main__":
-    print(fast_pow(2, 10))            # 1024
+    print(fast_pow(2, 10))  # 1024
     print(fast_pow_mod(2, 10, 1000))  # 24
-    print(pow(2, 10, 1000))           # 24 (stdlib)
+    print(pow(2, 10, 1000))  # 24 (stdlib)

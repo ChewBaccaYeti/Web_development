@@ -28,5 +28,5 @@ def factorial_recursive(n: int) -> int:
 
 
 if __name__ == "__main__":
-    print(factorial_iterative(5))   # 120
+    print(factorial_iterative(5))  # 120
     print(factorial_recursive(10))  # 3628800

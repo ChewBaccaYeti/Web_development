@@ -32,6 +32,6 @@ def gcd_extended(a: int, b: int) -> tuple[int, int, int]:
 
 
 if __name__ == "__main__":
-    print(gcd(48, 18))         # 6
-    print(lcm(4, 6))           # 12
+    print(gcd(48, 18))  # 6
+    print(lcm(4, 6))  # 12
     print(gcd_extended(30, 12))  # (6, 1, -2)

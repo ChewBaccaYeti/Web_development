@@ -37,3 +37,7 @@ venv = "venv311"
 pythonVersion = "3.11"
 include = ["algorithms", "js_practices"]
 exclude = ["**/node_modules", "**/__pycache__", "venv311"]
+
+[tool.isort]
+profile = "black"
+line_length = 88

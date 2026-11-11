@@ -40,10 +40,8 @@ Matrix = list[list[int]]
 
 def _mat_mul(a: Matrix, b: Matrix) -> Matrix:
     return [
-        [a[0][0] * b[0][0] + a[0][1] * b[1][0],
-         a[0][0] * b[0][1] + a[0][1] * b[1][1]],
-        [a[1][0] * b[0][0] + a[1][1] * b[1][0],
-         a[1][0] * b[0][1] + a[1][1] * b[1][1]],
+        [a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]],
+        [a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]],
     ]
 
 
@@ -66,5 +64,5 @@ def fib_matrix(n: int) -> int:
 
 if __name__ == "__main__":
     print(fib_iterative(10))  # 55
-    print(fib_memo(50))       # 12586269025
-    print(fib_matrix(10))     # 55
+    print(fib_memo(50))  # 12586269025
+    print(fib_matrix(10))  # 55
