@@ -115,3 +115,27 @@ def formatSpecifiersFunc() :
     print(f'{price1:.2f} {price2:.3f} {price3:.4f} \n======\n {price4:10} / {price5:010} \n {price4:<10} / {price5:>10} \n {price4:^10} / {price5:^10} \n {price4:+} / {price5:-} \n {price4:,} / {price5:+,.1f}')
 
 formatSpecifiersFunc()
+
+def whileLoopFunc() :
+    name = str(input('Enter name: '))
+    age = int(input('Enter age: '))
+    num = int(input('Enter # betweem 1 - 10: '))
+    while name == '' :
+        print('No name')
+        name = str(input('Enter name: '))
+
+    print(f'Your name: {name}')
+    
+    while age < 0 :
+            print('No age')
+            age = str(input('Enter age: '))
+
+    print(f'Your age: {age}')
+    
+    while num < 1 or num > 10 :
+        print('Invalid num')
+        num = int(input('Enter # betweem 1 - 10: '))
+        
+    print(f'Your num is: {num}')
+
+whileLoopFunc()
