@@ -51,3 +51,16 @@ print(combStr.isalpha()) # False
 print(phone.count('-')) # 3
 print(phone.replace('-', '_')) # - > _ 1_234_567_8910
 
+def stringIndexing() :
+    credit_card_num = '7564-2852-1436-4259'
+    last_digits = credit_card_num[-4:]
+    print(f'XXXX-XXXX-XXXX-{last_digits}')
+    
+    print(credit_card_num[0])
+    print(credit_card_num[:9])
+    print(credit_card_num[4:9])
+    print(credit_card_num[4:])
+    print(credit_card_num[-1])
+    print(credit_card_num[::2])
+    print(credit_card_num[::-1]) # reverse the str
+stringIndexing()
