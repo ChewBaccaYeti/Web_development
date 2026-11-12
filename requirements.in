@@ -1,9 +1,10 @@
-art
 Faker
+Pillow
+art
 matplotlib
 numpy
-Pillow
 psutil>=6.0.0
+pywifi
 scipy
 speedtest-cli
 wifi-qrcode-generator

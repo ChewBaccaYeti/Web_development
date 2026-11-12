@@ -47,3 +47,4 @@ tzdata==2026.6
     # via python-dateutil
 wifi-qrcode-generator==1.0.1
     # via -r requirements.in
+pywifi==1.1.12
