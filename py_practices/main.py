@@ -43,6 +43,9 @@ def interpolFunc():  # commented
 # interpolFunc()
 
 
+print("\n======")
+
+
 def mathFunc():
     x = 8.44
     y = 4
@@ -71,6 +74,9 @@ def mathFunc():
 
 
 mathFunc()
+
+
+print("\n======")
 
 
 def ifStateFunc():  # commented
@@ -103,6 +109,9 @@ def ifStateFunc():  # commented
 # ifStateFunc()
 
 
+print("\n======")
+
+
 def ternaryFunc():  # conditional expression
     randNum = random.randint(-100, 100)
     isEvenNum = random.random() % 2 == 0
@@ -120,6 +129,9 @@ def ternaryFunc():  # conditional expression
 ternaryFunc()
 
 
+print("\n======")
+
+
 def formatSpecifiersFunc():
     price1 = 8.1584
     price2 = -34.512465
@@ -133,6 +145,9 @@ def formatSpecifiersFunc():
 
 
 formatSpecifiersFunc()
+
+
+print("\n======")
 
 
 def whileLoopFunc():  # commented
@@ -161,6 +176,9 @@ def whileLoopFunc():  # commented
 # whileLoopFunc()
 
 
+print("\n======")
+
+
 def forInFunc():  # commented
     message = "1234-qwer-5678-tyui"
     for x in range(1, 11):
@@ -184,6 +202,9 @@ def forInFunc():  # commented
 # forInFunc()
 
 
+print("\n======")
+
+
 def nestedLoopFunc():
     for x in range(3):
         for y in range(1, 11):
@@ -192,6 +213,9 @@ def nestedLoopFunc():
 
 
 nestedLoopFunc()
+
+
+print("\n======")
 
 
 def twoDFunc():
@@ -219,6 +243,9 @@ def twoDFunc():
 
 
 twoDFunc()
+
+
+print("\n======")
 
 
 def dictFunc():
@@ -267,6 +294,9 @@ def dictFunc():
 dictFunc()
 
 
+print("\n======")
+
+
 def randNumGenFunc():
     min = 1
     max = 100
@@ -279,6 +309,7 @@ def randNumGenFunc():
     option = random.choice(options)
 
     print(randNumber, "\n", number, "\n", option)
+    print("\n======")
 
     random.shuffle(cards)
     hand = random.sample(cards, k=4)
@@ -288,6 +319,9 @@ def randNumGenFunc():
 
 
 randNumGenFunc()
+
+
+print("\n======")
 
 
 def ageCheck(age):
@@ -302,6 +336,9 @@ def ageCheck(age):
 ageCheck(27)
 
 
+print("\n======")
+
+
 def display_invoice(username, amount, due_date):
     # username = input("Please, validate yourself: ")
 
@@ -313,12 +350,18 @@ def display_invoice(username, amount, due_date):
 display_invoice("Venedykt", 1000000, dt.now())
 
 
+print("\n======")
+
+
 def divide(x, y):
     z = x / y
     return print(z)
 
 
 divide(974, 63)
+
+
+print("\n======")
 
 
 def full_name(first_name, last_name):
@@ -332,11 +375,17 @@ def full_name(first_name, last_name):
 full_name("venedykt", "mitishov")
 
 
+print("\n======")
+
+
 def defaultArgsFunc(list_price, discount=0.2, tax=0.2):
     return list_price * (1 - discount) * (1 + tax)
 
 
 print(defaultArgsFunc(500, 0.3, 0.05))
+
+
+print("\n======")
 
 
 def countFunc(end, start=0): # commented
@@ -348,3 +397,18 @@ def countFunc(end, start=0): # commented
 
 # countFunc(25, 20)
 
+
+print("\n======")
+
+
+def keyArgsFunc(greeting, title, status, first, last, age):
+    print(f"{greeting}, {title} {status} {first} {last}, you are {age} years old")
+    
+    for x in range(1, 11):
+        print(x, end=" ")
+        
+    print()
+    print("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", sep="_")
+
+
+keyArgsFunc(greeting="Good day", title="Mr.", status=True, first="Venedykt", last="Mitishov", age=29)
