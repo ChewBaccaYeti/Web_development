@@ -552,3 +552,38 @@ print("\n======")
 
 
 
+def switchCaseFunc():
+    day = int(input("Enter the day of week (digit): "))
+    match day:
+        case 1:
+            print("Monday")
+        case 2:
+            print("Tuesday")
+        case 3:
+            print("Wednesday")
+        case 4:
+            print("Thursday")
+        case 5:
+            print("Friday")
+        case 6:
+            print("Saturday")
+        case 7:
+            print("Sunday")
+
+    def isWeekday(weekDay=1):
+        weekDay = int(input("Enter the weekday (digit): "))
+        match weekDay:
+            case 1 | 2 | 3 | 4 | 5:
+                print("It is weekday")
+                return True
+            case 6 | 7:
+                print("It is weekend")
+                return False
+
+    isWeekday(4)
+
+
+switchCaseFunc()
+
+
+print("\n======")
