@@ -2,6 +2,7 @@ import math
 import random
 import time
 from datetime import datetime as dt
+import progs.exer.my_module as m_m
 
 
 def interpolFunc():  # commented
@@ -552,7 +553,7 @@ print("\n======")
 
 
 
-def switchCaseFunc():
+def switchCaseFunc(): # commented
     day = int(input("Enter the day of week (digit): "))
     match day:
         case 1:
@@ -583,7 +584,13 @@ def switchCaseFunc():
     isWeekday(4)
 
 
-switchCaseFunc()
+# switchCaseFunc()
 
 
 print("\n======")
+
+
+print(m_m.square(6))
+print(m_m.cube(6))
+print(m_m.circumference(6))
+print(m_m.area(6))
