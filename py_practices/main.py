@@ -388,7 +388,7 @@ print(defaultArgsFunc(500, 0.3, 0.05))
 print("\n======")
 
 
-def countFunc(end, start=0): # commented
+def countFunc(end, start=0):  # commented
     for x in range(start, end + 1):
         print(x)
         time.sleep(1)
@@ -403,12 +403,81 @@ print("\n======")
 
 def keyArgsFunc(greeting, title, status, first, last, age):
     print(f"{greeting}, {title} {status} {first} {last}, you are {age} years old")
-    
+
     for x in range(1, 11):
         print(x, end=" ")
-        
+
     print()
     print("1", "2", "3", "4", "5", "6", "7", "8", "9", "10", sep="_")
 
 
-keyArgsFunc(greeting="Good day", title="Mr.", status=True, first="Venedykt", last="Mitishov", age=29)
+keyArgsFunc(
+    greeting="Good day",
+    title="Mr.",
+    status=True,
+    first="Venedykt",
+    last="Mitishov",
+    age=29,
+)
+
+
+print("\n====== *args")
+
+
+def arbitaryArgsFunc(*args):
+    total = 0
+    for arg in args:
+        total += arg
+    return total
+
+
+print(arbitaryArgsFunc(1, 2, 3, 4, 5, 6, 7, 8, 9))
+
+
+print("\n====== **kwargs")
+
+
+def arbitaryKwargsFunc(**kwargs):
+    for key, value in kwargs.items():
+        print(f"{key}:{value}")
+
+
+arbitaryKwargsFunc(
+    street="123 Soifa city",
+    country="Bulgaria",
+    planet="Earth",
+    age=100000000000000,
+    isSafe=False,
+)
+
+
+print("\n====== *args, **kwargs")
+
+
+def shipping_label(*args, **kwargs):
+    for arg in args:
+        print(arg, sep=" ")
+    for key, value in kwargs.items():
+        print(f"{key}:{value}")
+    print()
+    print(f"{kwargs.get('street')}, {kwargs.get('country')},")
+    print(f"{kwargs.get('planet')}, {kwargs.get('age')},")
+    print(f"{kwargs.get('isSafe')}")
+
+
+shipping_label(
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    street="123 Soifa city",
+    country="Bulgaria",
+    planet="Earth",
+    age=100000000000000,
+    isSafe=False,
+)
