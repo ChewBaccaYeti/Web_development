@@ -6,6 +6,7 @@ enqueue/dequeue — O(1) через collections.deque.
 list НЕ годится: pop(0) — O(n).
 =====================================================================
 """
+
 from collections import deque
 
 

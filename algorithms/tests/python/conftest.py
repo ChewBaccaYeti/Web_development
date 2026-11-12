@@ -1,4 +1,5 @@
 """Pytest config. Делает algorithms/ доступным для импортов."""
+
 import sys
 from pathlib import Path
 

@@ -8,6 +8,7 @@ Space: O(V)
 Граф: { node: [(neighbor, weight), ...] }
 =====================================================================
 """
+
 import heapq
 from math import inf
 

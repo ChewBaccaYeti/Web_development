@@ -5,6 +5,7 @@ LIS / Longest Increasing Subsequence
 Версии: O(n²) DP и O(n log n) patience sorting + binary search.
 =====================================================================
 """
+
 from bisect import bisect_left
 
 

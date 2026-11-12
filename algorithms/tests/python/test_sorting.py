@@ -1,4 +1,5 @@
 """Pytest для sorting/*. Запуск: pytest algorithms/tests/python -v"""
+
 import sys
 from pathlib import Path
 

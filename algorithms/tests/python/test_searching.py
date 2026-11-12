@@ -1,4 +1,5 @@
 """Pytest для searching/*."""
+
 import sys
 from pathlib import Path
 
