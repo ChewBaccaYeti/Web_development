@@ -481,3 +481,29 @@ shipping_label(
     age=100000000000000,
     isSafe=False,
 )
+
+
+def guessWordFunc():
+    word = "APPLE"
+    letter = input("Guess a letter in secret word: ")
+
+    if letter not in word:
+        print(f"{letter} is not in word")
+    else:
+        print(f"{letter} in the word")
+
+    grades = {"Sandy": "A", "Sammy": "B", "Joe": "C", "Kelly": "D"}
+    student = input("Enter student's name: ")
+
+    if student in grades:
+        print(f"{student}'s grade is {grades[student]}")
+    else:
+        print(f"{student} was not found")
+
+    email = "example@yahoo.com"
+
+    if "@" in email and "." in email:
+        print("Email is valid")
+
+
+guessWordFunc()
