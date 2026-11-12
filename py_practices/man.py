@@ -1,3 +1,7 @@
+# import math
+# import random
+
+
 # print(help(int))
 # print(help(float))
 # print(help(bool))
@@ -11,3 +15,5 @@
 
 # print(help(math))
 # print(help(random))
+
+print(help("modules"))
