@@ -1,5 +1,5 @@
-import string
 import random
+import string
 
 
 def encryption():
@@ -11,8 +11,8 @@ def encryption():
     random.shuffle(key_encryp)
 
     print(f"\nassets: {assets_encryp}\nkey: {key_encryp}\n")
-    
-    #ENCRYPT
+
+    # ENCRYPT
     plain_text = input("Enter a message to encrypt: ")
     cipher_text = ""
 
@@ -22,15 +22,16 @@ def encryption():
 
     print(f"\n*Original message*: {plain_text}\n#Encrypted message#: {cipher_text}\n")
 
-    #DECRYPT
+    # DECRYPT
     cipher_text = input("Enter a message to decrypt: ")
     plain_text = ""
 
     for letter in cipher_text:
         index = key_encryp.index(letter)
         plain_text += assets_encryp[index]
-    
+
     print(f"\n#Encrypted message#: {cipher_text}\n*Original message*: {plain_text}\n")
+
 
 if __name__ == "__main__":
     encryption()

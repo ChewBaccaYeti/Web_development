@@ -1,9 +1,21 @@
 import math
+import os
 import random
+import sys
 import time
 from datetime import datetime as dt
 
 import progs.exer.my_module as m_m
+from progs.exer.car_class import Car
+
+print("\n*======START_OF_FILE======*")
+
+print(os.path.exists("py_practices/progs/exer/car_class.py"))
+print("Current directory:", os.getcwd())
+print("Python paths:")
+
+for path in sys.path:
+    print(path)
 
 
 def main():
@@ -523,6 +535,15 @@ def main():
     print(m_m.cube(6))
     print(m_m.circumference(6))
     print(m_m.area(6))
+
+    print("\n======")
+
+    car = Car("Mustang", 2024, "Blue", False, 350000)
+    car.drive()
+    car.stop()
+    car.describe()
+
+    print("Car: ", car.model, car.year, car.color, car.for_sale, car.price)
 
     print("\n======")
 
