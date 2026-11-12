@@ -483,7 +483,10 @@ shipping_label(
 )
 
 
-def guessWordFunc():
+print("\n======")
+
+
+def guessWordFunc():  # commented
     word = "APPLE"
     letter = input("Guess a letter in secret word: ")
 
@@ -506,4 +509,46 @@ def guessWordFunc():
         print("Email is valid")
 
 
-guessWordFunc()
+# guessWordFunc()
+
+
+print("\n======")
+
+
+def listComprehensionFunc():
+    isTrue = True
+    nums = [-1, -2, 3, 4, -5, 6, 7, 8, -9]
+
+    doubles = []
+    triples = [y * 3 for y in range(1, 11) if isTrue]
+    squares = [z * z for z in range(1, 11) if isTrue]
+    fruits = ["apple", "banana", "pineapple", "coconut", "peach"]
+    fruit_char = [fruit[0] for fruit in fruits]
+    positive_nums = [num for num in nums if num >= 0]
+    negative_nums = [num for num in nums if num < 0]
+    even_nums = [num for num in nums if num % 2 == 0]
+    odd_nums = [num for num in nums if num % 2 == 1]
+
+    for x in range(1, 11):
+        doubles.append(x * 2)
+
+    print(doubles)
+    print(triples)
+    print(squares)
+    print()
+    print(fruits)
+    print(fruit_char)
+    print()
+    print(positive_nums)
+    print(negative_nums)
+    print(even_nums)
+    print(odd_nums)
+
+
+listComprehensionFunc()
+
+
+print("\n======")
+
+
+
