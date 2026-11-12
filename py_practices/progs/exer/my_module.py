@@ -6,7 +6,7 @@ def square(x):
 
 
 def cube(x):
-    return x ** 3
+    return x**3
 
 
 def circumference(radius):
@@ -14,4 +14,4 @@ def circumference(radius):
 
 
 def area(radius):
-    return math.pi * radius ** 2
+    return math.pi * radius**2
