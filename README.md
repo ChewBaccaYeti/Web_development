@@ -75,7 +75,6 @@ algorithms/visualization/index.html          # D3 algorithm visualiser
 | `npm run algo:pytest`  | pytest, `algorithms/tests/python`                           |
 | `npm run loops`        | nodemon `js_practices/Scripts/loops/Loops.js`               |
 | `npm run loop_exer`    | nodemon `js_practices/Scripts/loops/exercises.js`           |
-| `npm run mock`         | nodemon `nested_projects/mock/mock.js`                      |
 | `npm run pipe`         | nodemon `nested_projects/Pipe/Pipeline.js`                  |
 | `npm run transporter`  | nodemon `nested_projects/nodemailer/transporter.js`         |
 
@@ -105,8 +104,8 @@ flowchart LR
     algos --> viz["visualization/<br/>D3 visualiser"]
     algos --> atests["tests/<br/>jest + pytest"]
 
-    nested --> servers["mongoose/ JWT_token/<br/>WebSockets/ multer/"]
-    nested --> tooling["Pipe/ mock/<br/>nodemailer/ jest/"]
+    nested --> servers["mongoose/JWT_token/<br/>multer/"]
+    nested --> tooling["Pipe/<br/>nodemailer/"]
     nested --> browser["scrollLodash/"]
 
     classDef ref fill:#0d1b2a,stroke:#4dd0e1,color:#d7e6ef
@@ -222,12 +221,9 @@ npm run algo:pytest    # pytest over algorithms/tests/python
 | --------------- | ---------------------------------------------------------------------- |
 | `mongoose/`     | Express + MongoDB REST API, split `api` / `controller` / `service`     |
 | `JWT_token/`    | JWT auth with `passport-jwt`, `api/` + `config/`                       |
-| `WebSockets/`   | Three variants — `Socket.io/`, raw `WebSocket/`, and a `Chat/` server  |
 | `nodemailer/`   | Email via nodemailer + SendGrid + Handlebars views, own `package.json` |
 | `multer/`       | File upload handling                                                   |
 | `Pipe/`         | Data pipeline over SWAPI, JS + TS, own `package.json` and Jest suite   |
-| `mock/`         | Mock data generators, JS + TS pair                                     |
-| `jest/`         | Minimal standalone Jest example (`pow`)                                |
 | `scrollLodash/` | Throttled scroll with lodash                                           |
 
 ## `tasks/` — front-end exercises
@@ -941,7 +937,6 @@ repo:
 | `algorithms/tests/js/sorting.test.js`        | All sorting implementations   |
 | `algorithms/tests/js/searching.test.js`      | All searching implementations |
 | `nested_projects/Pipe/Pipeline.test.js`      | SWAPI pipeline, mocked axios  |
-| `nested_projects/jest/pow.test.js`           | Standalone Jest example       |
 | `js_practices/apps/npm/src/jest/sum.test.js` | Express + Joi demo app        |
 
 Python tests live in `algorithms/tests/python/` — `conftest.py` puts
@@ -961,7 +956,7 @@ element, sorted input, reverse order, duplicates, and random input. See
 | `.markdownlint.jsonc`  | Disables the markdownlint rules that fight Prettier's Markdown output            |
 | `babel.config.json`    | `@babel/preset-env` — what `babel-jest` uses to transform test files             |
 | `tsconfig.json`        | ES2016 target, commonjs, `jsx: react`, `strict: true`                            |
-| `tsconfig.check.json`  | CI type-check scope: `Pipe/` and `mock/` only (see below)                        |
+| `tsconfig.check.json`  | CI type-check scope: `Pipe/` only (see below)                                    |
 | `nodemon.json`         | `ts-node` for `.ts`, `python3` for `.py`; watches the active dirs                |
 | `pyproject.toml`       | pytest paths, ruff (line 100, `E,F,W,I,B,UP`), mypy, pyright                     |
 | `requirements.in/.txt` | pip-compile pinned Python deps                                                   |
@@ -1027,7 +1022,7 @@ Both use `concurrency` groups so a new push cancels the superseded run, and
 `npm run format` before committing or the job fails.
 
 The **type-check job is scoped** via `tsconfig.check.json` to
-`nested_projects/Pipe/` and `nested_projects/mock/`.
+`nested_projects/Pipe/`.
 
 ### Repo governance
 

@@ -8,7 +8,6 @@
         "format": "prettier --write .",
         "format:check": "prettier --check .",
         "typecheck": "tsc -p tsconfig.check.json",
-        "mock": "nodemon nested_projects/mock/mock.js",
         "transporter": "nodemon nested_projects/nodemailer/transporter.js",
         "pipe": "nodemon nested_projects/Pipe/Pipeline.js",
         "loop_exer": "nodemon js_practices/Scripts/loops/exercises.js",
