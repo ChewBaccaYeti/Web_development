@@ -244,6 +244,8 @@ written to deploy under the repo's GitHub Pages path.
 
 ## Structure & Architecture
 
+![SQL_JOINS](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SQL_JOINS.jpg?raw=true)
+
 ```text
 .
 ├── algorithms
@@ -303,7 +305,14 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── prime.py
 │   │   ├── sieve.js
 │   │   └── sieve.py
+│   ├── README.md
 │   ├── searching
+│   │   ├── __pycache__
+│   │   │   ├── binary.cpython-39.pyc
+│   │   │   ├── exponential.cpython-39.pyc
+│   │   │   ├── interpolation.cpython-39.pyc
+│   │   │   ├── jump.cpython-39.pyc
+│   │   │   └── linear.cpython-39.pyc
 │   │   ├── binary.js
 │   │   ├── binary.py
 │   │   ├── exponential.js
@@ -315,6 +324,15 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── linear.js
 │   │   └── linear.py
 │   ├── sorting
+│   │   ├── __pycache__
+│   │   │   ├── bubble.cpython-39.pyc
+│   │   │   ├── counting.cpython-39.pyc
+│   │   │   ├── heap.cpython-39.pyc
+│   │   │   ├── insertion.cpython-39.pyc
+│   │   │   ├── merge.cpython-39.pyc
+│   │   │   ├── quick.cpython-39.pyc
+│   │   │   ├── radix.cpython-39.pyc
+│   │   │   └── selection.cpython-39.pyc
 │   │   ├── bubble.js
 │   │   ├── bubble.py
 │   │   ├── counting.js
@@ -332,6 +350,8 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── selection.js
 │   │   └── selection.py
 │   ├── strings
+│   │   ├── __pycache__
+│   │   │   └── z_algorithm.cpython-311.pyc
 │   │   ├── kmp.js
 │   │   ├── kmp.py
 │   │   ├── rabin_karp.js
@@ -344,58 +364,68 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   ├── searching.test.js
 │   │   │   └── sorting.test.js
 │   │   ├── python
+│   │   │   ├── __pycache__
+│   │   │   │   ├── conftest.cpython-39-pytest-8.3.5.pyc
+│   │   │   │   ├── test_searching.cpython-39-pytest-8.3.5.pyc
+│   │   │   │   └── test_sorting.cpython-39-pytest-8.3.5.pyc
 │   │   │   ├── conftest.py
 │   │   │   ├── test_searching.py
 │   │   │   └── test_sorting.py
 │   │   └── README.md
-│   ├── visualization
-│   │   ├── binary_tree.js
-│   │   ├── index.html
-│   │   ├── linked_list.js
-│   │   └── styles.css
-│   └── README.md
+│   └── visualization
+│       ├── binary_tree.js
+│       ├── index.html
+│       ├── linked_list.js
+│       └── styles.css
+├── assets
+│   └── SQL_JOINS.jpg
+├── babel.config.json
+├── CLAUDE.md
+├── index.html
+├── index.js
 ├── js_practices
+│   ├── alert_prompt_confirm.js
 │   ├── apps
 │   │   ├── async
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── 01-timeout.js
-│   │   │   │   │   ├── 02-interval.js
-│   │   │   │   │   ├── 03-notification.js
-│   │   │   │   │   ├── 04-subscription.js
-│   │   │   │   │   ├── 05-date.js
-│   │   │   │   │   └── 06-timer.js
-│   │   │   │   ├── 01-timeout.html
-│   │   │   │   ├── 02-interval.html
-│   │   │   │   ├── 03-notification.html
-│   │   │   │   ├── 04-subscription.html
-│   │   │   │   ├── 05-date.html
-│   │   │   │   ├── 06-timer.html
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── 01-timeout.html
+│   │   │       ├── 02-interval.html
+│   │   │       ├── 03-notification.html
+│   │   │       ├── 04-subscription.html
+│   │   │       ├── 05-date.html
+│   │   │       ├── 06-timer.html
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       └── js
+│   │   │           ├── 01-timeout.js
+│   │   │           ├── 02-interval.js
+│   │   │           ├── 03-notification.js
+│   │   │           ├── 04-subscription.js
+│   │   │           ├── 05-date.js
+│   │   │           └── 06-timer.js
 │   │   ├── async-await
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── 01-try-catch.js
-│   │   │   │   │   ├── 02-json-parse.js
-│   │   │   │   │   ├── 03-async.js
-│   │   │   │   │   ├── async-crud.js
-│   │   │   │   │   ├── crud.js
-│   │   │   │   │   └── ui.js
-│   │   │   │   ├── 01-try-catch.html
-│   │   │   │   ├── 02-json-parse.html
-│   │   │   │   ├── 03-async.html
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── db.json
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── 01-try-catch.html
+│   │   │       ├── 02-json-parse.html
+│   │   │       ├── 03-async.html
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       └── js
+│   │   │           ├── 01-try-catch.js
+│   │   │           ├── 02-json-parse.js
+│   │   │           ├── 03-async.js
+│   │   │           ├── async-crud.js
+│   │   │           ├── crud.js
+│   │   │           └── ui.js
 │   │   ├── colorPalette
 │   │   │   ├── index.html
 │   │   │   ├── palette.js
@@ -405,113 +435,117 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   ├── emails_filtration.js
 │   │   │   └── ua_crewings_emails.js
 │   │   ├── CRUD
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── C - POST.js
-│   │   │   │   │   ├── D - DELETE.js
-│   │   │   │   │   ├── R - GET.js
-│   │   │   │   │   └── U - PATCH.js
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── db.json
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       └── js
+│   │   │           ├── C - POST.js
+│   │   │           ├── D - DELETE.js
+│   │   │           ├── R - GET.js
+│   │   │           └── U - PATCH.js
 │   │   ├── football-game
 │   │   │   ├── football.css
 │   │   │   ├── football.html
 │   │   │   └── football.js
 │   │   ├── http-requests
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── 01-fetch-api.js
-│   │   │   │   │   ├── 02-cors.js
-│   │   │   │   │   ├── api-service.js
-│   │   │   │   │   └── get-refs.js
-│   │   │   │   ├── templates
-│   │   │   │   │   └── pokemon-card.hbs
-│   │   │   │   ├── 01-fetch-api.html
-│   │   │   │   ├── 02-cors.html
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── 01-fetch-api.html
+│   │   │       ├── 02-cors.html
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       ├── js
+│   │   │       │   ├── 01-fetch-api.js
+│   │   │       │   ├── 02-cors.js
+│   │   │       │   ├── api-service.js
+│   │   │       │   └── get-refs.js
+│   │   │       └── templates
+│   │   │           └── pokemon-card.hbs
 │   │   ├── localStorage
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   ├── colorpicker.css
-│   │   │   │   │   ├── common.css
-│   │   │   │   │   ├── feedback-form.css
-│   │   │   │   │   └── gallery.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── 01-localstorage.js
-│   │   │   │   │   ├── 02-feedback.js
-│   │   │   │   │   ├── 03-colorpicker.js
-│   │   │   │   │   ├── 04-gallery.js
-│   │   │   │   │   ├── colors.json
-│   │   │   │   │   └── countries.json
-│   │   │   │   ├── templates
-│   │   │   │   │   ├── color-card.hbs
-│   │   │   │   │   ├── color-cards.hbs
-│   │   │   │   │   └── gallery-items.hbs
-│   │   │   │   ├── 01-localstorage.html
-│   │   │   │   ├── 02-feedback.html
-│   │   │   │   ├── 03-colorpicker.html
-│   │   │   │   ├── 04-gallery.html
-│   │   │   │   ├── index.html
-│   │   │   │   ├── index.js
-│   │   │   │   └── storage.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── 01-localstorage.html
+│   │   │       ├── 02-feedback.html
+│   │   │       ├── 03-colorpicker.html
+│   │   │       ├── 04-gallery.html
+│   │   │       ├── css
+│   │   │       │   ├── colorpicker.css
+│   │   │       │   ├── common.css
+│   │   │       │   ├── feedback-form.css
+│   │   │       │   └── gallery.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       ├── js
+│   │   │       │   ├── 01-localstorage.js
+│   │   │       │   ├── 02-feedback.js
+│   │   │       │   ├── 03-colorpicker.js
+│   │   │       │   ├── 04-gallery.js
+│   │   │       │   ├── colors.json
+│   │   │       │   └── countries.json
+│   │   │       ├── storage.js
+│   │   │       └── templates
+│   │   │           ├── color-card.hbs
+│   │   │           ├── color-cards.hbs
+│   │   │           └── gallery-items.hbs
 │   │   ├── npm
-│   │   │   ├── src
-│   │   │   │   ├── jest
-│   │   │   │   │   ├── sum.js
-│   │   │   │   │   └── sum.test.js
-│   │   │   │   ├── js
-│   │   │   │   │   ├── api-service.js
-│   │   │   │   │   ├── server.js
-│   │   │   │   │   ├── validateJoiPassword.js
-│   │   │   │   │   └── validator.js
-│   │   │   │   └── app.js
 │   │   │   ├── index.html
 │   │   │   ├── index.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── app.js
+│   │   │       ├── jest
+│   │   │       │   ├── sum.js
+│   │   │       │   └── sum.test.js
+│   │   │       └── js
+│   │   │           ├── api-service.js
+│   │   │           ├── server.js
+│   │   │           ├── validateJoiPassword.js
+│   │   │           └── validator.js
 │   │   ├── pagination
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── components
-│   │   │   │   │   │   └── load-more-btn.js
-│   │   │   │   │   └── news-service.js
-│   │   │   │   ├── templates
-│   │   │   │   │   └── articles.hbs
-│   │   │   │   ├── fetchKeysParamsNewsAPI.js
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── fetchKeysParamsNewsAPI.js
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       ├── js
+│   │   │       │   ├── components
+│   │   │       │   │   └── load-more-btn.js
+│   │   │       │   └── news-service.js
+│   │   │       └── templates
+│   │   │           └── articles.hbs
 │   │   ├── promises
-│   │   │   ├── src
-│   │   │   │   ├── css
-│   │   │   │   │   └── common.css
-│   │   │   │   ├── js
-│   │   │   │   │   ├── 01-promise-api.js
-│   │   │   │   │   ├── 02-promisification.js
-│   │   │   │   │   └── 03-racetrack.js
-│   │   │   │   ├── 01-promise-api.html
-│   │   │   │   ├── 02-promisification.html
-│   │   │   │   ├── 03-racetrack.html
-│   │   │   │   ├── index.html
-│   │   │   │   └── index.js
 │   │   │   ├── package-lock.json
-│   │   │   └── package.json
+│   │   │   ├── package.json
+│   │   │   └── src
+│   │   │       ├── 01-promise-api.html
+│   │   │       ├── 02-promisification.html
+│   │   │       ├── 03-racetrack.html
+│   │   │       ├── css
+│   │   │       │   └── common.css
+│   │   │       ├── index.html
+│   │   │       ├── index.js
+│   │   │       └── js
+│   │   │           ├── 01-promise-api.js
+│   │   │           ├── 02-promisification.js
+│   │   │           └── 03-racetrack.js
 │   │   └── webpack
+│   │       ├── babel.config.json
+│   │       ├── index.html
+│   │       ├── package-lock.json
+│   │       ├── package.json
 │   │       ├── src
 │   │       │   ├── css
 │   │       │   │   ├── button.scss
@@ -519,12 +553,6 @@ written to deploy under the repo's GitHub Pages path.
 │   │       │   │   ├── landing.scss
 │   │       │   │   └── main.scss
 │   │       │   └── index.js
-│   │       ├── .gitignore
-│   │       ├── .prettierrc.json
-│   │       ├── babel.config.json
-│   │       ├── index.html
-│   │       ├── package-lock.json
-│   │       ├── package.json
 │   │       └── webpack.config.js
 │   ├── arrays
 │   │   ├── array_methods
@@ -561,12 +589,12 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   │   ├── 02-delegation.html
 │   │   │   │   ├── 03-tags.html
 │   │   │   │   └── 04-colorpicker.html
-│   │   │   ├── js
-│   │   │   │   ├── 01-bubbling.js
-│   │   │   │   ├── 02-delegation.js
-│   │   │   │   ├── 03-tags.js
-│   │   │   │   └── 04-colorpicker.js
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   └── js
+│   │   │       ├── 01-bubbling.js
+│   │   │       ├── 02-delegation.js
+│   │   │       ├── 03-tags.js
+│   │   │       └── 04-colorpicker.js
 │   │   ├── dom
 │   │   │   ├── css
 │   │   │   │   └── style.css
@@ -580,21 +608,21 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   │   ├── 07-products.html
 │   │   │   │   ├── 08-templating.html
 │   │   │   │   └── 09-transactions.html
-│   │   │   ├── js
-│   │   │   │   ├── data
-│   │   │   │   │   ├── products.js
-│   │   │   │   │   └── transactions.js
-│   │   │   │   ├── 00-lecture.js
-│   │   │   │   ├── 01-query-selectors.js
-│   │   │   │   ├── 02-properties.js
-│   │   │   │   ├── 03-classlist.js
-│   │   │   │   ├── 04-dom-traversal.js
-│   │   │   │   ├── 05-creating-elements.js
-│   │   │   │   ├── 06-collections.js
-│   │   │   │   ├── 07-products.js
-│   │   │   │   ├── 08-templating.js
-│   │   │   │   └── 09-transactions.js
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   └── js
+│   │   │       ├── 00-lecture.js
+│   │   │       ├── 01-query-selectors.js
+│   │   │       ├── 02-properties.js
+│   │   │       ├── 03-classlist.js
+│   │   │       ├── 04-dom-traversal.js
+│   │   │       ├── 05-creating-elements.js
+│   │   │       ├── 06-collections.js
+│   │   │       ├── 07-products.js
+│   │   │       ├── 08-templating.js
+│   │   │       ├── 09-transactions.js
+│   │   │       └── data
+│   │   │           ├── products.js
+│   │   │           └── transactions.js
 │   │   ├── events
 │   │   │   ├── css
 │   │   │   │   ├── modal.css
@@ -606,15 +634,15 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   │   ├── 04-keyboard-events.html
 │   │   │   │   ├── 05-mouse-events.html
 │   │   │   │   └── 06-modal.html
-│   │   │   ├── js
-│   │   │   │   ├── 00-lecture.js
-│   │   │   │   ├── 01-event-listeners.js
-│   │   │   │   ├── 02-forms.js
-│   │   │   │   ├── 03-input-events.js
-│   │   │   │   ├── 04-keyboard-events.js
-│   │   │   │   ├── 05-mouse-events.js
-│   │   │   │   └── 06-modal.js
-│   │   │   └── index.html
+│   │   │   ├── index.html
+│   │   │   └── js
+│   │   │       ├── 00-lecture.js
+│   │   │       ├── 01-event-listeners.js
+│   │   │       ├── 02-forms.js
+│   │   │       ├── 03-input-events.js
+│   │   │       ├── 04-keyboard-events.js
+│   │   │       ├── 05-mouse-events.js
+│   │   │       └── 06-modal.js
 │   │   └── lazy-load
 │   │       ├── css
 │   │       │   └── styles.css
@@ -636,12 +664,12 @@ written to deploy under the repo's GitHub Pages path.
 │   │       │   ├── sliced-vegetable-and-cooked-food-on-white-ceramic-plate-1234535.jpg
 │   │       │   ├── steak-food-769289.jpg
 │   │       │   └── top-view-photo-of-food-dessert-1099680.jpg
-│   │       ├── js
-│   │       │   ├── 01-chatty-events.js
-│   │       │   ├── 02-filter.js
-│   │       │   ├── 03-lazy-load.js
-│   │       │   └── 04-lazysizes.js
-│   │       └── index.html
+│   │       ├── index.html
+│   │       └── js
+│   │           ├── 01-chatty-events.js
+│   │           ├── 02-filter.js
+│   │           ├── 03-lazy-load.js
+│   │           └── 04-lazysizes.js
 │   ├── callback_closures
 │   │   ├── 00-lecture.js
 │   │   ├── 01-callbacks.js
@@ -658,7 +686,18 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── 05-class_reference.js
 │   │   ├── data.json
 │   │   └── index.html
+│   ├── counters-iterations.js
+│   ├── multi_tab.js
 │   ├── objects
+│   │   ├── 00-lecture.js
+│   │   ├── 01-creation.js
+│   │   ├── 02-methods.js
+│   │   ├── 03-iteration.js
+│   │   ├── 04-friends.js
+│   │   ├── 05-cart.js
+│   │   ├── 06-spread.js
+│   │   ├── 07-destructuring.js
+│   │   ├── 08-markup.js
 │   │   ├── exercises
 │   │   │   ├── 01-basics.js
 │   │   │   ├── 02-calculate-price.js
@@ -669,15 +708,6 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   ├── 07-slugify.js
 │   │   │   ├── 08-arguments.js
 │   │   │   └── index.html
-│   │   ├── 00-lecture.js
-│   │   ├── 01-creation.js
-│   │   ├── 02-methods.js
-│   │   ├── 03-iteration.js
-│   │   ├── 04-friends.js
-│   │   ├── 05-cart.js
-│   │   ├── 06-spread.js
-│   │   ├── 07-destructuring.js
-│   │   ├── 08-markup.js
 │   │   └── index.html
 │   ├── prototypes
 │   │   ├── 01-object-prototype.js
@@ -689,38 +719,32 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── roman-numerals.js
 │   │   └── sum_of_nums.js
 │   ├── Scripts
+│   │   ├── Arrays.js
+│   │   ├── Callback.js
+│   │   ├── DataTypes.js
+│   │   ├── fCC-notes.js
 │   │   ├── functions
 │   │   │   ├── func_arrow.js
 │   │   │   ├── func_decl_expr.js
 │   │   │   └── func.js
+│   │   ├── index.html
 │   │   ├── loops
 │   │   │   ├── doWhileFor_break-continue.js
 │   │   │   ├── Loops.js
 │   │   │   ├── Loops.mmd
 │   │   │   └── switch_case.js
-│   │   ├── Arrays.js
-│   │   ├── Callback.js
-│   │   ├── DataTypes.js
-│   │   ├── fCC-notes.js
-│   │   ├── index.html
 │   │   ├── Math.js
 │   │   ├── Middleware.js
 │   │   ├── Objects.js
 │   │   ├── Recursion.js
 │   │   ├── Strings.js
 │   │   └── Variables.js
-│   ├── this
-│   │   ├── 01-this.js
-│   │   ├── 02-fn-methods.js
-│   │   ├── 03-counter.js
-│   │   └── index.html
-│   ├── alert_prompt_confirm.js
-│   ├── counters-iterations.js
-│   └── multi_tab.js
+│   └── this
+│       ├── 01-this.js
+│       ├── 02-fn-methods.js
+│       ├── 03-counter.js
+│       └── index.html
 ├── nested_projects
-│   ├── jest
-│   │   ├── pow.js
-│   │   └── pow.test.js
 │   ├── JWT_token
 │   │   ├── api
 │   │   │   └── index.js
@@ -729,35 +753,29 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── JWT.js
 │   │   ├── server.js
 │   │   └── user.js
-│   ├── mock
-│   │   ├── mock.js
-│   │   ├── mock.ts
-│   │   ├── mockTypes.js
-│   │   └── mockTypes.ts
 │   ├── mongoose
 │   │   ├── api
 │   │   │   └── index.js
 │   │   ├── controller
 │   │   │   └── index.js
-│   │   ├── service
-│   │   │   ├── schemas
-│   │   │   │   └── task.js
-│   │   │   └── index.js
-│   │   └── server.js
+│   │   ├── server.js
+│   │   └── service
+│   │       ├── index.js
+│   │       └── schemas
+│   │           └── task.js
 │   ├── multer
 │   │   └── multer.js
 │   ├── nodemailer
+│   │   ├── package-lock.json
+│   │   ├── package.json
 │   │   ├── public
 │   │   │   └── css
 │   │   │       └── styles.css
-│   │   ├── views
-│   │   │   ├── layouts
-│   │   │   │   └── main.handlebars
-│   │   │   └── contact.handlebars
-│   │   ├── .env.example
-│   │   ├── package-lock.json
-│   │   ├── package.json
-│   │   └── transporter.js
+│   │   ├── transporter.js
+│   │   └── views
+│   │       ├── contact.handlebars
+│   │       └── layouts
+│   │           └── main.handlebars
 │   ├── Pipe
 │   │   ├── index.html
 │   │   ├── package-lock.json
@@ -767,32 +785,49 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── Pipeline.ts
 │   │   ├── SWapiTypes.js
 │   │   └── SWapiTypes.ts
-│   ├── scrollLodash
-│   │   ├── index.html
-│   │   ├── lodash.js
-│   │   └── styles.css
-│   └── WebSockets
-│       ├── Chat
-│       │   ├── public
-│       │   │   ├── client.html
-│       │   │   └── main.js
-│       │   └── server.js
-│       ├── Socket.io
-│       │   ├── public
-│       │   │   └── index.html
-│       │   └── app.js
-│       └── WebSocket
-│           ├── client.html
-│           └── server.js
+│   └── scrollLodash
+│       ├── index.html
+│       ├── lodash.js
+│       └── styles.css
+├── nodemon.json
+├── package-lock.json
+├── package.json
+├── playground.js
 ├── py_practices
-│   ├── ASCII_art.py
-│   ├── check_RAM.py
-│   ├── internet_speed.py
+│   ├── __pycache__
+│   │   └── collections.cpython-311.pyc
+│   ├── main.py
+│   ├── man.py
+│   ├── my_collections.py
+│   ├── progs
+│   │   ├── ASCII_art.py
+│   │   ├── check_RAM.py
+│   │   ├── exer
+│   │   │   ├── __pycache__
+│   │   │   │   ├── car_class.cpython-311.pyc
+│   │   │   │   └── my_module.cpython-311.pyc
+│   │   │   ├── calculator_module.py
+│   │   │   ├── car_class.py
+│   │   │   ├── encryption_module.py
+│   │   │   ├── my_module.py
+│   │   │   ├── prod_cart.py
+│   │   │   ├── radius.py
+│   │   │   ├── rec_area.py
+│   │   │   ├── rectangle_.py
+│   │   │   └── validUserInput.py
+│   │   ├── internet_speed.py
+│   │   ├── QR_wifi_code.py
+│   │   ├── random_characters_generator.py
+│   │   ├── Voronoi_Crystal_World.py
+│   │   └── wifi_scanner.py
 │   ├── py_data_types.py
-│   ├── QR_wifi_code.py
-│   ├── random_characters_generator.py
-│   ├── strings.py
-│   └── Voronoi_Crystal_World.py
+│   └── strings.py
+├── pyproject.toml
+├── README.md
+├── requirements.in
+├── requirements.txt
+├── SECURITY.md
+├── styles.css
 ├── tasks
 │   ├── task_1
 │   │   ├── css
@@ -808,104 +843,73 @@ written to deploy under the repo's GitHub Pages path.
 │   │   │   ├── task-08.html
 │   │   │   ├── task-09.html
 │   │   │   └── task-10.html
-│   │   ├── js
-│   │   │   ├── task-01.js
-│   │   │   ├── task-02.js
-│   │   │   ├── task-03.js
-│   │   │   ├── task-04.js
-│   │   │   ├── task-05.js
-│   │   │   ├── task-06.js
-│   │   │   ├── task-07.js
-│   │   │   ├── task-08.js
-│   │   │   ├── task-09.js
-│   │   │   └── task-10.js
-│   │   └── index.html
+│   │   ├── index.html
+│   │   └── js
+│   │       ├── task-01.js
+│   │       ├── task-02.js
+│   │       ├── task-03.js
+│   │       ├── task-04.js
+│   │       ├── task-05.js
+│   │       ├── task-06.js
+│   │       ├── task-07.js
+│   │       ├── task-08.js
+│   │       ├── task-09.js
+│   │       └── task-10.js
 │   ├── task_2
+│   │   ├── 01-gallery.html
+│   │   ├── 02-lightbox.html
 │   │   ├── css
 │   │   │   ├── common.css
 │   │   │   └── styles.css
-│   │   ├── js
-│   │   │   ├── 01-gallery.js
-│   │   │   ├── 02-lightbox.js
-│   │   │   └── gallery-items.js
-│   │   ├── 01-gallery.html
-│   │   ├── 02-lightbox.html
-│   │   └── index.html
+│   │   ├── index.html
+│   │   └── js
+│   │       ├── 01-gallery.js
+│   │       ├── 02-lightbox.js
+│   │       └── gallery-items.js
 │   ├── task_3
-│   │   ├── src
-│   │   │   ├── css
-│   │   │   │   ├── 01-gallery.css
-│   │   │   │   ├── 03-feedback.css
-│   │   │   │   └── common.css
-│   │   │   ├── js
-│   │   │   │   ├── 01-gallery.js
-│   │   │   │   ├── 02-video.js
-│   │   │   │   ├── 03-feedback.js
-│   │   │   │   └── gallery-items.js
-│   │   │   ├── partials
-│   │   │   │   └── example.html
-│   │   │   ├── sass
-│   │   │   │   ├── _common.scss
-│   │   │   │   ├── _example.scss
-│   │   │   │   └── index.scss
-│   │   │   ├── 01-gallery.html
-│   │   │   ├── 02-video.html
-│   │   │   ├── 03-feedback.html
-│   │   │   ├── index.html
-│   │   │   └── index.js
-│   │   ├── .editorconfig
-│   │   ├── .gitignore
-│   │   ├── .htmlnanorc
-│   │   ├── .parcelrc
-│   │   ├── .posthtmlrc
-│   │   ├── .prettierrc
-│   │   ├── .sassrc
 │   │   ├── package-lock.json
-│   │   └── package.json
+│   │   ├── package.json
+│   │   └── src
+│   │       ├── 01-gallery.html
+│   │       ├── 02-video.html
+│   │       ├── 03-feedback.html
+│   │       ├── css
+│   │       │   ├── 01-gallery.css
+│   │       │   ├── 03-feedback.css
+│   │       │   └── common.css
+│   │       ├── index.html
+│   │       ├── index.js
+│   │       ├── js
+│   │       │   ├── 01-gallery.js
+│   │       │   ├── 02-video.js
+│   │       │   ├── 03-feedback.js
+│   │       │   └── gallery-items.js
+│   │       ├── partials
+│   │       │   └── example.html
+│   │       └── sass
+│   │           ├── _common.scss
+│   │           ├── _example.scss
+│   │           └── index.scss
 │   └── task_4
-│       ├── src
-│       │   ├── css
-│       │   │   └── common.css
-│       │   ├── js
-│       │   │   ├── 01-color-switcher.js
-│       │   │   ├── 02-timer.js
-│       │   │   └── 03-promises.js
-│       │   ├── 01-color-switcher.html
-│       │   ├── 02-timer.html
-│       │   ├── 03-promises.html
-│       │   └── index.html
-│       ├── .editorconfig
-│       ├── .gitignore
-│       ├── .htmlnanorc
-│       ├── .parcelrc
-│       ├── .posthtmlrc
-│       ├── .prettierrc
-│       ├── .sassrc
 │       ├── package-lock.json
-│       └── package.json
-├── .browserslistrc
-├── .gitignore
-├── .markdownlint.jsonc
-├── .prettierignore
-├── .prettierrc.json
-├── babel.config.json
-├── CLAUDE.md
-├── index.html
-├── nodemon.json
-├── package-lock.json
-├── package.json
-├── playground.js
-├── pyproject.toml
-├── README.md
-├── requirements.in
-├── requirements.txt
-├── SECURITY.md
-├── styles.css
+│       ├── package.json
+│       └── src
+│           ├── 01-color-switcher.html
+│           ├── 02-timer.html
+│           ├── 03-promises.html
+│           ├── css
+│           │   └── common.css
+│           ├── index.html
+│           └── js
+│               ├── 01-color-switcher.js
+│               ├── 02-timer.js
+│               └── 03-promises.js
+├── tree.txt
 ├── tsconfig.check.json
 ├── tsconfig.json
 └── understood.md
 
-     133 directories,      526 files
+134 directories, 527 files
 ```
 
 ## Mermaid diagrams
