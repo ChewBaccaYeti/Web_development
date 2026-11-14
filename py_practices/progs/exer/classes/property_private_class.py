@@ -3,7 +3,7 @@ class Rectangle:
         self._width = width
         self._height = height
 
-    @property # getter
+    @property  # getter
     def width(self):
         return f"{self._width:.1f}cm²"
 
