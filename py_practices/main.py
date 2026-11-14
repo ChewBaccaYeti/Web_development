@@ -6,7 +6,7 @@ import time
 from datetime import datetime as dt
 
 import progs.exer.my_module as m_m
-from progs.exer.car_class import Car
+from progs.exer.classes.car_class import Car
 
 print("\n*======START_OF_FILE======*")
 
