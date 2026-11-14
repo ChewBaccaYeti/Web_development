@@ -1,7 +1,7 @@
 import math
 
 
-class Shape: # Parent
+class Shape:  # Parent
     def __init__(self, name, color, is_filled):
         self.name = name
         self.color = color
@@ -15,7 +15,7 @@ class Shape: # Parent
 
 class Circle(Shape):
     def __init__(self, name, color, is_filled, radius):
-        super().__init__(name, color, is_filled) # invoke parent props and inherit
+        super().__init__(name, color, is_filled)  # invoke parent props and inherit
         self.radius = radius
 
     def describe(self):  # overriding Parent method
@@ -27,7 +27,7 @@ class Circle(Shape):
 
 class Square(Shape):
     def __init__(self, name, color, is_filled, width):
-        super().__init__(name, color, is_filled) # inherit
+        super().__init__(name, color, is_filled)  # inherit
         self.width = width
 
     def describe(self):  # overriding Parent method
@@ -37,7 +37,7 @@ class Square(Shape):
 
 class Triangel(Shape):
     def __init__(self, name, color, is_filled, width, height):
-        super().__init__(name, color, is_filled) # inherit
+        super().__init__(name, color, is_filled)  # inherit
         self.width = width
         self.height = height
 
