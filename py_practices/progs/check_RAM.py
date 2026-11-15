@@ -26,4 +26,5 @@ def check_RAM():
     with open("check_RAM.txt", "a") as f:
         print(result, file=f)
 
+
 check_RAM()
