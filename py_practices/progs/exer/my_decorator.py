@@ -2,25 +2,24 @@ import time
 from functools import wraps
 
 
+def timer(func):
+    @wraps(func)
+    def wrapper(*args, **kwargs):
+        start_time = time.perf_counter()
+
+        result = func(*args, **kwargs)
+
+        end_time = time.perf_counter()
+        execution_time = end_time - start_time
+
+        print(f"Function '{func.__name__}'", f"executed in {execution_time:.4f} sec.")
+
+        return result
+
+    return wrapper
+
+
 def decorFunc():
-    def timer(func):
-        @wraps(func)
-        def wrapper(*args, **kwargs):
-            start_time = time.perf_counter()
-
-            result = func(*args, **kwargs)
-
-            end_time = time.perf_counter()
-            execution_time = end_time - start_time
-
-            print(
-                f"Function '{func.__name__}'", f"executed in {execution_time:.4f} sec."
-            )
-
-            return result
-
-        return wrapper
-
     def add_sprinkles(func):
         def wrapper(*args, **kwargs):
             print("**You add spinkles**")
@@ -44,4 +43,5 @@ def decorFunc():
     get_ice_cream("choco")
 
 
-decorFunc()
+if __name__ == "__main__":
+    decorFunc()
