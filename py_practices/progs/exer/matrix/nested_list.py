@@ -11,8 +11,6 @@ B = [
     [-16, 17, 18]
 ]
 
-result = [
-    [sum(a * b for a, b in zip(row, col)) for col in zip(*B)] for row in A
-]
+result = [[sum(a * b for a, b in zip(row, col)) for col in zip(*B)] for row in A]
 
 print(result)

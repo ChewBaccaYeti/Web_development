@@ -22,4 +22,3 @@ result_C = C @ C
 
 print(result)
 print(result_C)
-
