@@ -18,4 +18,5 @@ def get_file():
         print(f"*NEGATIVE: File or directory does not exist*")
 
 
-get_file()
+if __name__ == "__main__":
+    get_file()
