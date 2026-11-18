@@ -12,3 +12,4 @@ pywifi
 scipy
 speedtest-cli
 wifi-qrcode-generator
+PyQt5
