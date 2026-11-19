@@ -588,6 +588,40 @@ function mapFunc() {
     };
 };
 
+function filterFunc() {
+    let numbers = [1, 2, 3, 4, 5];
+    const ages = [18, 17, 16, 25, 43, 10, 68, 72];
+    const students = ["SpOngeBob", "paTricK", "squidWard", "gaRRy"];
+
+    function isEven(element) {
+        return element % 2 == 0;
+    };
+
+    function isOdd(element) {
+        return element % 2 == 1;
+    };
+
+    function ageCheck(element) {
+        return element >= 18 ? console.log(`${element} - you are too YOUNG.`) : console.log(`${element} - you are old ENOUGH.`)
+    };
+
+    function shortName(element) {
+        return element.length <= 7 ? console.log(`${element} - SHORT name.`) : console.log(`${element} - LONG name.`);
+    };
+
+    const evenNums = numbers.filter(isEven);
+    console.log(evenNums);
+
+    const oddNums = numbers.filter(isOdd);
+    console.log(oddNums);
+
+    const agechecker = ages.filter(ageCheck);
+    console.log(agechecker);
+
+    const namesLength = students.filter(shortName);
+    console.log(namesLength);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -613,3 +647,4 @@ restArr();
 callbackFunc();
 forEachFunc();
 mapFunc();
+filterFunc();
