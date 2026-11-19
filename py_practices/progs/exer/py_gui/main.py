@@ -9,6 +9,7 @@ from PyQt5.QtWidgets import (
     QHBoxLayout,
     QLabel,
     QMainWindow,
+    QPushButton,
     QVBoxLayout,
     QWidget,
 )
@@ -23,36 +24,47 @@ class MainWindow(QMainWindow):
         self.setWindowTitle("Interplanet Commutator v.0.0.1")
         self.setGeometry(250, 250, 500, 500)  # X, Y, width, height
         self.setWindowIcon(QIcon((str(IMAGE_PATH))))
+
         self.initUI()
 
     def initUI(self):
         central_widget = QWidget()
         self.setCentralWidget(central_widget)
 
-        label_1 = QLabel("#1", self)
-        label_2 = QLabel("#2", self)
-        label_3 = QLabel("#3", self)
-        label_4 = QLabel("#4", self)
-        label_5 = QLabel("#5", self)
-        label_6 = QLabel("#6", self)
+        self.button = QPushButton("Click me!", self)
+        self.label = QLabel("Hi!", self)
 
-        label_1.setStyleSheet("background-color: red;")
-        label_2.setStyleSheet("background-color: blue;")
-        label_3.setStyleSheet("background-color: green;")
-        label_4.setStyleSheet("background-color: orange;")
-        label_5.setStyleSheet("background-color: purple;")
-        label_6.setStyleSheet("background-color: skyblue;")
+        self.button.setGeometry(250, 100, 200, 100)
+        self.button.setStyleSheet("font-size: 30px;")
+        self.button.clicked.connect(self.on_click)
+
+        self.label.setGeometry(150, 300, 200, 100)
+        self.label.setStyleSheet("font-size: 30px;")
+
+        # label_1 = QLabel("#1", self)
+        # label_2 = QLabel("#2", self)
+        # label_3 = QLabel("#3", self)
+        # label_4 = QLabel("#4", self)
+        # label_5 = QLabel("#5", self)
+        # label_6 = QLabel("#6", self)
+
+        # label_1.setStyleSheet("background-color: red;")
+        # label_2.setStyleSheet("background-color: blue;")
+        # label_3.setStyleSheet("background-color: green;")
+        # label_4.setStyleSheet("background-color: orange;")
+        # label_5.setStyleSheet("background-color: purple;")
+        # label_6.setStyleSheet("background-color: skyblue;")
 
         # vbox = QVBoxLayout()
         # hbox = QHBoxLayout()
-        grid = QGridLayout()
-        grid.addWidget(label_1, 0, 0)
-        grid.addWidget(label_2, 0, 1)
-        grid.addWidget(label_3, 0, 2)
-        grid.addWidget(label_4, 1, 0)
-        grid.addWidget(label_5, 1, 1)
-        grid.addWidget(label_6, 1, 2)
-        central_widget.setLayout(grid)
+        # grid = QGridLayout()
+        # grid.addWidget(label_1, 0, 0)
+        # grid.addWidget(label_2, 0, 1)
+        # grid.addWidget(label_3, 0, 2)
+        # grid.addWidget(label_4, 1, 0)
+        # grid.addWidget(label_5, 1, 1)
+        # grid.addWidget(label_6, 1, 2)
+        # central_widget.setLayout(grid)
 
         # label_iamge = QLabel("Hello", self)
         # label_iamge.setFont(QFont("Robotic", 16))
@@ -93,6 +105,12 @@ class MainWindow(QMainWindow):
         #     label_iamge.width(),
         #     label_iamge.height(),
         # )
+
+    def on_click(self):
+        print("Button clicked!")
+        self.button.setText("WoW")
+        self.button.setDisabled(False)
+        # self.label.setText("Goodbye!")
 
 
 def main():
