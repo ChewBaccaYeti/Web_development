@@ -622,6 +622,37 @@ function filterFunc() {
     console.log(namesLength);
 };
 
+function reduceFunce() {
+    const prices = [1, 3, 5, 7, 9, 11, 13];
+    const totalSum = prices.reduce(sumNum);
+    const totalMulti = prices.reduce(multiNum);
+
+    const grades = [75, 24, 64, 10, 28, 69];
+    const maxGrade = grades.reduce(getMaxGrade);
+    const minGrade = grades.reduce(getMinGrade);
+
+    console.log(`$${totalSum.toFixed(2)}`);
+    console.log(`$${totalMulti.toFixed(2)}`);
+    console.log(`Maximal grade is: ${maxGrade}`);
+    console.log(`Minimal grade is: ${minGrade}`);
+
+    function sumNum(accumulator, element) {
+        return accumulator + element;
+    };
+
+    function multiNum(prevValue, nextValue) {
+        return prevValue * nextValue;
+    };
+
+    function getMaxGrade(previous_accum, next_val) {
+        return Math.max(previous_accum, next_val);
+    };
+
+    function getMinGrade(previous_accum, next_val) {
+        return Math.min(previous_accum, next_val);
+    };
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -648,3 +679,4 @@ callbackFunc();
 forEachFunc();
 mapFunc();
 filterFunc();
+reduceFunce();
