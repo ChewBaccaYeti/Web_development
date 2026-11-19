@@ -549,6 +549,45 @@ function forEachFunc() {
     };
 };
 
+function mapFunc() {
+    const numbers = [1, 2, 3, 4, 5];
+
+    const student = ["SpOngeBob", "paTricK", "squidWard", "gaRRy"];
+
+    const dates = ["2016-07-08", "2019-10-01", "2023-10-08", "2026-11-19"];
+    const foramttedDates = dates.map(formatDates);
+    console.log(foramttedDates);
+
+    const squares = numbers.map(square);
+    console.log(squares);
+    const cubes = numbers.map(cube);
+    console.log(cubes);
+
+    const upperCases = student.map(upperCase);
+    console.log(upperCases);
+    const lowerCases = student.map(lowerCase);
+    console.log(lowerCases);
+
+    function square(element) {
+        return Math.pow(element, 2);
+    };
+    function cube(element) {
+        return Math.pow(element, 3);
+    };
+
+    function upperCase(element) {
+        return element.toUpperCase();
+    };
+    function lowerCase(element) {
+        return element.toLowerCase();
+    };
+
+    function formatDates(element) {
+        const parts = element.split("-");
+        return `${parts[2]}/${parts[1]}/${parts[0]}`
+    };
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -573,3 +612,4 @@ spreadArr();
 restArr();
 callbackFunc();
 forEachFunc();
+mapFunc();
