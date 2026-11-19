@@ -474,7 +474,6 @@ function restArr() {
 };
 
 function callbackFunc() {
-
     hello(goodbye);
 
     function hello(callback) {
@@ -507,6 +506,49 @@ function callbackFunc() {
     };
 };
 
+function forEachFunc() {
+    let numbers = [1, 2, 3, 4, 5];
+    let persons = ["fighter", "megaman", "batman", "atlant", "gector"];
+
+    numbers.forEach(cube);
+    // numbers.forEach(square);
+    // numbers.forEach(triple);
+    // numbers.forEach(double);
+    numbers.forEach(display);
+
+    persons.forEach(capitalize);
+    // persons.forEach(upperCase);
+    persons.forEach(display);
+
+    function double(element, index, array) {
+        array[index] = element * 2;
+    };
+
+    function triple(element, index, array) {
+        array[index] = element * 3;
+    };
+
+    function square(element, index, array) {
+        array[index] = Math.pow(element, 2);
+    };
+
+    function cube(element, index, array) {
+        array[index] = Math.pow(element, 3);
+    };
+
+    function upperCase(element, index, array) {
+        array[index] = element.toUpperCase();
+    };
+
+    function capitalize(element, index, array) {
+        array[index] = element.charAt(0).toUpperCase() + element.slice(1)
+    };
+
+    function display(element) {
+        console.log(element);
+    };
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -530,3 +572,4 @@ arrStruct();
 spreadArr();
 restArr();
 callbackFunc();
+forEachFunc();
