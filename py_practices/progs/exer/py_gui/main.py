@@ -5,6 +5,7 @@ from PyQt5.QtCore import Qt
 from PyQt5.QtGui import QFont, QIcon, QPixmap
 from PyQt5.QtWidgets import (
     QApplication,
+    QCheckBox,
     QGridLayout,
     QHBoxLayout,
     QLabel,
@@ -33,6 +34,7 @@ class MainWindow(QMainWindow):
 
         self.button = QPushButton("Click me!", self)
         self.label = QLabel("Hi!", self)
+        self.checkbox = QCheckBox("Do you like pizza?", self)
 
         self.button.setGeometry(250, 100, 200, 100)
         self.button.setStyleSheet("font-size: 30px;")
@@ -40,6 +42,17 @@ class MainWindow(QMainWindow):
 
         self.label.setGeometry(150, 300, 200, 100)
         self.label.setStyleSheet("font-size: 30px;")
+
+        self.checkbox.setGeometry(10, 0, 400, 100)
+        self.checkbox.setStyleSheet("font-size: 20px;" "font-family: Arial")
+        self.checkbox.setChecked(False)
+        self.checkbox.stateChanged.connect(self.checkbox_changed)
+
+    def checkbox_changed(self, state):
+        if state == Qt.CheckState.Checked:
+            print("I do like pizza.")
+        else:
+            print("I do NOT like pizza.")
 
         # label_1 = QLabel("#1", self)
         # label_2 = QLabel("#2", self)
