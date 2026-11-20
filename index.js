@@ -697,6 +697,26 @@ function declarExpressFunc() {
     };
 };
 
+function objectFunc() {
+    const employee = {
+        id: 1,
+        gpa: 4.5,
+        age: 42,
+        first_name: "SpongeBob",
+        last_name: "Squarepants",
+        date_of_birth: "1984/11/02",
+        isEmployed: true,
+        isWorking: function () { return employee.isEmployed ? "Hi! I am working right now!" : "I am off today..." },
+    };
+
+    console.log(`Status of employement: [${employee.isEmployed}] - ${employee.isWorking()}
+        Employee: ${employee.first_name} ${employee.last_name} 
+        is ${employee.age} years old, 
+        his GPA is ${employee.gpa} and 
+        he is the number #${employee.id} in our Krasty Krabs!
+        `);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -725,3 +745,4 @@ mapFunc();
 filterFunc();
 reduceFunce();
 declarExpressFunc();
+objectFunc();
