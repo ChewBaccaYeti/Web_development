@@ -240,6 +240,7 @@ written to deploy under the repo's GitHub Pages path.
 
 ## Structure & Architecture
 
+![SOLID](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SOLID.png?raw=true)
 ![SQL_JOINS](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SQL_JOINS.jpg?raw=true)
 ![Big_O](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/Big_O.png?raw=true)
 

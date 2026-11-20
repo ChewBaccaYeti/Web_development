@@ -653,6 +653,50 @@ function reduceFunce() {
     };
 };
 
+function declarExpressFunc() {
+    const hello = function () {
+        console.log("Functional expression in 1.5 sec")
+    };
+
+    const numbers = [1, 2, 3, 4, 5, 6];
+    const squares = numbers.map((square));
+    const cube = numbers.map(function (element) {
+        return Math.pow(element, 3);
+    });
+    const quadros = numbers.map((element) => {
+        return Math.pow(element, 4);
+    });
+    const numsBucket = [...squares, ...cube, ...quadros];
+    const evenNums = numsBucket.filter(function (element) {
+        return element % 2 === 0;
+    }).sort((a, b) => a - b);
+    const oddNums = numsBucket.filter((element) => {
+        return element % 2 !== 0;
+    }).sort((a, b) => a - b);
+    const accumulatedEvens = evenNums.reduce((accum, next) => {
+        return accum + next;
+    })
+    const accumulatedOdds = oddNums.reduce((accum, next) => {
+        return accum + next;
+    })
+    console.log(`Square numbers: ${squares}`);
+    console.log(`Cube numbers: ${cube}`);
+    console.log(`Quadros numbers: ${quadros}`);
+    console.log(`Sorted Spread even numbers: ${evenNums} = ${accumulatedEvens}`);
+    console.log(`Sorted Spread odd numbers: ${oddNums} = ${accumulatedOdds}`);
+
+    // hello();
+    setTimeout(hello, 1500);
+
+    setTimeout(function () {
+        console.log("Another one in 2.3 sec!");
+    }, 2300);
+
+    function square(element) {
+        return Math.pow(element, 2);
+    };
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -680,3 +724,4 @@ forEachFunc();
 mapFunc();
 filterFunc();
 reduceFunce();
+declarExpressFunc();
