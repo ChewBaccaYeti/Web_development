@@ -706,10 +706,12 @@ function objectFunc() {
         last_name: "Squarepants",
         date_of_birth: "1984/11/02",
         isEmployed: true,
-        isWorking: function () { return employee.isEmployed ? "Hi! I am working right now!" : "I am off today..." },
+        isWorking: function () { return this.isEmployed ? "Hi! I am working right now!" : "I am off today..." },
+        favouriteFood: "Krabsburger",
+        eat: function () { return `I am eating my favourite ${this.favouriteFood}!` },
     };
 
-    console.log(`Status of employement: [${employee.isEmployed}] - ${employee.isWorking()}
+    console.log(`Status of employement: [${employee.isEmployed}] - ${employee.isWorking()} / ${employee.eat()}
         Employee: ${employee.first_name} ${employee.last_name} 
         is ${employee.age} years old, 
         his GPA is ${employee.gpa} and 
