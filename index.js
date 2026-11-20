@@ -719,6 +719,23 @@ function objectFunc() {
         `);
 };
 
+function contructorFunc() {
+    function Transformer(specie, side, planet, age, battery, energy, weapon) {
+        this.specie = specie,
+            this.side = side,
+            this.palnet = planet,
+            this.age = age,
+            this.battery = battery,
+            this.energy = energy,
+            this.weapon = weapon,
+            this.assume = function () { return "I am assuming control." }
+    }
+
+    const autobot = new Transformer("Sentinel", "Autobots", "Cybertron", 14523, "Exponential repulsators", "Energon", "Plasma-busters");
+    console.log(autobot);
+    console.log(autobot.assume());
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -748,3 +765,4 @@ filterFunc();
 reduceFunce();
 declarExpressFunc();
 objectFunc();
+contructorFunc();
