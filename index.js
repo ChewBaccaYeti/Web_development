@@ -1038,6 +1038,49 @@ function destructuringFunc() {
     displayMarmot(marmot);
 };
 
+function nestedObjFunc() {
+    const personObj = {
+        fullName: "SpongeBob Squarepants",
+        age: 29,
+        isStudent: false,
+        isEmployed: true,
+        hobbies: ["karate", "jellyfishing", "cooking"],
+        address: {
+            street: "124 Conch str.",
+            city: "Bikini Bottom",
+            country: "Int. Water",
+        }
+    };
+    for (i in personObj.hobbies) {
+        console.log(personObj.hobbies[i]);
+    };
+    for (i in personObj.address) {
+        console.log(personObj.address[i]);
+    };
+
+    class Person {
+        constructor(name, age, ...address) {
+            this.name = name
+            this.age = age
+            this.address = new Address(...address)
+        }
+    }
+
+    class Address {
+        constructor(street, city, country) {
+            this.street = street
+            this.city = city
+            this.country = country
+        }
+    }
+
+    const personClass = new Person("Johnny Boy", 25,
+        "838 BoomBum str.",
+        "Chetkiy Town",
+        "Kakashoiniya");
+    console.log(personClass);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1072,6 +1115,6 @@ classFunc();
 staticMethodFunc();
 inheritanceFunc();
 setGetFunc();
-
-console.clear()
 destructuringFunc();
+nestedObjFunc();
+// console.clear()
