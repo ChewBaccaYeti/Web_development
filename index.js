@@ -905,6 +905,95 @@ function inheritanceFunc() {
     console.log(`Name: ${hawk.name}, Age: ${hawk.age}, Fly Height: ${hawk.flyHeight}`)
 };
 
+function setGetFunc() {
+    class Rectangle {
+        constructor(width, height) {
+            this.width = width
+            this.height = height
+        }
+
+        set width(newWidth) {
+            if (newWidth > 0) {
+                this._width = newWidth
+            } else {
+                console.error("Width must be positive number.")
+            }
+        }
+        get width() {
+            return `${this._width.toFixed(1)}cm`
+        }
+
+        set height(newHeight) {
+            if (newHeight > 0) {
+                this._height = newHeight
+            } else {
+                console.error("Height must be positive number.")
+            }
+        }
+        get height() {
+            return `${this._height.toFixed(1)}cm`
+        }
+
+        get area() {
+            return `${(this._width * this._height).toFixed(1)}cmˆ2`
+        }
+    }
+
+    class Person {
+        constructor(first_name, last_name, age) {
+            this.first_name = first_name
+            this.last_name = last_name
+            this.age = age
+        }
+
+        set first_name(new_first_name) {
+            if (typeof new_first_name === "string" && new_first_name.length > 0) {
+                this._first_name = new_first_name
+            } else {
+                console.error("New First name must be non-empty string")
+            }
+        }
+
+        get first_name() {
+            return this._first_name
+        }
+
+        set last_name(new_last_name) {
+            if (typeof new_last_name === "string" && new_last_name.length > 0) {
+                this._last_name = new_last_name
+            } else {
+                console.error("New Last name must be non-empty string")
+            }
+        }
+
+        get last_name() {
+            return this._last_name
+        }
+
+        set age(new_age) {
+            if (typeof new_age === "number" && new_age >= 0) {
+                this._age = new_age
+            } else {
+                console.error("Age must be non-negative number")
+            }
+        }
+
+        get age() {
+            return this._age
+        }
+
+        get full_name() {
+            return this._first_name + " " + this._last_name
+        }
+    }
+
+    const rectangle = new Rectangle(32, 52);
+    console.log(`Width = ${rectangle.width} * Height = ${rectangle.height} = Area result is ${rectangle.area}`);
+
+    const person = new Person("Patrick", "Star", 36)
+    console.log(person.full_name, person.age)
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -938,3 +1027,4 @@ contructorFunc();
 classFunc();
 staticMethodFunc();
 inheritanceFunc();
+setGetFunc();
