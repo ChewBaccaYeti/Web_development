@@ -994,6 +994,50 @@ function setGetFunc() {
     console.log(person.full_name, person.age)
 };
 
+function destructuringFunc() {
+    let a = 1;
+    let b = 2;
+
+    [a, b] = [b, a];
+    console.log(a, b);
+
+    const persons = ["fighter", "megaman", "batman", "atlant", "gector"];
+
+    [persons[0], persons[4]] = [persons[4], persons[0]];
+    console.log(persons);
+
+    const [firstPerson, secondPerson, thirdPerson, ...restPersons] = persons;
+    console.log(firstPerson, secondPerson, thirdPerson,
+        `Rest of persons: ${restPersons}`
+    );
+
+    const labubu = {
+        first_name: "Mihaela",
+        last_name: "Pounova",
+        age: 24,
+        profession: "Visual Artist",
+        hobby: "CUDDLE ME!!!!!!!!!",
+    };
+
+    const marmot = {
+        first_name: "Venedykt",
+        last_name: "Mitishov",
+        age: 29,
+        profession: "Software engineer",
+        hobby: "ragebaiting my Labubu",
+    };
+
+    const { first_name, last_name, age, profession, hobby } = labubu;
+    console.log(first_name, last_name, age, profession, hobby, bestWomenInTheWorld = true);
+
+    function displayMarmot({ first_name, last_name, age, profession, hobby }) {
+        console.log(`Name: ${first_name} ${last_name}`);
+        console.log(`Age: ${age}`);
+        console.log(`Stuff: ${profession}, ${hobby}`)
+    };
+    displayMarmot(marmot);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1028,3 +1072,6 @@ classFunc();
 staticMethodFunc();
 inheritanceFunc();
 setGetFunc();
+
+console.clear()
+destructuringFunc();
