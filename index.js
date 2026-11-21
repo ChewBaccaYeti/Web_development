@@ -1277,7 +1277,29 @@ function closureFunc() {
     game.increaseScore(11)
     game.decreaseScore(4)
     console.log(`The final score is ${game.getScore()}pts`)
-}
+};
+
+function setTimeoutFunc() { // commented
+    let btn = document.getElementById("startTimeoutBtnId")
+    function sayHello() {
+        setTimeout(window.alert("Say Hello!"), 3000)
+    }
+    sayHello()
+    const timeoutId = setTimeout(window.alert("Say Hello!"), 3000)
+    clearTimeout(timeoutId)
+};
+
+let timeoutId;
+
+function startTimer() { // id="startTimeoutBtnId"
+    timeoutId = setTimeout(() => {
+        window.alert("TIMER CLICKED", 4000)
+    })
+};
+
+function clearTimer() { // id="clearTimeoutBtnId"
+    clearTimeout(timeoutId)
+};
 
 myGPA();
 // myPrompt();
@@ -1318,5 +1340,6 @@ nestedObjFunc();
 arrayOfObjects();
 sortFunc();
 shuffleArrFunc();
-console.clear()
 closureFunc();
+console.clear()
+// setTimeoutFunc();
