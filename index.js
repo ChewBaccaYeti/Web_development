@@ -1290,16 +1290,24 @@ function setTimeoutFunc() { // commented
 };
 
 let timeoutId;
-
 function startTimer() { // id="startTimeoutBtnId"
     timeoutId = setTimeout(() => {
         window.alert("TIMER CLICKED", 4000)
     })
 };
-
 function clearTimer() { // id="clearTimeoutBtnId"
     clearTimeout(timeoutId)
 };
+
+// ES6 Modules
+import { PI, getCircumference, getArea, getVolume } from "./js_practices/MathUtils.js"
+console.log(PI)
+const circumFerence = getCircumference(6)
+console.log(circumFerence)
+const area = getArea(8)
+console.log(area)
+const volume = getVolume(4)
+console.log(volume)
 
 myGPA();
 // myPrompt();
@@ -1341,5 +1349,5 @@ arrayOfObjects();
 sortFunc();
 shuffleArrFunc();
 closureFunc();
-console.clear()
 // setTimeoutFunc();
+console.clear()
