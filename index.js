@@ -1081,6 +1081,98 @@ function nestedObjFunc() {
     console.log(personClass);
 };
 
+function arrayOfObjects() {
+
+    const fruits = [
+        {
+            id: 1, // 0
+            name: "Apple",
+            color: "Red",
+            calories: 52,
+            price: 2.50
+        },
+        {
+            id: 2,
+            name: "Banana",
+            color: "Yellow",
+            calories: 89,
+            price: 3.20
+        },
+        {
+            id: 3,
+            name: "Orange",
+            color: "Orange",
+            calories: 47,
+            price: 2.80
+        },
+        {
+            id: 4,
+            name: "Kiwi",
+            color: "Brown",
+            calories: 61,
+            price: 5.50
+        },
+        {
+            id: 5,
+            name: "Strawberry",
+            color: "Red",
+            calories: 32,
+            price: 8.90
+        }
+    ];
+    const newFruitt = {
+        id: 6,
+        name: "Pineapple",
+        color: "Yellow",
+        calories: 52,
+        price: 4.70
+    };
+    fruits.push(newFruitt);
+    fruits.push({
+        id: 7,
+        name: "Cherry",
+        color: "Darkred",
+        calories: 22,
+        price: 5.50
+    });
+    console.log(fruits);
+
+    // fruits.pop();
+    // fruits.splice(3, 2);
+    const sliced = fruits.slice(0, 3);
+    console.log(sliced);
+
+    console.log(fruits[0].id, fruits[0].name);
+    console.log(fruits[3].id, fruits[3].color);
+    console.log(fruits[4].id, fruits[4].price); // comment it in case if section above uncommetned, to avoid error
+
+    fruits.forEach(fruit => {
+        fruit.id++, fruit.price /= 2
+    });
+
+    const fruitsNames = fruits.map(fruit => fruit.name);
+    console.log(fruitsNames);
+    const fruitsColors = fruits.map(fruit => fruit.color);
+    console.log(fruitsColors);
+
+    const filteredFruits = fruits.filter(fruit => fruit.color === "Yellow");
+    console.log(filteredFruits);
+
+    const lowCaloriesFruits = fruits.filter(fruit => fruit.calories < 50);
+    console.log(lowCaloriesFruits);
+    const highCaloriesFruits = fruits.filter(fruit => fruit.calories >= 50);
+    console.log(highCaloriesFruits);
+
+    const maxFruit = fruits.reduce((accumulator, element) => {
+        return element.calories > accumulator.calories ? element : accumulator
+    });
+    console.log(maxFruit);
+    const minFruit = fruits.reduce((accumulator, element) => {
+        return element.calories < accumulator.calories ? element : accumulator
+    });
+    console.log(minFruit);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1117,4 +1209,5 @@ inheritanceFunc();
 setGetFunc();
 destructuringFunc();
 nestedObjFunc();
-// console.clear()
+console.clear()
+arrayOfObjects();
