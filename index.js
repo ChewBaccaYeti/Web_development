@@ -723,7 +723,7 @@ function contructorFunc() {
     function Transformer(specie, side, planet, age, battery, energy, weapon) {
         this.specie = specie,
             this.side = side,
-            this.palnet = planet,
+            this.planet = planet,
             this.age = age,
             this.battery = battery,
             this.energy = energy,
@@ -734,6 +734,38 @@ function contructorFunc() {
     const autobot = new Transformer("Sentinel", "Autobots", "Cybertron", 14523, "Exponential repulsators", "Energon", "Plasma-busters");
     console.log(autobot);
     console.log(autobot.assume());
+};
+
+function classFunc() {
+    class Transformer {
+        constructor(specie, side, planet, age, battery, energy, weapon) {
+            this.specie = specie,
+                this.side = side,
+                this.planet = planet,
+                this.age = age,
+                this.battery = battery,
+                this.energy = energy,
+                this.weapon = weapon,
+                this.assume = function () { return "I am assuming control." }
+        }
+
+        displayTransformer() { // custom class method
+            console.log(`Parameters: 
+            Specie: ${this.specie},
+            Side: ${this.side},
+            Homeworld: ${this.planet},
+            Age: ${this.age},
+            Battery type: ${this.battery},
+            Energy base: ${this.energy},
+            Primary weapon: ${this.weapon},
+            Command phrase: ${this.assume()}`);
+        }
+    }
+
+    const autobot = new Transformer("Sentinel", "Autobots", "Cybertron", 14523, "Exponential repulsators", "Energon", "Plasma-busters");
+    console.log(autobot);
+    console.log(autobot.assume());
+    autobot.displayTransformer();
 };
 
 myGPA();
@@ -766,3 +798,4 @@ reduceFunce();
 declarExpressFunc();
 objectFunc();
 contructorFunc();
+classFunc();
