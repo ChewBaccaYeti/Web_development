@@ -1224,6 +1224,61 @@ function shuffleArrFunc() {
     console.log(cards);
 };
 
+function closureFunc() {
+    function outer() { //? parent func
+        let nums = [1, 2, 3, 4, 5]
+        function inner() { //! <- closure
+            console.log(nums)
+        }
+        inner()
+    }
+    outer()
+
+    function createCounter() {
+
+        let count = 0
+
+        function increment() {
+            count++
+            console.log(`Count increased: ${count}`)
+        }
+
+        return { increment }
+    }
+
+    const counter = createCounter()
+
+    counter.increment()
+
+    function createGame() {
+
+        let score = 0
+
+        function increaseScore(points) {
+            score += points
+            console.log(`Score has been increased +${score}pts`)
+        }
+
+        function decreaseScore(points) {
+            score -= points
+            console.log(`Score has been decreased -${score}pts`)
+        }
+
+        function getScore() {
+            return score
+        }
+
+        return { increaseScore, decreaseScore, getScore }
+    }
+
+    const game = createGame()
+
+    game.increaseScore(6)
+    game.increaseScore(11)
+    game.decreaseScore(4)
+    console.log(`The final score is ${game.getScore()}pts`)
+}
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1264,3 +1319,4 @@ arrayOfObjects();
 sortFunc();
 shuffleArrFunc();
 console.clear()
+closureFunc();
