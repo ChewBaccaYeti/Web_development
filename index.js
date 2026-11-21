@@ -751,11 +751,11 @@ function classFunc() {
         }
 
         get rank() {
-            return (this.age / 2) * Math.PI;
+            return (this.age / 2) * Math.PI
         }
 
         command() {
-            return "Form up, Autobots!.";
+            return "Form up, Autobots!."
         }
 
         displayTransformer() { // custom class method
@@ -769,7 +769,7 @@ function classFunc() {
             Primary weapon: ${this.weapon},
             Status: [${this.status ? "Active" : "Watch mode"}],
             Command phrase: '${this.assume()} ${this.command()}',
-            Rank: ${this.rank.toFixed(0)}`);
+            Rank: ${this.rank.toFixed(0)}`)
         }
     }
 
@@ -777,6 +777,48 @@ function classFunc() {
     console.log(autobot);
     console.log(autobot.assume());
     autobot.displayTransformer();
+};
+
+function staticMethodFunc() {
+    class MathUtils {
+        static PI = Math.PI;
+
+        static getDiameter(radius) {
+            return radius * 2;
+        }
+
+        static getCircumference(radius) {
+            return 2 * this.PI * radius;
+        }
+    }
+
+    class User {
+        static userCount = 0
+
+        constructor(username) {
+            this.username = username,
+                User.userCount++
+        }
+
+        static getUserCount() {
+            return console.log(`Current amount of user: ${User.userCount}`)
+        }
+
+        sayHello() {
+            return console.log(`Hello, my username: ${this.username}!`)
+        }
+    }
+
+    console.log(MathUtils.getDiameter(4));
+    console.log(MathUtils.getCircumference(6));
+
+    const user_1 = new User("SpongeBob");
+    user_1.sayHello();
+    const user_2 = new User("Patrick");
+    user_2.sayHello();
+    const user_3 = new User("Sandy")
+    user_3.sayHello();
+    User.getUserCount();
 };
 
 myGPA();
@@ -810,3 +852,4 @@ declarExpressFunc();
 objectFunc();
 contructorFunc();
 classFunc();
+staticMethodFunc();
