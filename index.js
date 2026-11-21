@@ -1173,6 +1173,44 @@ function arrayOfObjects() {
     console.log(minFruit);
 };
 
+function sortFunc() {
+    let numbers = [1, 12, 43, 2, 9, 5, 35, 65, 343, 72];
+
+    numbers.sort((a, b) => a - b);
+    console.log(numbers);
+
+    numbers.sort((a, b) => b - a);
+    console.log(numbers);
+
+    const people = [{
+        first_name: "Venedykt",
+        last_name: "Mitishov",
+        age: 29,
+        profession: "Software engineer",
+        hobby: "ragebaiting my Labubu",
+    }, {
+        first_name: "Joe",
+        last_name: "Doe",
+        age: 38,
+        profession: "Builder",
+        hobby: "swimming",
+    }, {
+        first_name: "Henry",
+        last_name: "Mitchell",
+        age: 55,
+        profession: "Manager of bullshit",
+        hobby: "making everyon mad",
+    }];
+
+    // people.sort((a, b) => a.age - b.age);
+    // console.log(people);
+    people.sort((a, b) => b.age - a.age);
+    console.log(people);
+
+    // people.sort((a, b) => a.last_name.localeCompare(b.last_name, "en"));
+    // console.log(people);
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1209,5 +1247,6 @@ inheritanceFunc();
 setGetFunc();
 destructuringFunc();
 nestedObjFunc();
-console.clear()
 arrayOfObjects();
+sortFunc();
+console.clear()
