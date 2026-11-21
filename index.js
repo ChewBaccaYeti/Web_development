@@ -781,26 +781,26 @@ function classFunc() {
 
 function staticMethodFunc() {
     class MathUtils {
-        static PI = Math.PI;
+        static PI = Math.PI
 
         static getDiameter(radius) {
-            return radius * 2;
+            return radius * 2
         }
 
         static getCircumference(radius) {
-            return 2 * this.PI * radius;
+            return 2 * this.PI * radius
         }
     }
 
     class User {
-        static userCount = 0
+        static userCount = 0 // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
 
         constructor(username) {
             this.username = username,
                 User.userCount++
         }
 
-        static getUserCount() {
+        static getUserCount() { // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
             return console.log(`Current amount of user: ${User.userCount}`)
         }
 
@@ -816,9 +816,70 @@ function staticMethodFunc() {
     user_1.sayHello();
     const user_2 = new User("Patrick");
     user_2.sayHello();
-    const user_3 = new User("Sandy")
+    const user_3 = new User("Sandy");
     user_3.sayHello();
     User.getUserCount();
+};
+
+function inheritanceFunc() {
+    class Animal {
+        constructor(name) {
+            this.name = name
+        }
+        alive = true
+
+        eat() {
+            return console.log(`This ${this.name} is eating.`)
+        }
+
+        sleep() {
+            return console.log(`This ${this.name} is sleeping.`)
+        }
+    }
+
+    class Rabbit extends Animal {
+        static name = "Rabbit" // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
+
+        run() {
+            return console.log(
+                `This ${this.name} is running.`
+            )
+        }
+    }
+
+    class Fish extends Animal {
+        name = "Fish"
+
+        swim() {
+            return console.log(
+                `This ${this.name} is swimming.`)
+        }
+    }
+
+    class Hawk extends Animal {
+        name = "Hawk"
+
+        fly() {
+            return console.log(
+                `This ${this.name} is flying.`
+            )
+        }
+    }
+
+    const rabbit = new Rabbit("Rabbit"); // explicit name assignment because of static method
+    rabbit.eat();
+    rabbit.sleep();
+    rabbit.run();
+
+    const fish = new Fish();
+    fish.eat();
+    fish.sleep();
+    fish.swim();
+
+    const hawk = new Hawk();
+    hawk.eat();
+    hawk.sleep();
+    hawk.fly();
 };
 
 myGPA();
@@ -853,3 +914,4 @@ objectFunc();
 contructorFunc();
 classFunc();
 staticMethodFunc();
+inheritanceFunc();
