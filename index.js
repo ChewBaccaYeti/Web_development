@@ -823,10 +823,15 @@ function staticMethodFunc() {
 
 function inheritanceFunc() {
     class Animal {
-        constructor(name) {
+        constructor(name, age) {
             this.name = name
+            this.age = age
         }
         alive = true
+
+        move(speed) {
+            return console.log(`This ${this.name} moves at a speed of ${speed}m/p/h`)
+        }
 
         eat() {
             return console.log(`This ${this.name} is eating.`)
@@ -838,31 +843,47 @@ function inheritanceFunc() {
     }
 
     class Rabbit extends Animal {
+        constructor(name, age, runSpeed) {
+            super(name, age)
+            this.runSpeed = runSpeed
+        }
+
         static name = "Rabbit" // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
 
         run() {
-            return console.log(
+            console.log(
                 `This ${this.name} is running.`
             )
+            super.move(56)
         }
     }
 
     class Fish extends Animal {
+        constructor(name, age, swimDeep) {
+            super(name, age)
+            this.swimDeep = swimDeep
+        }
         name = "Fish"
 
         swim() {
-            return console.log(
-                `This ${this.name} is swimming.`)
+            console.log(
+                `This ${this.name} is swimming.`
+            )
+            super.move(89)
         }
     }
 
     class Hawk extends Animal {
-        name = "Hawk"
+        constructor(name, age, flyHeight) {
+            super(name, age)
+            this.flyHeight = flyHeight
+        }
 
         fly() {
-            return console.log(
+            console.log(
                 `This ${this.name} is flying.`
             )
+            super.move(112)
         }
     }
 
@@ -871,15 +892,17 @@ function inheritanceFunc() {
     rabbit.sleep();
     rabbit.run();
 
-    const fish = new Fish();
+    const fish = new Fish("_", 2, 50);
     fish.eat();
     fish.sleep();
     fish.swim();
+    console.log(`Name: ${fish.name}, Age: ${fish.age}, Swim Deep: ${fish.swimDeep}`)
 
-    const hawk = new Hawk();
+    const hawk = new Hawk("Robert", 1.5, 400);
     hawk.eat();
     hawk.sleep();
     hawk.fly();
+    console.log(`Name: ${hawk.name}, Age: ${hawk.age}, Fly Height: ${hawk.flyHeight}`)
 };
 
 myGPA();
