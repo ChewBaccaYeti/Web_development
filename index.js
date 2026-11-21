@@ -738,7 +738,7 @@ function contructorFunc() {
 
 function classFunc() {
     class Transformer {
-        constructor(specie, side, planet, age, battery, energy, weapon) {
+        constructor(specie, side, planet, age, battery, energy, weapon, status) {
             this.specie = specie,
                 this.side = side,
                 this.planet = planet,
@@ -746,7 +746,16 @@ function classFunc() {
                 this.battery = battery,
                 this.energy = energy,
                 this.weapon = weapon,
+                this.status = status,
                 this.assume = function () { return "I am assuming control." }
+        }
+
+        get rank() {
+            return (this.age / 2) * Math.PI;
+        }
+
+        command() {
+            return "Form up, Autobots!.";
         }
 
         displayTransformer() { // custom class method
@@ -754,15 +763,17 @@ function classFunc() {
             Specie: ${this.specie},
             Side: ${this.side},
             Homeworld: ${this.planet},
-            Age: ${this.age},
+            Age: [${this.age}],
             Battery type: ${this.battery},
             Energy base: ${this.energy},
             Primary weapon: ${this.weapon},
-            Command phrase: ${this.assume()}`);
+            Status: [${this.status ? "Active" : "Watch mode"}],
+            Command phrase: '${this.assume()} ${this.command()}',
+            Rank: ${this.rank.toFixed(0)}`);
         }
     }
 
-    const autobot = new Transformer("Sentinel", "Autobots", "Cybertron", 14523, "Exponential repulsators", "Energon", "Plasma-busters");
+    const autobot = new Transformer("Sentinel", "Autobots", "Cybertron", 14523, "Exponential repulsators", "Energon", "Plasma-busters", true);
     console.log(autobot);
     console.log(autobot.assume());
     autobot.displayTransformer();
