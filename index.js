@@ -1226,88 +1226,125 @@ function shuffleArrFunc() {
 
 function closureFunc() {
     function outer() { //? parent func
-        let nums = [1, 2, 3, 4, 5]
+        let nums = [1, 2, 3, 4, 5];
         function inner() { //! <- closure
-            console.log(nums)
+            console.log(nums);
         }
-        inner()
+        inner();
     }
-    outer()
+    outer();
 
     function createCounter() {
 
-        let count = 0
+        let count = 0;
 
         function increment() {
-            count++
-            console.log(`Count increased: ${count}`)
-        }
+            count++;
+            console.log(`Count increased: ${count}`);
+        };
 
-        return { increment }
-    }
+        return { increment };
+    };
 
-    const counter = createCounter()
+    const counter = createCounter();
 
-    counter.increment()
+    counter.increment();
 
     function createGame() {
 
-        let score = 0
+        let score = 0;
 
         function increaseScore(points) {
-            score += points
-            console.log(`Score has been increased +${score}pts`)
-        }
+            score += points;
+            console.log(`Score has been increased +${score}pts`);
+        };
 
         function decreaseScore(points) {
-            score -= points
-            console.log(`Score has been decreased -${score}pts`)
-        }
+            score -= points;
+            console.log(`Score has been decreased -${score}pts`);
+        };
 
         function getScore() {
-            return score
-        }
+            return score;
+        };
 
-        return { increaseScore, decreaseScore, getScore }
-    }
+        return { increaseScore, decreaseScore, getScore };
+    };
 
-    const game = createGame()
+    const game = createGame();
 
-    game.increaseScore(6)
-    game.increaseScore(11)
-    game.decreaseScore(4)
-    console.log(`The final score is ${game.getScore()}pts`)
+    game.increaseScore(6);
+    game.increaseScore(11);
+    game.decreaseScore(4);
+    console.log(`The final score is ${game.getScore()}pts`);
 };
 
 function setTimeoutFunc() { // commented
-    let btn = document.getElementById("startTimeoutBtnId")
+    // let btn = document.getElementById("startTimeoutBtnId");
     function sayHello() {
-        setTimeout(window.alert("Say Hello!"), 3000)
-    }
-    sayHello()
-    const timeoutId = setTimeout(window.alert("Say Hello!"), 3000)
-    clearTimeout(timeoutId)
-};
+        setTimeout(window.alert("Say Hello!"), 3000);
+    };
+    sayHello();
+    const timeoutId_1 = setTimeout(window.alert("Say Hello!"), 3000);
+    clearTimeout(timeoutId_1);
 
-let timeoutId;
-function startTimer() { // id="startTimeoutBtnId"
-    timeoutId = setTimeout(() => {
-        window.alert("TIMER CLICKED", 4000)
-    })
-};
-function clearTimer() { // id="clearTimeoutBtnId"
-    clearTimeout(timeoutId)
+    let timeoutId_2;
+    function startTimer() { // id="startTimeoutBtnId"
+        timeoutId_2 = setTimeout(() => {
+            window.alert("TIMER CLICKED", 4000);
+        });
+    };
+    function clearTimer() { // id="clearTimeoutBtnId"
+        clearTimeout(timeoutId_2);
+    };
+    startTimer();
+    clearTimer();
 };
 
 // ES6 Modules
-import { PI, getCircumference, getArea, getVolume } from "./js_practices/MathUtils.js"
-console.log(PI)
-const circumFerence = getCircumference(6)
-console.log(circumFerence)
-const area = getArea(8)
-console.log(area)
-const volume = getVolume(4)
-console.log(volume)
+function esModulesFunc() { // commented
+    // import { PI, getCircumference, getArea, getVolume } from "./js_practices/MathUtils.js"
+    console.log(PI);
+    const circumFerence = getCircumference(6);
+    console.log(circumFerence);
+    const area = getArea(8);
+    console.log(area);
+    const volume = getVolume(4);
+    console.log(volume);
+};
+
+function errorHandlingFunc() {
+    try {
+        console.log("Trying here.");
+    }
+    catch (error) {
+        console.log("Catching error here.");
+        console.error(error);
+    }
+    finally {
+        console.log("Will be executed anyways.");
+    }
+    console.log("You have reached the end of error handler.");
+
+    try {
+        const dividend = Number(window.prompt("Enter a dividend: "));
+        const divisor = Number(window.prompt("Enter a divisor: "));
+
+        if (divisor == 0) {
+            throw new Error("You can't divide by zero (0) !");
+        }
+        if (isNaN(dividend) || isNaN(divisor)) {
+            throw new Error("Divident and divisor type must be a number!");
+        }
+
+        const result = dividend / divisor;
+        console.log(result);
+    }
+    catch (error) {
+        console.error(error);
+    }
+    console.log("You have reached the end of error handler.");
+};
 
 myGPA();
 // myPrompt();
@@ -1350,4 +1387,6 @@ sortFunc();
 shuffleArrFunc();
 closureFunc();
 // setTimeoutFunc();
+// esModulesFunc();
 console.clear()
+errorHandlingFunc()
