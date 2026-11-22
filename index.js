@@ -1360,6 +1360,22 @@ function DOMFunc() { // DOM - Document Object Model
     welcomeMssg.textContent += username === "" ? "Быдло ебанное" : username
 };
 
+function elementSelectorsFunc() {
+    const fruits = document.getElementsByClassName("fruits");
+    const colors = ["green", "yellow", "red"];
+
+    fruits[0].textContent = "Apple"
+    // fruits[0].style.backgroundColor = "green";
+    fruits[1].textContent = "Banana"
+    // fruits[1].style.backgroundColor = "yellow";
+    fruits[2].textContent = "Strawberry"
+    // fruits[2].style.backgroundColor = "red";
+
+    Array.from(fruits).forEach((fruit, index) => {
+        fruit.style.backgroundColor = colors[index];
+    })
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1403,5 +1419,6 @@ closureFunc();
 // setTimeoutFunc();
 // esModulesFunc();
 // errorHandlingFunc();
-console.clear()
 DOMFunc();
+console.clear()
+elementSelectorsFunc();
