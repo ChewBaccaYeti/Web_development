@@ -1346,6 +1346,20 @@ function errorHandlingFunc() {
     console.log("You have reached the end of error handler.");
 };
 
+function DOMFunc() { // DOM - Document Object Model
+    console.group("Group log", document)
+    console.log(document);
+    console.dir(document);
+    console.dirxml(document);
+    console.info("Info log", document)
+    console.profile("Profile log", document)
+    // console.table(document)
+
+    const username = "";
+    const welcomeMssg = document.getElementById("welcomeMssg");
+    welcomeMssg.textContent += username === "" ? "Быдло ебанное" : username
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1388,5 +1402,6 @@ shuffleArrFunc();
 closureFunc();
 // setTimeoutFunc();
 // esModulesFunc();
+// errorHandlingFunc();
 console.clear()
-errorHandlingFunc()
+DOMFunc();
