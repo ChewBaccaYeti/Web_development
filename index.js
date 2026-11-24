@@ -1376,6 +1376,42 @@ function elementSelectorsFunc() {
     })
 };
 
+function DOMNavigationFunc() {
+    // .nextElementSibling
+    // .previousElementSibling
+    // .parentElement
+    // .children
+    const fruits = ["Apple", "Banana", "Orange", "Kiwi", "Mango"];
+    // const vegetables = ["Onion", "Tomatoes", "Potatoes", "Cucumber", "Carrot"]
+
+    const parentNode = document.getElementById("DOMNavDiv");
+    const ul = document.createElement("ul");
+
+    fruits.forEach((fruit) => {
+        let li = document.createElement("li")
+        li.textContent = fruit
+
+        ul.appendChild(li)
+    });
+
+    parentNode.appendChild(ul);
+
+    ul.id = "DOMNavUList";
+
+    const ulElements = document.querySelectorAll("#DOMNavUList");
+
+    ulElements.forEach((ulElement) => {
+        const firstElement = ulElement.firstElementChild
+        const lastElement = ulElement.lastElementChild
+        if (firstElement) {
+            firstElement.style.backgroundColor = "red"
+        }
+        if (lastElement) {
+            lastElement.style.backgroundColor = "green"
+        }
+    })
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1420,5 +1456,6 @@ closureFunc();
 // esModulesFunc();
 // errorHandlingFunc();
 DOMFunc();
-console.clear()
 elementSelectorsFunc();
+console.clear()
+DOMNavigationFunc();
