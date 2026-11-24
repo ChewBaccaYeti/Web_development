@@ -1412,6 +1412,30 @@ function DOMNavigationFunc() {
     })
 };
 
+function addAndChangeHTMLFunc() {
+    // #1 create the element
+    const newH1 = document.createElement("h1");
+
+    // #2 add attr/props
+    newH1.textContent = "I am appended h1 element!";
+    newH1.style.color = "blue";
+
+    // #3 append element to the DOM
+    // document.body.prepend(newH1);
+    const js_container = document.querySelector(".JS_container");
+    js_container.append(newH1);
+
+    // #4 select id=boxes
+    const boxDiv = document.querySelector(".boxDiv")
+    // document.getElementById("box1").append(newH1);
+    // const box3 = document.getElementById("box3");
+    // boxDiv.insertBefore(newH1, box3)
+
+    // by index 
+    const boxD = document.querySelectorAll(".boxD");
+    boxDiv.insertBefore(newH1, boxD[1])
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1457,5 +1481,6 @@ closureFunc();
 // errorHandlingFunc();
 DOMFunc();
 elementSelectorsFunc();
-console.clear()
 DOMNavigationFunc();
+console.clear()
+addAndChangeHTMLFunc();
