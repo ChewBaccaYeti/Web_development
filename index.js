@@ -1436,6 +1436,159 @@ function addAndChangeHTMLFunc() {
     boxDiv.insertBefore(newH1, boxD[1])
 };
 
+function exerFunc() {
+    const fruits = [
+        {
+            id: 1, // 0
+            name: "Apple",
+            color: "Red",
+            calories: 52,
+            price: 2.50
+        },
+        {
+            id: 2,
+            name: "Banana",
+            color: "Yellow",
+            calories: 89,
+            price: 3.20
+        },
+        {
+            id: 3,
+            name: "Orange",
+            color: "Orange",
+            calories: 47,
+            price: 2.80
+        },
+        {
+            id: 4,
+            name: "Kiwi",
+            color: "Brown",
+            calories: 61,
+            price: 5.50
+        },
+        {
+            id: 5,
+            name: "Strawberry",
+            color: "Red",
+            calories: 32,
+            price: 8.90
+        }
+    ];
+
+    const oneMore = {
+        id: 5,
+        name: "Strawberry",
+        color: "Red",
+        calories: 32,
+        price: 8.90
+    }
+
+    for (fruit of fruits) {
+        console.log([fruit.name, fruit.id])
+    }
+
+    for (prop in oneMore) {
+        console.log(prop, oneMore[prop])
+    }
+
+    function fib(n) {
+        if (n <= 1) return n
+
+        let prev = 0
+        let curr = 1
+
+        for (let i = 2; i <= n; i++) {
+            [prev, curr] = [curr, prev + curr]
+        }
+        return curr
+    }
+
+    function arrNums() {
+        let arrNum = []
+        let fibRes = fib(256)
+        arrNum.push(fibRes)
+
+        arrNum.reduce((acc, n) => {
+            return acc * n
+        })
+        console.log(arrNum)
+        return arrNum
+    } arrNums()
+
+    function stackFunc() {
+        class Stack {
+            constructor() {
+                this.items = []
+            }
+            push(element) {
+                this.items.push(element)
+            }
+
+            pop() {
+                return this.items.pop()
+            }
+
+            peek() {
+                return this.isEmpty() ? null : this.items[this.items.length - 1]
+            }
+
+            size() {
+                return this.items.length
+            }
+
+            isEmpty() {
+                return this.items.length === 0
+            }
+        }
+        const stack = new Stack()
+        stack.push(5),
+            stack.push(30),
+            stack.push(15),
+            stack.pop() // remove 15
+
+        console.log(
+            stack.isEmpty(),
+            `Peek: ${stack.peek()}`,
+            stack
+        )
+    } stackFunc()
+
+    function queueFunc() {
+        class Queue {
+            constructor() {
+                this.items = []
+            }
+
+            enqueue(item) {
+                this.items.push(item)
+            }
+
+            dequeue() {
+                return this.items.shift()
+            }
+
+            peek() {
+                return this.items[0]
+            }
+
+            size() {
+                return this.items.length
+            }
+
+            isEmpty() {
+                return this.items.length === 0
+            }
+        }
+
+        const queue = new Queue()
+        queue.enqueue(5)
+        queue.enqueue(10)
+        queue.enqueue(15)
+        queue.dequeue()
+        console.log(queue.isEmpty(), queue.peek(), queue.size())
+    } queueFunc()
+}
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1482,5 +1635,6 @@ closureFunc();
 DOMFunc();
 elementSelectorsFunc();
 DOMNavigationFunc();
-console.clear()
 addAndChangeHTMLFunc();
+console.clear()
+exerFunc();

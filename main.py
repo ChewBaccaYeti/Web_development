@@ -547,6 +547,20 @@ def main():
 
     print("\n======")
 
+    def my_map(my_func, my_iter):
+        result = []
+        for item in my_iter:
+            new_item = my_func(item)
+            result.append(new_item)
+        return result
+
+    nums = [3, 5, 7, 4, 2, 6]
+
+    cubed = my_map(lambda X: X**3, nums) # anonym function
+    print(cubed)
+
+    print("\n======")
+
 
 if __name__ == "__main__":
     main()
