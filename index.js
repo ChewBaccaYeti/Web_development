@@ -1436,6 +1436,7 @@ function addAndChangeHTMLFunc() {
     boxDiv.insertBefore(newH1, boxD[1])
 };
 
+//! Exer
 function exerFunc() {
     const fruits = [
         {
