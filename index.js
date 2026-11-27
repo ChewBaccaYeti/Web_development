@@ -1590,6 +1590,26 @@ function exerFunc() {
     } queueFunc()
 }
 
+function mouseEvents() {
+    const mouseEventsDiv = document.getElementById("mouseEventsDiv")
+    const mouseEventsBtn = document.getElementById("mouseEventsBtn")
+
+    mouseEventsBtn.addEventListener("click", (event) => {
+        mouseEventsDiv.style.backgroundColor = "tomato"
+        mouseEventsDiv.textContent = "OUCH!"
+    })
+
+    mouseEventsBtn.addEventListener("mouseover", (event) => {
+        mouseEventsDiv.style.backgroundColor = "yellow"
+        mouseEventsDiv.textContent = "DON'T DO IT!"
+    })
+
+    mouseEventsBtn.addEventListener("mouseout", (event) => {
+        mouseEventsDiv.style.backgroundColor = "lightgreen"
+        mouseEventsDiv.textContent = "TOUCH ME AGAIN!"
+    })
+}
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1637,5 +1657,6 @@ DOMFunc();
 elementSelectorsFunc();
 DOMNavigationFunc();
 addAndChangeHTMLFunc();
-console.clear()
 exerFunc();
+console.clear()
+mouseEvents()
