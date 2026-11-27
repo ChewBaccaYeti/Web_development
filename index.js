@@ -768,7 +768,7 @@ function classFunc() {
             Energy base: ${this.energy},
             Primary weapon: ${this.weapon},
             Status: [${this.status ? "Active" : "Watch mode"}],
-            Command phrase: '${this.assume()} ${this.command()}',
+            Command phrase: "${this.assume()} ${this.command()}",
             Rank: ${this.rank.toFixed(0)}`)
         }
     }
@@ -793,14 +793,14 @@ function staticMethodFunc() {
     }
 
     class User {
-        static userCount = 0 // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
+        static userCount = 0 // static methos mean it belongs to orignal/Parent class only, no child/exaplary can"t use it.
 
         constructor(username) {
             this.username = username,
                 User.userCount++
         }
 
-        static getUserCount() { // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
+        static getUserCount() { // static methos mean it belongs to orignal/Parent class only, no child/exaplary can"t use it.
             return console.log(`Current amount of user: ${User.userCount}`)
         }
 
@@ -848,7 +848,7 @@ function inheritanceFunc() {
             this.runSpeed = runSpeed
         }
 
-        static name = "Rabbit" // static methos mean it belongs to orignal/Parent class only, no child/exaplary can't use it.
+        static name = "Rabbit" // static methos mean it belongs to orignal/Parent class only, no child/exaplary can"t use it.
 
         run() {
             console.log(
@@ -1391,7 +1391,7 @@ function DOMNavigationFunc() {
         let li = document.createElement("li")
         li.textContent = fruit
 
-        ul.appendChild(li)
+        ul.appendChild(li);
     });
 
     parentNode.appendChild(ul);
@@ -1409,7 +1409,7 @@ function DOMNavigationFunc() {
         if (lastElement) {
             lastElement.style.backgroundColor = "green"
         }
-    })
+    });
 };
 
 function addAndChangeHTMLFunc() {
@@ -1426,14 +1426,14 @@ function addAndChangeHTMLFunc() {
     js_container.append(newH1);
 
     // #4 select id=boxes
-    const boxDiv = document.querySelector(".boxDiv")
+    const boxDiv = document.querySelector(".boxDiv");
     // document.getElementById("box1").append(newH1);
     // const box3 = document.getElementById("box3");
-    // boxDiv.insertBefore(newH1, box3)
+    // boxDiv.insertBefore(newH1, box3);
 
     // by index 
     const boxD = document.querySelectorAll(".boxD");
-    boxDiv.insertBefore(newH1, boxD[1])
+    boxDiv.insertBefore(newH1, boxD[1]);
 };
 
 //! Exer
@@ -1502,7 +1502,7 @@ function exerFunc() {
             [prev, curr] = [curr, prev + curr]
         }
         return curr
-    }
+    };
 
     function arrNums() {
         let arrNum = []
@@ -1514,7 +1514,7 @@ function exerFunc() {
         })
         console.log(arrNum)
         return arrNum
-    } arrNums()
+    }; arrNums();
 
     function stackFunc() {
         class Stack {
@@ -1552,7 +1552,7 @@ function exerFunc() {
             `Peek: ${stack.peek()}`,
             stack
         )
-    } stackFunc()
+    }; stackFunc();
 
     function queueFunc() {
         class Queue {
@@ -1587,8 +1587,8 @@ function exerFunc() {
         queue.enqueue(15)
         queue.dequeue()
         console.log(queue.isEmpty(), queue.peek(), queue.size())
-    } queueFunc()
-}
+    }; queueFunc();
+};
 
 function mouseEvents() {
     const mouseEventsDiv = document.getElementById("mouseEventsDiv")
@@ -1596,19 +1596,59 @@ function mouseEvents() {
 
     mouseEventsBtn.addEventListener("click", (event) => {
         mouseEventsDiv.style.backgroundColor = "tomato"
-        mouseEventsDiv.textContent = "OUCH!"
+        mouseEventsDiv.textContent = "OUCH! 😭"
     })
 
     mouseEventsBtn.addEventListener("mouseover", (event) => {
         mouseEventsDiv.style.backgroundColor = "yellow"
-        mouseEventsDiv.textContent = "DON'T DO IT!"
+        mouseEventsDiv.textContent = "DON'T DO IT! 🥴"
     })
 
     mouseEventsBtn.addEventListener("mouseout", (event) => {
         mouseEventsDiv.style.backgroundColor = "lightgreen"
-        mouseEventsDiv.textContent = "TOUCH ME AGAIN!"
+        mouseEventsDiv.textContent = "TOUCH ME AGAIN! 🤨"
     })
-}
+
+    document.addEventListener("keydown", (event) => {
+        mouseEventsDiv.style.backgroundColor = "lightblue"
+        mouseEventsDiv.textContent = "😵"
+    })
+
+    document.addEventListener("keyup", (event) => {
+        mouseEventsDiv.style.backgroundColor = "purple"
+        mouseEventsDiv.textContent = "🫩"
+    })
+
+    const moveAmount = 10
+    let x = 0
+    let y = 0
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key.startsWith("Arrow")) {
+
+            event.preventDefault() // for scrolling
+
+            switch (event.key) {
+                case "ArrowUp":
+                    y -= moveAmount;
+                    break;
+                case "ArrowDown":
+                    y += moveAmount;
+                    break;
+                case "ArrowLeft":
+                    x -= moveAmount;
+                    break;
+                case "ArrowRight":
+                    x += moveAmount;
+                    break;
+            }
+
+            mouseEventsDiv.style.top = `${y}px`;
+            mouseEventsDiv.style.left = `${x}px`;
+        }
+    })
+};
 
 myGPA();
 // myPrompt();
@@ -1659,4 +1699,4 @@ DOMNavigationFunc();
 addAndChangeHTMLFunc();
 exerFunc();
 console.clear()
-mouseEvents()
+mouseEvents();

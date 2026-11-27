@@ -155,7 +155,8 @@ body {
         width: 250px;
         height: 250px;
         background-color: skyblue;
-        font-size: medium;
+        font-size: large;
+        position: relative;
         font-family:
             system-ui,
             -apple-system,
