@@ -622,7 +622,7 @@ function filterFunc() {
     console.log(namesLength);
 };
 
-function reduceFunce() {
+function reduceFunc() {
     const prices = [1, 3, 5, 7, 9, 11, 13];
     const totalSum = prices.reduce(sumNum);
     const totalMulti = prices.reduce(multiNum);
@@ -1846,7 +1846,7 @@ callbackFunc();
 forEachFunc();
 mapFunc();
 filterFunc();
-reduceFunce();
+reduceFunc();
 declarExpressFunc();
 objectFunc();
 contructorFunc();
