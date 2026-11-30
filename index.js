@@ -1650,6 +1650,176 @@ function mouseEvents() {
     })
 };
 
+const myArray = [1, 2, 3, 4, 5, 6]
+myArray.map(x => x + 2)
+console.log(myArray)
+
+const myObject = { name: 'John', age: 25 };
+console.log(myObject['name'])
+
+myObject.age = 26
+myObject.city = 'New York'
+
+myObject.garbage = 'garbage'
+delete myObject.garbage
+
+// const mySet = ([1, 2, 3, 4, 5, 6])
+// mySet.add(7)
+// mySet.delete(1)
+// console.log(mySet)
+
+// const mySet2 = new Set([4, 5, 6, 7, 8]);
+
+// const myUnionSet = new Set([...mySet, ...mySet2])
+// console.log(myUnionSet)
+
+// const myIntersectionSet = new Set([...myUnionSet].filter(x => myUnionSet.has(x)))
+// console.log(myIntersectionSet)
+
+// const myDifferenceSet = new Set([...myUnionSet].filter(x => !myUnionSet.has(x)))
+// console.log(myDifferenceSet)
+
+// const mySymmetricSet = new Set([...mySet].filter(x => mySet.has(x)).concat([...mySet2].filter(y => !mySet2.has(y))))
+// console.log(mySymmetricSet)
+
+function queueFunc() {
+    class Queue {
+        constructor() {
+            this.elements = {}
+            this.head = 0
+            this.tail = 0
+        }
+
+        enqueue(element) {
+            this.elements[this.tail] = element
+            this.tail++
+        }
+
+        dequeue() {
+            const item = this.elements[this.head]
+            delete this.elements[this.head]
+            this.head++
+            return item
+        }
+
+        peek() {
+            return this.elements[this.head]
+        }
+
+        get length() {
+            return this.tail - this.head
+        }
+
+        get isEmpty() {
+            return this.length === 0
+        }
+    }
+
+    const q = new Queue()
+
+    q.enqueue('a')
+    q.enqueue('b')
+    q.enqueue('c')
+
+    console.log(q.elements)
+
+    q.dequeue()
+    console.log(q.peek())
+    console.log(q.length)
+    console.log(q.isEmpty)
+}; queueFunc();
+
+function showLinkedList() {
+    class Node {
+        constructor(data = null) {
+            this.data = data
+            this.next = null
+        }
+    }
+
+    class LinkedList {
+        constructor() {
+            this.head = null
+        }
+
+        insertAtEnd(data) {
+            if (!this.head) {
+                this.head = new Node(data)
+            } else {
+                let current = this.head
+                while (current.next) {
+                    current = current.next
+                }
+                current.next = new Node(data)
+            }
+        }
+
+        insertAtBeggining(data) {
+            const newNode = new Node(data)
+            newNode.next = this.head
+            this.head = newNode
+        }
+
+        insertAfter(prevNode, data) {
+            if (!prevNode) {
+                return
+            }
+            const newNode = new Node(data)
+            newNode.next = prevNode.next
+            prevNode.next = newNode
+        }
+
+        searchElement(data) {
+            let current = this.head
+            while (current) {
+                if (current.data === data) {
+                    return current
+                }
+                current = current.next
+            }
+            return null
+        }
+
+        deleteNode(key) {
+            let cur = this.head;
+            if (cur && cur.data === key) {
+                this.head = cur.next;
+                cur = null;
+                return;
+            }
+            let prev = null;
+            while (cur && cur.data !== key) {
+                prev = cur;
+                cur = cur.next;
+            }
+            if (cur === null) {
+                return;
+            }
+            prev.next = cur.next;
+            cur = null;
+        }
+    }
+
+    const llist = new LinkedList()
+    llist.insertAtBeggining(5)
+}; showLinkedList();
+
+function hashTableFunc() {
+    const hashTable = new Map()
+
+    hashTable.set('key', 'value')
+    hashTable.set('name', 'Joe')
+    hashTable.set('pet', 'dog')
+    hashTable.set('hobby', 'riding')
+
+    hashTable.delete('key')
+
+    const hashValue = hashTable.get('pet')
+
+    console.log(hashValue)
+    console.log(hashTable)
+}; hashTableFunc();
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1698,5 +1868,5 @@ elementSelectorsFunc();
 DOMNavigationFunc();
 addAndChangeHTMLFunc();
 exerFunc();
-console.clear()
+// console.clear()
 mouseEvents();
