@@ -1654,13 +1654,13 @@ const myArray = [1, 2, 3, 4, 5, 6]
 myArray.map(x => x + 2)
 console.log(myArray)
 
-const myObject = { name: 'John', age: 25 };
-console.log(myObject['name'])
+const myObject = { name: "John", age: 25 };
+console.log(myObject["name"])
 
 myObject.age = 26
-myObject.city = 'New York'
+myObject.city = "New York"
 
-myObject.garbage = 'garbage'
+myObject.garbage = "garbage"
 delete myObject.garbage
 
 // const mySet = ([1, 2, 3, 4, 5, 6])
@@ -1717,9 +1717,9 @@ function queueFunc() {
 
     const q = new Queue()
 
-    q.enqueue('a')
-    q.enqueue('b')
-    q.enqueue('c')
+    q.enqueue("a")
+    q.enqueue("b")
+    q.enqueue("c")
 
     console.log(q.elements)
 
@@ -1807,18 +1807,33 @@ function showLinkedList() {
 function hashTableFunc() {
     const hashTable = new Map()
 
-    hashTable.set('key', 'value')
-    hashTable.set('name', 'Joe')
-    hashTable.set('pet', 'dog')
-    hashTable.set('hobby', 'riding')
+    hashTable.set("key", "value")
+    hashTable.set("name", "Joe")
+    hashTable.set("pet", "dog")
+    hashTable.set("hobby", "riding")
 
-    hashTable.delete('key')
+    hashTable.delete("key")
 
-    const hashValue = hashTable.get('pet')
+    const hashValue = hashTable.get("pet")
 
     console.log(hashValue)
     console.log(hashTable)
 }; hashTableFunc();
+
+function hideElFunc() {
+    const hideElBtn = document.getElementById("hideElBtn")
+    const hideElImg = document.getElementById("hideElImg")
+
+    hideElBtn.addEventListener("click", event => {
+        if (hideElImg.style.visibility === "hidden") {
+            hideElBtn.textContent = "Hide"
+            hideElImg.style.visibility = "visible"
+        } else {
+            hideElBtn.textContent = "Show"
+            hideElImg.style.visibility = "hidden"
+        }
+    })
+};
 
 myGPA();
 // myPrompt();
@@ -1868,5 +1883,6 @@ elementSelectorsFunc();
 DOMNavigationFunc();
 addAndChangeHTMLFunc();
 exerFunc();
-// console.clear()
 mouseEvents();
+console.clear()
+hideElFunc();
