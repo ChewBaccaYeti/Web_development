@@ -148,6 +148,15 @@ body {
         height: 125px;
     }
 
+    .nodeBtn {
+        background-color: burlywood;
+        border-radius: 0.25em;
+        border: 0.25em solid skyblue;
+        margin: 0.25em;
+        padding: 0.25em;
+        width: auto;
+    }
+
     #mouseEventsDiv {
         display: flex;
         align-items: center;

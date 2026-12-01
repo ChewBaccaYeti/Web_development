@@ -1835,6 +1835,58 @@ function hideElFunc() {
     })
 };
 
+function nodeListFunc() {
+    let nodeBtns = document.querySelectorAll(".nodeBtn")
+    const list = document.querySelector(".nodeList");
+    const newItem = document.createElement("li");
+
+    nodeBtns.forEach((btn) => {
+        btn.style.backgroundColor = "green"
+        btn.textContent += " 😭"
+    })
+
+    nodeBtns.forEach(btn => {
+        btn.addEventListener("click", event => {
+            if (event.target.style.backgroundColor === "green") {
+                event.target.style.backgroundColor = "burlywood"
+            } else {
+                event.target.style.backgroundColor = "green"
+            }
+        })
+
+        btn.addEventListener("mouseover", event => {
+            event.target.textContent = "HELLDIVAAAA!"
+            event.target.style.backgroundColor = "goldenrod"
+        })
+
+        btn.addEventListener("mouseout", event => {
+            event.target.textContent = "ELIMINATED"
+            event.target.style.backgroundColor = "red"
+        })
+    })
+
+    //? Creating new node
+    // 1 STEP
+    const newNodeBtn = document.createElement("button");
+    // 2 STEP
+    newNodeBtn.textContent = "Imposter!"
+    // 3 STEP
+    newNodeBtn.classList.add("nodeBtn")
+    // 4 STEP
+    newItem.appendChild(newNodeBtn);
+    list.appendChild(newItem);
+
+    //! Remove an element
+
+    // nodeBtns.forEach(btn => {
+    //     btn.addEventListener("click", event => {
+    //         event.target.remove()
+    //         nodeBtns = document.querySelectorAll(".nodeBtn")
+    //         console.log(nodeBtns)
+    //     })
+    // })
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1884,5 +1936,6 @@ DOMNavigationFunc();
 addAndChangeHTMLFunc();
 exerFunc();
 mouseEvents();
-console.clear()
 hideElFunc();
+console.clear()
+nodeListFunc();
