@@ -157,6 +157,30 @@ body {
         width: auto;
     }
 
+    #classListBtn {
+        font-size: 4rem;
+        margin: 10px;
+        border: none;
+        border-radius: 5px;
+        padding: 10px 15px;
+    }
+
+    .enabled {
+        background-color: rgb(7, 127, 239);
+        color: white;
+    }
+
+    .disabled {
+        background-color: grey;
+        color: gainsboro;
+    }
+
+    .hover {
+        background-color: rgba(7, 127, 239, 0.679);
+        color: aliceblue;
+        transition: cubic-bezier(0.075, 0.82, 0.165, 1);
+    }
+
     #mouseEventsDiv {
         display: flex;
         align-items: center;

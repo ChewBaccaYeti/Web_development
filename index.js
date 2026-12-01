@@ -1887,6 +1887,35 @@ function nodeListFunc() {
     // })
 };
 
+function classListFunc() {
+    const classListBtn = document.getElementById("classListBtn")
+
+    classListBtn.addEventListener("click", event => {
+        event.target.classList.toggle("enabled")
+    })
+
+    // classListBtn.addEventListener("click", event => {
+    //     event.target.classList.replace("enabled", "disabled")
+    // classListBtn.setAttribute("disabled")
+    // })
+
+    classListBtn.addEventListener("click", event => {
+        if (event.target.classList.contains("disabled")) {
+            event.target.textContent += " ENABLED 🤨"
+        } else {
+            event.target.classList.replace("enabled", "disabled")
+        }
+    })
+
+    classListBtn.addEventListener("mouseover", event => {
+        event.target.classList.add("hover")
+    })
+
+    classListBtn.addEventListener("mouseout", event => {
+        event.target.classList.remove("hover")
+    })
+};
+
 myGPA();
 // myPrompt();
 myUserName();
@@ -1937,5 +1966,6 @@ addAndChangeHTMLFunc();
 exerFunc();
 mouseEvents();
 hideElFunc();
-console.clear()
 nodeListFunc();
+console.clear()
+classListFunc();
