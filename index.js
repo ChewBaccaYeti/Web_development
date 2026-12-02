@@ -1436,6 +1436,260 @@ function addAndChangeHTMLFunc() {
     boxDiv.insertBefore(newH1, boxD[1]);
 };
 
+function mouseEvents() {
+    const mouseEventsDiv = document.getElementById("mouseEventsDiv")
+    const mouseEventsBtn = document.getElementById("mouseEventsBtn")
+
+    mouseEventsBtn.addEventListener("click", (event) => {
+        mouseEventsDiv.style.backgroundColor = "tomato"
+        mouseEventsDiv.textContent = "OUCH! 😭"
+    })
+
+    mouseEventsBtn.addEventListener("mouseover", (event) => {
+        mouseEventsDiv.style.backgroundColor = "yellow"
+        mouseEventsDiv.textContent = "DON'T DO IT! 🥴"
+    })
+
+    mouseEventsBtn.addEventListener("mouseout", (event) => {
+        mouseEventsDiv.style.backgroundColor = "lightgreen"
+        mouseEventsDiv.textContent = "TOUCH ME AGAIN! 🤨"
+    })
+
+    document.addEventListener("keydown", (event) => {
+        mouseEventsDiv.style.backgroundColor = "lightblue"
+        mouseEventsDiv.textContent = "😵"
+    })
+
+    document.addEventListener("keyup", (event) => {
+        mouseEventsDiv.style.backgroundColor = "purple"
+        mouseEventsDiv.textContent = "🫩"
+    })
+
+    const moveAmount = 10
+    let x = 0
+    let y = 0
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key.startsWith("Arrow")) {
+
+            event.preventDefault() // for scrolling
+
+            switch (event.key) {
+                case "ArrowUp":
+                    y -= moveAmount;
+                    break;
+                case "ArrowDown":
+                    y += moveAmount;
+                    break;
+                case "ArrowLeft":
+                    x -= moveAmount;
+                    break;
+                case "ArrowRight":
+                    x += moveAmount;
+                    break;
+            }
+
+            mouseEventsDiv.style.top = `${y}px`;
+            mouseEventsDiv.style.left = `${x}px`;
+        }
+    })
+};
+
+function hideElFunc() {
+    const hideElBtn = document.getElementById("hideElBtn")
+    const hideElImg = document.getElementById("hideElImg")
+
+    hideElBtn.addEventListener("click", event => {
+        if (hideElImg.style.visibility === "hidden") {
+            hideElBtn.textContent = "Hide"
+            hideElImg.style.visibility = "visible"
+        } else {
+            hideElBtn.textContent = "Show"
+            hideElImg.style.visibility = "hidden"
+        }
+    })
+};
+
+function nodeListFunc() {
+    let nodeBtns = document.querySelectorAll(".nodeBtn")
+    const list = document.querySelector(".nodeList");
+    const newItem = document.createElement("li");
+
+    nodeBtns.forEach((btn) => {
+        btn.style.backgroundColor = "green"
+        btn.textContent += " 😭"
+    })
+
+    nodeBtns.forEach(btn => {
+        btn.addEventListener("click", event => {
+            if (event.target.style.backgroundColor === "green") {
+                event.target.style.backgroundColor = "burlywood"
+            } else {
+                event.target.style.backgroundColor = "green"
+            }
+        })
+
+        btn.addEventListener("mouseover", event => {
+            event.target.textContent = "HELLDIVAAAA!"
+            event.target.style.backgroundColor = "goldenrod"
+        })
+
+        btn.addEventListener("mouseout", event => {
+            event.target.textContent = "ELIMINATED"
+            event.target.style.backgroundColor = "red"
+        })
+    })
+
+    //? Creating new node
+    // 1 STEP
+    const newNodeBtn = document.createElement("button");
+    // 2 STEP
+    newNodeBtn.textContent = "Imposter!"
+    // 3 STEP
+    newNodeBtn.classList.add("nodeBtn")
+    // 4 STEP
+    newItem.appendChild(newNodeBtn);
+    list.appendChild(newItem);
+
+    //! Remove an element
+
+    // nodeBtns.forEach(btn => {
+    //     btn.addEventListener("click", event => {
+    //         event.target.remove()
+    //         nodeBtns = document.querySelectorAll(".nodeBtn")
+    //         console.log(nodeBtns)
+    //     })
+    // })
+};
+
+function classListFunc() {
+    const classListBtn = document.getElementById("classListBtn")
+
+    classListBtn.addEventListener("click", event => {
+        event.target.classList.toggle("enabled")
+    })
+
+    // classListBtn.addEventListener("click", event => {
+    //     event.target.classList.replace("enabled", "disabled")
+    // classListBtn.setAttribute("disabled")
+    // })
+
+    classListBtn.addEventListener("click", event => {
+        if (event.target.classList.contains("disabled")) {
+            event.target.textContent += " ENABLED 🤨"
+        } else {
+            event.target.classList.replace("enabled", "disabled")
+        }
+    })
+
+    classListBtn.addEventListener("mouseover", event => {
+        event.target.classList.add("hover")
+    })
+
+    classListBtn.addEventListener("mouseout", event => {
+        event.target.classList.remove("hover")
+    })
+};
+
+function callbackHellFunc() { // commented
+    function task1(callback) {
+        setTimeout(() => {
+            console.log("Task #1 completed.")
+            callback()
+        }, 2000)
+    }
+    function task2(callback) {
+        setTimeout(() => {
+            console.log("Task #2 completed.")
+            callback()
+        }, 1500)
+    }
+    function task3(callback) {
+        setTimeout(() => {
+            console.log("Task #3 completed.")
+            callback()
+        }, 3000)
+    }
+    function task4(callback) {
+        setTimeout(() => {
+            console.log("Task #4 completed.")
+            callback()
+        }, 1000)
+    }
+
+    // task1()
+    // task2()
+    // task3()
+    // task4()
+    // console.log("All tasks completed.")
+
+    task1(() => {
+        task2(() => {
+            task3(() => {
+                task4(() => {
+                    console.log("All tasks completed.")
+                })
+            })
+        })
+    })
+};
+
+myGPA();
+// myPrompt();
+myUserName();
+// myAge();
+checkType();
+constantsCheck();
+myCounter();
+getRandomNum();
+getChecked();
+mapArr();
+stringParams();
+chainingMethods();
+logOps();
+strictEqu();
+// whileLoop();
+forLoop();
+// guessNumGame();
+tempConvert(onclick);
+funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
+arrStruct();
+spreadArr();
+restArr();
+callbackFunc();
+forEachFunc();
+mapFunc();
+filterFunc();
+reduceFunc();
+declarExpressFunc();
+objectFunc();
+contructorFunc();
+classFunc();
+staticMethodFunc();
+inheritanceFunc();
+setGetFunc();
+destructuringFunc();
+nestedObjFunc();
+arrayOfObjects();
+sortFunc();
+shuffleArrFunc();
+closureFunc();
+// setTimeoutFunc();
+// esModulesFunc();
+// errorHandlingFunc();
+DOMFunc();
+elementSelectorsFunc();
+DOMNavigationFunc();
+addAndChangeHTMLFunc();
+exerFunc();
+mouseEvents();
+hideElFunc();
+nodeListFunc();
+classListFunc();
+// callbackHellFunc();
+console.clear()
+
 //! Exer
 function exerFunc() {
     const fruits = [
@@ -1588,66 +1842,6 @@ function exerFunc() {
         queue.dequeue()
         console.log(queue.isEmpty(), queue.peek(), queue.size())
     }; queueFunc();
-};
-
-function mouseEvents() {
-    const mouseEventsDiv = document.getElementById("mouseEventsDiv")
-    const mouseEventsBtn = document.getElementById("mouseEventsBtn")
-
-    mouseEventsBtn.addEventListener("click", (event) => {
-        mouseEventsDiv.style.backgroundColor = "tomato"
-        mouseEventsDiv.textContent = "OUCH! 😭"
-    })
-
-    mouseEventsBtn.addEventListener("mouseover", (event) => {
-        mouseEventsDiv.style.backgroundColor = "yellow"
-        mouseEventsDiv.textContent = "DON'T DO IT! 🥴"
-    })
-
-    mouseEventsBtn.addEventListener("mouseout", (event) => {
-        mouseEventsDiv.style.backgroundColor = "lightgreen"
-        mouseEventsDiv.textContent = "TOUCH ME AGAIN! 🤨"
-    })
-
-    document.addEventListener("keydown", (event) => {
-        mouseEventsDiv.style.backgroundColor = "lightblue"
-        mouseEventsDiv.textContent = "😵"
-    })
-
-    document.addEventListener("keyup", (event) => {
-        mouseEventsDiv.style.backgroundColor = "purple"
-        mouseEventsDiv.textContent = "🫩"
-    })
-
-    const moveAmount = 10
-    let x = 0
-    let y = 0
-
-    document.addEventListener("keydown", event => {
-
-        if (event.key.startsWith("Arrow")) {
-
-            event.preventDefault() // for scrolling
-
-            switch (event.key) {
-                case "ArrowUp":
-                    y -= moveAmount;
-                    break;
-                case "ArrowDown":
-                    y += moveAmount;
-                    break;
-                case "ArrowLeft":
-                    x -= moveAmount;
-                    break;
-                case "ArrowRight":
-                    x += moveAmount;
-                    break;
-            }
-
-            mouseEventsDiv.style.top = `${y}px`;
-            mouseEventsDiv.style.left = `${x}px`;
-        }
-    })
 };
 
 const myArray = [1, 2, 3, 4, 5, 6]
@@ -1820,196 +2014,31 @@ function hashTableFunc() {
     console.log(hashTable)
 }; hashTableFunc();
 
-function hideElFunc() {
-    const hideElBtn = document.getElementById("hideElBtn")
-    const hideElImg = document.getElementById("hideElImg")
-
-    hideElBtn.addEventListener("click", event => {
-        if (hideElImg.style.visibility === "hidden") {
-            hideElBtn.textContent = "Hide"
-            hideElImg.style.visibility = "visible"
-        } else {
-            hideElBtn.textContent = "Show"
-            hideElImg.style.visibility = "hidden"
-        }
-    })
-};
-
-function nodeListFunc() {
-    let nodeBtns = document.querySelectorAll(".nodeBtn")
-    const list = document.querySelector(".nodeList");
-    const newItem = document.createElement("li");
-
-    nodeBtns.forEach((btn) => {
-        btn.style.backgroundColor = "green"
-        btn.textContent += " 😭"
-    })
-
-    nodeBtns.forEach(btn => {
-        btn.addEventListener("click", event => {
-            if (event.target.style.backgroundColor === "green") {
-                event.target.style.backgroundColor = "burlywood"
-            } else {
-                event.target.style.backgroundColor = "green"
-            }
-        })
-
-        btn.addEventListener("mouseover", event => {
-            event.target.textContent = "HELLDIVAAAA!"
-            event.target.style.backgroundColor = "goldenrod"
-        })
-
-        btn.addEventListener("mouseout", event => {
-            event.target.textContent = "ELIMINATED"
-            event.target.style.backgroundColor = "red"
-        })
-    })
-
-    //? Creating new node
-    // 1 STEP
-    const newNodeBtn = document.createElement("button");
-    // 2 STEP
-    newNodeBtn.textContent = "Imposter!"
-    // 3 STEP
-    newNodeBtn.classList.add("nodeBtn")
-    // 4 STEP
-    newItem.appendChild(newNodeBtn);
-    list.appendChild(newItem);
-
-    //! Remove an element
-
-    // nodeBtns.forEach(btn => {
-    //     btn.addEventListener("click", event => {
-    //         event.target.remove()
-    //         nodeBtns = document.querySelectorAll(".nodeBtn")
-    //         console.log(nodeBtns)
-    //     })
-    // })
-};
-
-function classListFunc() {
-    const classListBtn = document.getElementById("classListBtn")
-
-    classListBtn.addEventListener("click", event => {
-        event.target.classList.toggle("enabled")
-    })
-
-    // classListBtn.addEventListener("click", event => {
-    //     event.target.classList.replace("enabled", "disabled")
-    // classListBtn.setAttribute("disabled")
-    // })
-
-    classListBtn.addEventListener("click", event => {
-        if (event.target.classList.contains("disabled")) {
-            event.target.textContent += " ENABLED 🤨"
-        } else {
-            event.target.classList.replace("enabled", "disabled")
-        }
-    })
-
-    classListBtn.addEventListener("mouseover", event => {
-        event.target.classList.add("hover")
-    })
-
-    classListBtn.addEventListener("mouseout", event => {
-        event.target.classList.remove("hover")
-    })
-};
-
-function callbackHellFunc() {
-    function task1(callback) {
-        setTimeout(() => {
-            console.log("Task #1 completed.")
-            callback()
-        }, 2000)
+let nums = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10]
+function factorial(n) {
+    if (n === 0) {
+        return 1
+    } else {
+        return n * factorial(n - 1)
     }
-    function task2(callback) {
-        setTimeout(() => {
-            console.log("Task #2 completed.")
-            callback()
-        }, 1500)
-    }
-    function task3(callback) {
-        setTimeout(() => {
-            console.log("Task #3 completed.")
-            callback()
-        }, 3000)
-    }
-    function task4(callback) {
-        setTimeout(() => {
-            console.log("Task #4 completed.")
-            callback()
-        }, 1000)
-    }
+}; console.log(factorial(6), nums.map(factorial));
 
-    // task1()
-    // task2()
-    // task3()
-    // task4()
-    // console.log("All tasks completed.")
+function factorials(n) {
+    console.log("Виклик функції factorial з n = ", n);
+    if (n === 1) {
+        console.log("Базовий випадок, n = 1, повернення 1");
+        return 1;
+    } else {
+        const result = n * factorial(n - 1);
+        console.log("Повернення результату для n = ", n, ": ", result);
+        return result;
+    }
+}; console.log(factorials(5));
 
-    task1(() => {
-        task2(() => {
-            task3(() => {
-                task4(() => {
-                    console.log("All tasks completed.")
-                })
-            })
-        })
-    })
-};
-
-myGPA();
-// myPrompt();
-myUserName();
-// myAge();
-checkType();
-constantsCheck();
-myCounter();
-getRandomNum();
-getChecked();
-mapArr();
-stringParams();
-chainingMethods();
-logOps();
-strictEqu();
-// whileLoop();
-forLoop();
-// guessNumGame();
-tempConvert(onclick);
-funcParams("Venedykt", 29, 3, 7, 8, 2, 10);
-arrStruct();
-spreadArr();
-restArr();
-callbackFunc();
-forEachFunc();
-mapFunc();
-filterFunc();
-reduceFunc();
-declarExpressFunc();
-objectFunc();
-contructorFunc();
-classFunc();
-staticMethodFunc();
-inheritanceFunc();
-setGetFunc();
-destructuringFunc();
-nestedObjFunc();
-arrayOfObjects();
-sortFunc();
-shuffleArrFunc();
-closureFunc();
-// setTimeoutFunc();
-// esModulesFunc();
-// errorHandlingFunc();
-DOMFunc();
-elementSelectorsFunc();
-DOMNavigationFunc();
-addAndChangeHTMLFunc();
-exerFunc();
-mouseEvents();
-hideElFunc();
-nodeListFunc();
-classListFunc();
-console.clear()
-callbackHellFunc();
+function fibonacci(n) {
+    if (n <= 1) {
+        return n
+    } else {
+        return fibonacci(n - 1) + fibonacci(n - 2)
+    }
+}; console.log(fibonacci(256));
