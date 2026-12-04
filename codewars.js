@@ -52,3 +52,15 @@ function highShort(s) {
 function charCodeFunc() {
     return 'Samuel sucks balls'.charCodeAt(7)
 }; console.log(charCodeFunc());
+
+function getCount(str) {
+    const vowels = ["a", "e", "i", "o", "u"]
+    let vowed = ""
+    for (let i = 0; i < str.length; i++) {
+        const char = str[i];
+        if (vowels.includes(char)) {
+            vowed += char
+        }
+    }
+    return vowed.length
+}; console.log(`Line #${getLineNumber()}:`, getCount("abracadabra"));
