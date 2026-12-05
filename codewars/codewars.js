@@ -5,8 +5,7 @@ function getLineNumber() {
     return match ? match[1] : 'unknown';
 }
 
-
-
+const fruits = ["Apple", "Banana", "Orange", "Kiwi", "Mango"];
 
 function grow(arr) {
     const result = arr.reduce((acc, next) => {
@@ -64,3 +63,7 @@ function getCount(str) {
     }
     return vowed.length
 }; console.log(`Line #${getLineNumber()}:`, getCount("abracadabra"));
+
+function getFirstChar(array) {
+    return array.map(item => item[0])
+}; console.log(getFirstChar(fruits));

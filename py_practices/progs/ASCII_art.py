@@ -1,6 +1,8 @@
 from art import text2art
 
-result = text2art("VENEDYKT")
+text = input("What's on your mind? ")
+
+result = text2art(text)
 print(result)
 
 with open("ACSII_art.txt", "a") as f:
