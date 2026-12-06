@@ -30,6 +30,7 @@ class DigitalClock(QWidget):
 
         font_path = (
             Path(__file__).resolve().parents[3]
+            / "Web_development" # repository name, must much the dir of project
             / "assets"
             / "fonts"
             / "ds_digital"
