@@ -1,3 +1,5 @@
+import random
+
 def are_you_playing_banjo(name):
     name = str(name)
 
@@ -78,4 +80,19 @@ def getName():
     print(f"Hello, {name}! The length of your name is {nlen}")
 
 
-getName()
+# getName()
+
+
+def what_is_the_time(time_in_mirror):
+    hours, minutes = map(int, time_in_mirror.split(":"))
+    
+    r_minute = (60 - minutes) % 60
+    r_hour = (11 - hours) if minutes > 0 else (12 - hours)
+    
+    if r_hour <= 0:
+        r_hour += 12
+    
+    return print(f"{r_hour}:{r_minute}")
+
+
+what_is_the_time("05:35")
