@@ -86,13 +86,18 @@ def getName():
 def what_is_the_time(time_in_mirror):
     hours, minutes = map(int, time_in_mirror.split(":"))
     
-    r_minute = (60 - minutes) % 60
+    r_min = (60 - minutes) % 60
     r_hour = (11 - hours) if minutes > 0 else (12 - hours)
     
     if r_hour <= 0:
         r_hour += 12
+
+    hour_str = f"0{r_hour}" if r_hour < 10 else str(r_hour)
+    min_str = f"0{r_min}" if r_min < 10 else str(r_min)
     
-    return print(f"{r_hour}:{r_minute}")
+    real_time = f"{hour_str}:{min_str}"
+    
+    return print(real_time)
 
 
 what_is_the_time("05:35")
