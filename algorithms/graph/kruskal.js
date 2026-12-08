@@ -1,15 +1,15 @@
 // =====================================================================
-// Kruskal's MST / Минимальное остовное дерево по Краскалу
+// Kruskal's MST / Minimum Spanning Tree
 // ---------------------------------------------------------------------
-// Идея:
-//   1. Сортируем рёбра по весу
-//   2. Идём по рёбрам и добавляем в MST, если не создают цикл
-//   3. Проверка цикла через Union-Find (DSU)
-// Time:  O(E log E) — сортировка доминирует
+// Idea:
+//   1. Sort edges by weight.
+//   2. Add edges to the MST in order if they do not create a cycle.
+//   3. Use Union-Find (DSU) to check for cycles.
+// Time:  O(E log E) — sorting dominates
 // Space: O(V)
 //
-// MST = поддерево из V-1 рёбер с минимальной суммой весов,
-//       связывающее все вершины (только для связных неориентированных).
+// An MST contains V-1 edges with the minimum total weight
+// and connects all vertices (for connected, undirected graphs).
 // =====================================================================
 
 class UnionFind {
@@ -22,7 +22,7 @@ class UnionFind {
         }
     }
 
-    // Path compression — почти O(1) амортизированно
+    // Path compression — almost O(1) amortized.
     find(x) {
         if (this.parent.get(x) !== x) {
             this.parent.set(x, this.find(this.parent.get(x)));
@@ -30,11 +30,11 @@ class UnionFind {
         return this.parent.get(x);
     }
 
-    // Union by rank — балансируем дерево
+    // Union by rank keeps the tree balanced.
     union(x, y) {
         const rx = this.find(x);
         const ry = this.find(y);
-        if (rx === ry) return false; // уже в одном множестве — цикл
+        if (rx === ry) return false; // Already in the same set; this edge creates a cycle.
 
         const rankX = this.rank.get(rx);
         const rankY = this.rank.get(ry);
@@ -49,7 +49,7 @@ class UnionFind {
 }
 
 function kruskal(nodes, edges) {
-    // 1. Сортируем рёбра по весу
+    // 1. Sort edges by weight.
     const sorted = [...edges].sort((a, b) => a[2] - b[2]);
 
     const uf = new UnionFind(nodes);
@@ -61,7 +61,7 @@ function kruskal(nodes, edges) {
         if (uf.union(u, v)) {
             mst.push(edge);
             totalWeight += w;
-            if (mst.length === nodes.length - 1) break; // MST готов
+            if (mst.length === nodes.length - 1) break; // The MST is complete.
         }
     }
 

@@ -1,9 +1,9 @@
 """
 =====================================================================
-BFS / Breadth-First Search / Поиск в ширину
+BFS / Breadth-First Search
 ---------------------------------------------------------------------
-Очередь (FIFO). Применение: кратч. путь в невзв. графе, уровни,
-двудольность, компоненты связности.
+Queue (FIFO). Applications: shortest path in an unweighted graph, levels,
+bipartite checks, and connected components.
 Time:  O(V + E)
 Space: O(V)
 =====================================================================
@@ -57,4 +57,4 @@ if __name__ == "__main__":
     res = bfs(graph, "A")
     print(res["order"])  # ['A','B','C','D','E','F']
     print(res["distance"])
-    print(reconstruct_path(res["parent"], "F"))  # путь A → F
+    print(reconstruct_path(res["parent"], "F"))  # Path A → F.

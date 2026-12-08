@@ -1,29 +1,29 @@
 // =====================================================================
-// Prime Check / Проверка на простоту
+// Prime Check
 // ---------------------------------------------------------------------
-// Простое — число > 1, делящееся только на 1 и на себя.
-// Trial division — проверяем делители до √n.
+// A prime is a number > 1 divisible only by 1 and itself.
+// Trial division checks divisors up to √n.
 // Time:  O(√n)
 // Space: O(1)
 //
-// Для больших n используют вероятностные тесты (Miller-Rabin).
+// Probabilistic tests (Miller-Rabin) are used for larger n.
 // =====================================================================
 
 function isPrime(n) {
     if (n < 2) return false;
-    if (n < 4) return true; // 2, 3 — простые
-    if (n % 2 === 0) return false; // чётные кроме 2
+    if (n < 4) return true; // 2 and 3 are prime.
+    if (n % 2 === 0) return false; // Even numbers other than 2 are not prime.
     if (n % 3 === 0) return false;
 
-    // Все простые > 3 имеют вид 6k ± 1
-    // Проверяем 5, 7, 11, 13, 17, 19, ...
+    // All primes > 3 have the form 6k ± 1.
+    // Check 5, 7, 11, 13, 17, 19, ...
     for (let i = 5; i * i <= n; i += 6) {
         if (n % i === 0 || n % (i + 2) === 0) return false;
     }
     return true;
 }
 
-// Простая Miller-Rabin для образования (детерминированная для n < 3,317,044,064,679,887,385,961,981)
+// A simple Miller-Rabin implementation for learning (deterministic below 3,317,044,064,679,887,385,961,981).
 function millerRabin(
     n,
     witnesses = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37],
@@ -34,7 +34,7 @@ function millerRabin(
         if (n % w === 0) return false;
     }
 
-    // n - 1 = 2^r * d, где d нечётное
+    // n - 1 = 2^r * d, where d is odd.
     let d = n - 1;
     let r = 0;
     while (d % 2 === 0) {

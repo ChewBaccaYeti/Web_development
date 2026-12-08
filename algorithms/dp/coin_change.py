@@ -1,10 +1,10 @@
 """
 =====================================================================
-Coin Change / Размен монет
+Coin Change
 ---------------------------------------------------------------------
-Min монет для amount (unbounded).
+Minimum number of coins for amount (unbounded supply).
 Time: O(amount * len(coins))
-ВНИМАНИЕ: greedy не работает для произвольных coins!
+WARNING: greedy does not work for arbitrary coin denominations!
 =====================================================================
 """
 
@@ -24,7 +24,7 @@ def coin_change(coins: list[int], amount: int) -> int:
 
 
 def coin_change_ways(coins: list[int], amount: int) -> int:
-    """Сколько комбинаций (не перестановок) дают amount."""
+    """Count combinations (not permutations) that sum to amount."""
     dp = [0] * (amount + 1)
     dp[0] = 1
 

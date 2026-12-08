@@ -1,16 +1,16 @@
 // =====================================================================
-// LCS / Longest Common Subsequence / Наибольшая общая подпоследовательность
+// LCS / Longest Common Subsequence
 // ---------------------------------------------------------------------
-// Подпоследовательность ≠ подстрока. "abc" — подпоследовательность "axbycz".
+// A subsequence is not a substring. "abc" is a subsequence of "axbycz".
 //
-// dp[i][j] = LCS первых i символов A и первых j символов B
+// dp[i][j] = LCS of the first i characters of A and the first j characters of B
 //   - A[i-1] === B[j-1]: dp[i][j] = dp[i-1][j-1] + 1
-//   - иначе:             dp[i][j] = max(dp[i-1][j], dp[i][j-1])
+//   - otherwise:         dp[i][j] = max(dp[i-1][j], dp[i][j-1])
 //
 // Time:  O(n * m)
-// Space: O(n * m). Можно O(min(n, m)) с rolling rows.
+// Space: O(n * m). Can be reduced to O(min(n, m)) with rolling rows.
 //
-// Применение: diff утилиты, биоинформатика (выравнивание последовательностей).
+// Applications: diff tools and bioinformatics (sequence alignment).
 // =====================================================================
 
 function lcsLength(a, b) {
@@ -31,7 +31,7 @@ function lcsLength(a, b) {
     return dp[n][m];
 }
 
-// Восстановление самой подпоследовательности
+// Reconstruct the subsequence itself.
 function lcs(a, b) {
     const n = a.length;
     const m = b.length;
@@ -46,7 +46,7 @@ function lcs(a, b) {
         }
     }
 
-    // Идём от правого нижнего угла назад
+    // Move backward from the bottom-right corner.
     let i = n;
     let j = m;
     const chars = [];
@@ -66,6 +66,6 @@ function lcs(a, b) {
 }
 
 console.log(lcsLength('ABCBDAB', 'BDCAB')); // 4
-console.log(lcs('ABCBDAB', 'BDCAB')); // 'BCAB' (один из вариантов)
+console.log(lcs('ABCBDAB', 'BDCAB')); // 'BCAB' (one possible result)
 
 module.exports = { lcsLength, lcs };

@@ -1,23 +1,23 @@
 """
 =====================================================================
-Fibonacci / Числа Фибоначчи
+Fibonacci
 ---------------------------------------------------------------------
 F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2)
-4 реализации — классический собес-вопрос про trade-offs.
+Four implementations demonstrate the trade-offs in a classic interview question.
 =====================================================================
 """
 
 from functools import cache
 
 
-# 1) Наивная — O(2^n)
+# 1) Naive recursion — O(2^n).
 def fib_naive(n: int) -> int:
     if n < 2:
         return n
     return fib_naive(n - 1) + fib_naive(n - 2)
 
 
-# 2) Мемоизация через декоратор — O(n)
+# 2) Memoization with a decorator — O(n).
 @cache
 def fib_memo(n: int) -> int:
     if n < 2:
@@ -25,7 +25,7 @@ def fib_memo(n: int) -> int:
     return fib_memo(n - 1) + fib_memo(n - 2)
 
 
-# 3) Итеративная — O(n) время, O(1) память. Лучший практичный вариант.
+# 3) Iterative — O(n) time, O(1) space. Best practical option.
 def fib_iterative(n: int) -> int:
     if n < 2:
         return n
@@ -35,7 +35,7 @@ def fib_iterative(n: int) -> int:
     return curr
 
 
-# 4) Матричное возведение в степень — O(log n)
+# 4) Matrix exponentiation — O(log n).
 Matrix = list[list[int]]
 
 

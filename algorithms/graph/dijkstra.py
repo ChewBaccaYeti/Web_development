@@ -1,11 +1,11 @@
 """
 =====================================================================
-Dijkstra / Алгоритм Дейкстры
+Dijkstra
 ---------------------------------------------------------------------
-Кратчайшие пути в графе с НЕОТРИЦАТЕЛЬНЫМИ весами.
-Time:  O((V+E) log V) с heap
+Shortest paths in a graph with NON-NEGATIVE weights.
+Time:  O((V+E) log V) with a heap
 Space: O(V)
-Граф: { node: [(neighbor, weight), ...] }
+Graph: { node: [(neighbor, weight), ...] }
 =====================================================================
 """
 
@@ -23,7 +23,7 @@ def dijkstra(graph: dict, start) -> tuple[dict, dict]:
     while heap:
         d, u = heapq.heappop(heap)
 
-        # Lazy deletion: устаревшая запись
+        # Lazy deletion: skip stale entries.
         if d > dist[u]:
             continue
 

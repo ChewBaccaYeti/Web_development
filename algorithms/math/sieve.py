@@ -1,6 +1,6 @@
 """
 =====================================================================
-Sieve of Eratosthenes / Решето Эратосфена
+Sieve of Eratosthenes
 ---------------------------------------------------------------------
 Time: O(n log log n), Space: O(n)
 =====================================================================
@@ -16,7 +16,7 @@ def sieve(n: int) -> list[int]:
 
     for i in range(2, int(n**0.5) + 1):
         if is_prime[i]:
-            # Срез — Pythonic way пометить кратные
+            # Slicing is a Pythonic way to mark multiples.
             for j in range(i * i, n + 1, i):
                 is_prime[j] = False
 

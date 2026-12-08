@@ -1,13 +1,13 @@
 """
 =====================================================================
-Counting Sort / Сортировка подсчётом
+Counting Sort
 ---------------------------------------------------------------------
-Идея: считаем частоты значений, восстанавливаем массив.
+Idea: count value frequencies and rebuild the array.
 Time:  O(n + k), k = range
 Space: O(k)
 Stable: yes
 In-place: no
-Условие: целые в ограниченном диапазоне.
+Requirement: integers in a limited range.
 =====================================================================
 """
 
@@ -19,16 +19,16 @@ def counting_sort(arr: list[int]) -> list[int]:
     lo, hi = min(arr), max(arr)
     rng = hi - lo + 1
 
-    # 1. Частоты
+    # 1. Count frequencies.
     count = [0] * rng
     for num in arr:
         count[num - lo] += 1
 
-    # 2. Префиксные суммы — для стабильности
+    # 2. Prefix sums preserve stability.
     for i in range(1, rng):
         count[i] += count[i - 1]
 
-    # 3. Восстановление с конца (стабильность)
+    # 3. Rebuild from the end to preserve stability.
     output = [0] * len(arr)
     for num in reversed(arr):
         count[num - lo] -= 1

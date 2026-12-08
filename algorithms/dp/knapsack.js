@@ -1,13 +1,13 @@
 // =====================================================================
-// 0/1 Knapsack / Задача о рюкзаке
+// 0/1 Knapsack
 // ---------------------------------------------------------------------
-// Дано: n предметов с весами w[i] и ценностями v[i], вместимость W.
-// Найти максимальную суммарную ценность, влезающую в рюкзак.
-// 0/1 — каждый предмет можно взять 0 или 1 раз (не дробить).
+// Given n items with weights w[i], values v[i], and capacity W.
+// Find the maximum total value that fits in the knapsack.
+// 0/1 means each item can be taken zero or one time (items cannot be split).
 //
-// dp[i][c] = макс. ценность, используя первые i предметов с вместимостью c
-//   - не берём i: dp[i-1][c]
-//   - берём:      dp[i-1][c - w[i]] + v[i]   (если w[i] <= c)
+// dp[i][c] = maximum value using the first i items with capacity c
+//   - skip item i: dp[i-1][c]
+//   - take item i: dp[i-1][c - w[i]] + v[i]   (if w[i] <= c)
 //
 // Time:  O(n * W)
 // Space: O(n * W) → O(W) (1D rolling)
@@ -15,9 +15,8 @@
 
 function knapsack(weights, values, capacity) {
     const n = weights.length;
-    // 1D версия — экономим память
-    // ВАЖНО: внутренний цикл идёт справа налево, чтобы не использовать
-    //        текущий предмет дважды
+    // 1D version saves memory.
+    // IMPORTANT: iterate right to left so the current item is not used twice.
     const dp = new Array(capacity + 1).fill(0);
 
     for (let i = 0; i < n; i++) {
@@ -29,7 +28,7 @@ function knapsack(weights, values, capacity) {
     return dp[capacity];
 }
 
-// 2D версия — для понимания и восстановления выбора
+// 2D version — easier to understand and reconstruct the selected items.
 function knapsack2D(weights, values, capacity) {
     const n = weights.length;
     const dp = Array.from({ length: n + 1 }, () =>
@@ -38,7 +37,7 @@ function knapsack2D(weights, values, capacity) {
 
     for (let i = 1; i <= n; i++) {
         for (let c = 0; c <= capacity; c++) {
-            dp[i][c] = dp[i - 1][c]; // не берём i
+            dp[i][c] = dp[i - 1][c]; // Skip item i.
             if (weights[i - 1] <= c) {
                 dp[i][c] = Math.max(
                     dp[i][c],
@@ -48,7 +47,7 @@ function knapsack2D(weights, values, capacity) {
         }
     }
 
-    // Восстановление: какие предметы взяли
+    // Reconstruct which items were selected.
     const picked = [];
     let c = capacity;
     for (let i = n; i > 0; i--) {

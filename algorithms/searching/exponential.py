@@ -1,12 +1,12 @@
 """
 =====================================================================
-Exponential Search / Экспоненциальный поиск
+Exponential Search
 ---------------------------------------------------------------------
-Идея: удваиваем границу пока не перешагнули target, потом binary search
-      в найденном окне.
+Idea: double the boundary until it passes the target, then run binary search
+      in the resulting window.
 Time:  O(log n)
 Space: O(1)
-Применение: неограниченные списки.
+Application: unbounded lists.
 =====================================================================
 """
 

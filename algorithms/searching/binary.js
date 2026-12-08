@@ -1,23 +1,22 @@
 // =====================================================================
-// Binary Search / Бинарный (двоичный) поиск
+// Binary Search
 // ---------------------------------------------------------------------
-// Идея: на каждом шаге делим оставшийся диапазон пополам.
-//       Сравниваем target со средним элементом.
+// Idea: split the remaining range in half at each step.
+//       Compare target with the middle element.
 // Time:  O(log n)
-// Space: O(1) итеративно, O(log n) рекурсивно
-// Условие: ОТСОРТИРОВАННЫЙ массив!
-// Подводный камень: используй mid = lo + ((hi - lo) >> 1) для защиты от
-//   переполнения в языках с фиксированным int. В JS числа float64, но
-//   привычка полезная.
+// Space: O(1) iterative, O(log n) recursive
+// Requirement: the array must be SORTED.
+// Pitfall: use mid = lo + ((hi - lo) >> 1) to avoid overflow in languages
+//   with fixed-width integers. JavaScript uses float64 numbers, but the habit helps.
 // =====================================================================
 
 function binarySearch(arr, target) {
     let lo = 0;
     let hi = arr.length - 1;
 
-    // <= потому что lo и hi — обе включены в диапазон поиска
+    // Use <= because both lo and hi are included in the search range.
     while (lo <= hi) {
-        // Защита от переполнения в "правильных" языках
+        // Avoid overflow in languages with fixed-width integers.
         const mid = lo + Math.floor((hi - lo) / 2);
 
         if (arr[mid] === target) return mid;
@@ -31,7 +30,7 @@ function binarySearch(arr, target) {
     return -1;
 }
 
-// Рекурсивная версия — для образования
+// Recursive version — for learning.
 function binarySearchRecursive(arr, target, lo = 0, hi = arr.length - 1) {
     if (lo > hi) return -1;
 

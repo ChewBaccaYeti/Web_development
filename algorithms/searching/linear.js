@@ -1,14 +1,14 @@
 // =====================================================================
-// Linear Search / Линейный поиск
+// Linear Search
 // ---------------------------------------------------------------------
-// Идея: проходим массив с начала, сравниваем с целью.
+// Idea: scan the array from the beginning and compare each value with target.
 // Time:  O(n) worst/avg, O(1) best
 // Space: O(1)
-// Условие: любой массив (не требует сортировки)
+// Requirement: any array (it does not need to be sorted).
 // =====================================================================
 
 /**
- * @returns индекс target или -1
+ * @returns the index of target, or -1
  */
 function linearSearch(arr, target) {
     for (let i = 0; i < arr.length; i++) {

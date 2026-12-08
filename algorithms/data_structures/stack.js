@@ -1,15 +1,15 @@
 // =====================================================================
-// Stack / Стек — LIFO (Last In, First Out)
+// Stack — LIFO (Last In, First Out)
 // ---------------------------------------------------------------------
-// Операции:
+// Operations:
 //   push(x) — O(1)
 //   pop()   — O(1)
 //   peek()  — O(1)
 //   size()  — O(1)
 //
-// В JS массив уже работает как стек (push/pop). Класс ниже для образования.
-// Применение: вызовы функций, отмена операций, обход (DFS),
-//             валидация скобок, инфикс→постфикс.
+// JavaScript arrays already work as stacks (push/pop). The class below is for learning.
+// Applications: function calls, undo operations, traversal (DFS),
+//               bracket validation, infix-to-postfix conversion.
 // =====================================================================
 
 class Stack {
@@ -39,7 +39,7 @@ class Stack {
     }
 }
 
-// --- Пример применения: проверка сбалансированных скобок ---
+// --- Example: checking balanced brackets ---
 function isBalanced(s) {
     const pairs = { ')': '(', ']': '[', '}': '{' };
     const stack = new Stack();

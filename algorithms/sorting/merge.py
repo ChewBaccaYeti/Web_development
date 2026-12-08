@@ -1,11 +1,11 @@
 """
 =====================================================================
-Merge Sort / Сортировка слиянием
+Merge Sort
 ---------------------------------------------------------------------
-Идея (divide & conquer):
-  1. Делим массив пополам рекурсивно
-  2. Сливаем два отсортированных массива в один
-Time:  O(n log n) во всех случаях
+Idea (divide and conquer):
+  1. Recursively split the array in half.
+  2. Merge two sorted arrays into one.
+Time:  O(n log n) in all cases
 Space: O(n)
 Stable: yes
 In-place: no
@@ -25,12 +25,12 @@ def merge_sort(arr: list[int]) -> list[int]:
 
 
 def merge(left: list[int], right: list[int]) -> list[int]:
-    """Сливает два отсортированных списка. O(n + m)."""
+    """Merge two sorted lists. O(n + m)."""
     result = []
     i = j = 0
 
     while i < len(left) and j < len(right):
-        # <= для стабильности
+        # <= preserves stability.
         if left[i] <= right[j]:
             result.append(left[i])
             i += 1
@@ -38,7 +38,7 @@ def merge(left: list[int], right: list[int]) -> list[int]:
             result.append(right[j])
             j += 1
 
-    # Хвосты
+    # Append the remaining values.
     result.extend(left[i:])
     result.extend(right[j:])
     return result

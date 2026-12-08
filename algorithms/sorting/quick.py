@@ -1,13 +1,13 @@
 """
 =====================================================================
-Quick Sort / Быстрая сортировка
+Quick Sort
 ---------------------------------------------------------------------
-Идея (divide & conquer):
-  1. Выбираем pivot
-  2. Partition: < pivot влево, >= вправо
-  3. Рекурсивно сортируем части
+Idea (divide and conquer):
+  1. Choose a pivot.
+  2. Partition: values < pivot go left; values >= pivot go right.
+  3. Recursively sort both parts.
 Time:  O(n log n) avg, O(n²) worst
-Space: O(log n) avg (стек рекурсии)
+Space: O(log n) average (recursion stack)
 Stable: no
 In-place: yes
 =====================================================================

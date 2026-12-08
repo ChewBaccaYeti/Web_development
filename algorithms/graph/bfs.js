@@ -1,31 +1,31 @@
 // =====================================================================
-// BFS / Breadth-First Search / Поиск в ширину
+// BFS / Breadth-First Search
 // ---------------------------------------------------------------------
-// Идея: обходим граф уровнями — сначала все соседи стартовой вершины,
-//       потом соседи соседей, и т.д. Используем ОЧЕРЕДЬ (FIFO).
-// Применение:
-//   - Кратчайший путь в НЕВЗВЕШЕННОМ графе
-//   - Уровни/расстояния от стартовой вершины
-//   - Проверка двудольности
-//   - Поиск компонент связности
+// Idea: traverse the graph level by level — first visit the start node's neighbors,
+//       then their neighbors, and so on. Uses a QUEUE (FIFO).
+// Applications:
+//   - Shortest path in an UNWEIGHTED graph
+//   - Levels/distances from the start node
+//   - Bipartite graph check
+//   - Connected component search
 // Time:  O(V + E)
 // Space: O(V) — visited + queue
 //
-// Граф представлен как adjacency list: { node: [neighbors] }
+// The graph is represented as an adjacency list: { node: [neighbors] }.
 // =====================================================================
 
 function bfs(graph, start) {
     const visited = new Set([start]);
-    const order = []; // порядок обхода
-    const distance = new Map([[start, 0]]); // расстояние в шагах
-    const parent = new Map([[start, null]]); // для восстановления пути
+    const order = []; // Traversal order.
+    const distance = new Map([[start, 0]]); // Distance in steps.
+    const parent = new Map([[start, null]]); // Used to reconstruct the path.
 
-    // В JS нет встроенной очереди с O(1) shift. Для production
-    // используй deque или индекс-указатель. Здесь — для простоты Array.shift.
+    // JavaScript has no built-in queue with O(1) shift. In production,
+    // use a deque or an index pointer. Array.shift is used here for simplicity.
     const queue = [start];
 
     while (queue.length > 0) {
-        const node = queue.shift(); // O(n) на массиве — окей для учебной версии
+        const node = queue.shift(); // O(n) for arrays; acceptable for this learning version.
         order.push(node);
 
         for (const neighbor of graph[node] || []) {
@@ -42,8 +42,8 @@ function bfs(graph, start) {
 }
 
 /**
- * Восстановление пути из start в target.
- * @returns массив вершин или null если не достижим
+ * Reconstruct the path from start to target.
+ * @returns an array of vertices, or null if target is unreachable
  */
 function reconstructPath(parent, target) {
     if (!parent.has(target)) return null;
@@ -56,7 +56,7 @@ function reconstructPath(parent, target) {
     return path;
 }
 
-// --- Пример ---
+// --- Example ---
 const graph = {
     A: ['B', 'C'],
     B: ['A', 'D', 'E'],
@@ -68,7 +68,7 @@ const graph = {
 
 const result = bfs(graph, 'A');
 console.log(result.order); // [ 'A', 'B', 'C', 'D', 'E', 'F' ]
-console.log([...result.distance.entries()]); // расстояния от A
-console.log(reconstructPath(result.parent, 'F')); // путь A → F
+console.log([...result.distance.entries()]); // Distances from A.
+console.log(reconstructPath(result.parent, 'F')); // Path A → F.
 
 module.exports = { bfs, reconstructPath };

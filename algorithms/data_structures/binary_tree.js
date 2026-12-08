@@ -1,17 +1,17 @@
 // =====================================================================
-// Binary Search Tree / Двоичное дерево поиска
+// Binary Search Tree
 // ---------------------------------------------------------------------
-// Свойство BST: для каждого узла все значения в левом поддереве меньше,
-//               в правом — больше.
-// Операции (avg, при сбалансированном):
+// BST property: for each node, all values in the left subtree are smaller
+//                and all values in the right subtree are larger.
+// Operations (average case for a balanced tree):
 //   insert/search/delete — O(log n)
-// Worst case (вырожденное в список) — O(n). Для гарантии — AVL, RB-tree.
+// Worst case (a tree degenerate into a list) is O(n). AVL and red-black trees guarantee balance.
 //
-// Обходы:
-//   inorder    — left, root, right     → отсортированный порядок в BST
-//   preorder   — root, left, right     → для сериализации
-//   postorder  — left, right, root     → для удаления
-//   level-order (BFS) — по уровням
+// Traversals:
+//   inorder    — left, root, right     → sorted order in a BST
+//   preorder   — root, left, right     → serialization
+//   postorder  — left, right, root     → deletion
+//   level-order (BFS) — level by level
 // =====================================================================
 
 class TreeNode {
@@ -36,7 +36,7 @@ class BST {
         if (value < node.value) node.left = this._insert(node.left, value);
         else if (value > node.value)
             node.right = this._insert(node.right, value);
-        // дубликаты игнорируем
+        // Ignore duplicates.
         return node;
     }
 
@@ -61,11 +61,11 @@ class BST {
         } else if (value > node.value) {
             node.right = this._delete(node.right, value);
         } else {
-            // Нашли узел для удаления — 3 случая
-            if (!node.left) return node.right; // нет левого
-            if (!node.right) return node.left; // нет правого
+            // Found the node to delete — handle three cases.
+            if (!node.left) return node.right; // No left child.
+            if (!node.right) return node.left; // No right child.
 
-            // Оба есть: ищем in-order successor (минимум в правом поддереве)
+            // Both children exist: find the in-order successor (the minimum in the right subtree).
             let successor = node.right;
             while (successor.left) successor = successor.left;
             node.value = successor.value;
@@ -74,7 +74,7 @@ class BST {
         return node;
     }
 
-    // --- Обходы ---
+    // --- Traversals ---
     inorder(node = this.root, result = []) {
         if (!node) return result;
         this.inorder(node.left, result);
@@ -115,7 +115,7 @@ class BST {
 
 const tree = new BST();
 [5, 3, 7, 1, 4, 6, 8].forEach(v => tree.insert(v));
-console.log(tree.inorder()); // [1, 3, 4, 5, 6, 7, 8] — отсортировано
+console.log(tree.inorder()); // [1, 3, 4, 5, 6, 7, 8] — sorted
 console.log(tree.levelOrder()); // [5, 3, 7, 1, 4, 6, 8]
 console.log(tree.search(4)); // true
 tree.delete(5);

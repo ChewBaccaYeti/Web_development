@@ -1,19 +1,19 @@
 // =====================================================================
-// DFS / Depth-First Search / Поиск в глубину
+// DFS / Depth-First Search
 // ---------------------------------------------------------------------
-// Идея: уходим как можно глубже по графу, потом возвращаемся (backtrack).
-//       Используем СТЕК (явный или вызовов рекурсии).
-// Применение:
-//   - Топологическая сортировка (DAG)
-//   - Поиск циклов
-//   - Связные компоненты
+// Idea: go as deep as possible through the graph, then backtrack.
+//       Uses a stack (explicit or from recursive calls).
+// Applications:
+//   - Topological sorting (DAG)
+//   - Cycle detection
+//   - Connected components
 //   - Tarjan / Kosaraju (SCC)
-//   - Поиск пути в лабиринте
+//   - Finding a path through a maze
 // Time:  O(V + E)
-// Space: O(V) — visited + стек
+// Space: O(V) — visited set and stack
 // =====================================================================
 
-// Рекурсивная версия — короче и понятнее
+// Recursive version — shorter and easier to understand.
 function dfsRecursive(graph, start, visited = new Set(), order = []) {
     visited.add(start);
     order.push(start);
@@ -27,7 +27,7 @@ function dfsRecursive(graph, start, visited = new Set(), order = []) {
     return order;
 }
 
-// Итеративная версия — нужна когда граф огромный (стек переполнится)
+// Iterative version — useful for huge graphs where recursion could overflow the stack.
 function dfsIterative(graph, start) {
     const visited = new Set();
     const order = [];
@@ -40,7 +40,7 @@ function dfsIterative(graph, start) {
         visited.add(node);
         order.push(node);
 
-        // reverse() чтобы порядок совпал с рекурсивным
+        // Reverse to match the recursive traversal order.
         const neighbors = (graph[node] || []).slice().reverse();
         for (const neighbor of neighbors) {
             if (!visited.has(neighbor)) stack.push(neighbor);

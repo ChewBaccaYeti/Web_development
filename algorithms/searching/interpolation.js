@@ -1,13 +1,13 @@
 // =====================================================================
-// Interpolation Search / Интерполяционный поиск
+// Interpolation Search
 // ---------------------------------------------------------------------
-// Идея: как бинарный, но "угадываем" позицию по формуле линейной
-//       интерполяции между arr[lo] и arr[hi].
+// Idea: like binary search, but estimate the position using linear
+//       interpolation between arr[lo] and arr[hi].
 //   pos = lo + ((target - arr[lo]) * (hi - lo)) / (arr[hi] - arr[lo])
-// Time:  O(log log n) на равномерно распределённых данных
-//        O(n) worst (плохое распределение)
+// Time:  O(log log n) for uniformly distributed values
+//        O(n) worst case (poor distribution)
 // Space: O(1)
-// Условие: отсортированный массив РАВНОМЕРНО распределённых значений
+// Requirement: a sorted array of UNIFORMLY distributed values.
 // =====================================================================
 
 function interpolationSearch(arr, target) {
@@ -15,12 +15,12 @@ function interpolationSearch(arr, target) {
     let hi = arr.length - 1;
 
     while (lo <= hi && target >= arr[lo] && target <= arr[hi]) {
-        // Защита от деления на 0 (все элементы одинаковы)
+        // Avoid division by zero when all values are equal.
         if (arr[lo] === arr[hi]) {
             return arr[lo] === target ? lo : -1;
         }
 
-        // Формула интерполяции — предсказание позиции
+        // Use the interpolation formula to estimate the position.
         const pos =
             lo +
             Math.floor(((target - arr[lo]) * (hi - lo)) / (arr[hi] - arr[lo]));

@@ -1,21 +1,21 @@
 """
 =====================================================================
-Heap Sort / Пирамидальная сортировка
+Heap Sort
 ---------------------------------------------------------------------
-Идея:
-  1. Строим max-heap (O(n))
-  2. Меняем корень с концом, уменьшаем размер, sift down (O(log n))
+Idea:
+  1. Build a max-heap (O(n)).
+  2. Swap the root with the end, reduce the size, then sift down (O(log n)).
 Time:  O(n log n)
 Space: O(1)
 Stable: no
 In-place: yes
 
-Куча в массиве. Для i:
+A heap is stored in an array. For index i:
   parent = (i - 1) // 2
   left   = 2*i + 1
   right  = 2*i + 2
 
-Замечание: в реальности на Python используй heapq из stdlib.
+Note: in production Python, use heapq from the standard library.
 =====================================================================
 """
 
@@ -27,7 +27,7 @@ def heap_sort(arr: list[int]) -> list[int]:
     for i in range(n // 2 - 1, -1, -1):
         sift_down(arr, n, i)
 
-    # 2. Извлечение
+    # 2. Extract values.
     for end in range(n - 1, 0, -1):
         arr[0], arr[end] = arr[end], arr[0]
         sift_down(arr, end, 0)

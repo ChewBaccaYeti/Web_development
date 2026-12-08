@@ -1,11 +1,11 @@
 """
 =====================================================================
-Factorial / Факториал
+Factorial
 ---------------------------------------------------------------------
 n! = 1*2*...*n, 0! = 1
-Time: O(n), Space: O(1) или O(n) рекурсивно
-Заметка: Python int — произвольной точности, переполнения нет.
-В stdlib: math.factorial(n) — самый быстрый.
+Time: O(n), Space: O(1) or O(n) recursively.
+Note: Python integers have arbitrary precision, so they do not overflow.
+The standard library's math.factorial(n) is the fastest option.
 =====================================================================
 """
 

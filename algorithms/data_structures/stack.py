@@ -1,9 +1,9 @@
 """
 =====================================================================
-Stack / Стек — LIFO
+Stack — LIFO
 ---------------------------------------------------------------------
 push/pop/peek — O(1)
-В Python list работает как стек (append/pop). collections.deque тоже.
+In Python, a list works as a stack (append/pop). collections.deque works too.
 =====================================================================
 """
 

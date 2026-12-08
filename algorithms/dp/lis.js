@@ -1,16 +1,16 @@
 // =====================================================================
-// LIS / Longest Increasing Subsequence / Наибольшая возрастающая подпосл.
+// LIS / Longest Increasing Subsequence
 // ---------------------------------------------------------------------
-// Найти длину самой длинной строго возрастающей подпоследовательности.
+// Find the length of the longest strictly increasing subsequence.
 //
-// Две версии:
-//   1. DP O(n²): dp[i] = LIS, заканчивающаяся на i
-//   2. Patience sorting + binary search O(n log n) — самый быстрый
+// Two versions:
+//   1. DP O(n²): dp[i] = LIS ending at i
+//   2. Patience sorting + binary search O(n log n) — the fastest
 //
-// Применение: задачи о расписании, обработка временных рядов.
+// Applications: scheduling problems and time-series processing.
 // =====================================================================
 
-// O(n²) — простая, понятная
+// O(n²) — simple and easy to understand.
 function lisQuadratic(arr) {
     const n = arr.length;
     if (n === 0) return 0;
@@ -29,12 +29,12 @@ function lisQuadratic(arr) {
 }
 
 // O(n log n) — patience sorting:
-// tails[i] = наименьший возможный хвост LIS длины i+1
+// tails[i] = the smallest possible tail of an LIS of length i+1
 function lisFast(arr) {
     const tails = [];
 
     for (const x of arr) {
-        // Бинарный поиск: первая позиция, где tails[j] >= x
+        // Binary search: first position where tails[j] >= x.
         let lo = 0;
         let hi = tails.length;
         while (lo < hi) {
@@ -43,7 +43,7 @@ function lisFast(arr) {
             else hi = mid;
         }
 
-        // Если x больше всех — наращиваем; иначе заменяем
+        // Extend tails if x is larger than all values; otherwise replace a value.
         if (lo === tails.length) tails.push(x);
         else tails[lo] = x;
     }

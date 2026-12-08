@@ -1,15 +1,15 @@
 // =====================================================================
-// Heap Sort / Пирамидальная сортировка
+// Heap Sort
 // ---------------------------------------------------------------------
-// Идея:
-//   1. Строим max-heap из массива (heapify)
-//   2. Меняем корень (max) с последним элементом, уменьшаем размер кучи
-//   3. Просеиваем новый корень вниз (sift down), повторяем
-// Time:  O(n log n) во всех случаях
+// Idea:
+//   1. Build a max-heap from the array (heapify).
+//   2. Swap the root (maximum) with the last item and reduce the heap size.
+//   3. Sift the new root down and repeat.
+// Time:  O(n log n) in all cases
 // Space: O(1)
 // Stable: no
 // In-place: yes
-// Куча — это бинарное дерево в массиве. Для индекса i:
+// A heap is a binary tree stored in an array. For index i:
 //   parent  = (i - 1) / 2
 //   left    = 2*i + 1
 //   right   = 2*i + 2
@@ -18,18 +18,18 @@
 function heapSort(arr) {
     const n = arr.length;
 
-    // 1. Build max-heap. Начинаем со среднего (последний non-leaf узел)
-    //    O(n) — несмотря на цикл и siftDown внутри, доказывается анализом
+    // 1. Build the max-heap. Start at the middle (the last non-leaf node).
+    //    This is O(n), as shown by analysis, despite the loop and siftDown calls.
     for (let i = Math.floor(n / 2) - 1; i >= 0; i--) {
         siftDown(arr, n, i);
     }
 
-    // 2. Извлекаем максимум по одному
+    // 2. Extract the maximum one at a time.
     for (let end = n - 1; end > 0; end--) {
-        // Меняем корень (max) с последним элементом кучи
+        // Swap the root (maximum) with the heap's last value.
         [arr[0], arr[end]] = [arr[end], arr[0]];
 
-        // Восстанавливаем свойство кучи на оставшейся [0..end-1]
+        // Restore the heap property in the remaining range [0..end-1].
         siftDown(arr, end, 0);
     }
 
@@ -37,8 +37,8 @@ function heapSort(arr) {
 }
 
 /**
- * Просеивание вниз: восстанавливает свойство max-heap для поддерева с корнем i.
- * heapSize — текущий "видимый" размер кучи в массиве.
+ * Sift down to restore the max-heap property in the subtree rooted at i.
+ * heapSize is the current visible heap size in the array.
  */
 function siftDown(arr, heapSize, i) {
     while (true) {
@@ -49,7 +49,7 @@ function siftDown(arr, heapSize, i) {
         if (left < heapSize && arr[left] > arr[largest]) largest = left;
         if (right < heapSize && arr[right] > arr[largest]) largest = right;
 
-        if (largest === i) break; // свойство кучи восстановлено
+        if (largest === i) break; // The heap property is restored.
 
         [arr[i], arr[largest]] = [arr[largest], arr[i]];
         i = largest;

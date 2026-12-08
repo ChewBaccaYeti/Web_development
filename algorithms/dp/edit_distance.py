@@ -2,7 +2,7 @@
 =====================================================================
 Edit Distance / Levenshtein
 ---------------------------------------------------------------------
-Min операций (insert/delete/replace) превратить A в B.
+Minimum number of insert/delete/replace operations to transform A into B.
 Time: O(n*m), Space: O(n*m)
 =====================================================================
 """

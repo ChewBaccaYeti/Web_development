@@ -1,11 +1,11 @@
 // =====================================================================
-// Selection Sort / Сортировка выбором
+// Selection Sort
 // ---------------------------------------------------------------------
-// Идея: ищем минимум в неотсортированной части и ставим его в начало.
-//       Граница "отсортировано | не отсортировано" растёт слева направо.
-// Time:  O(n²) во всех случаях
+// Idea: find the minimum in the unsorted part and place it at the beginning.
+//       The "sorted | unsorted" boundary moves from left to right.
+// Time:  O(n²) in all cases
 // Space: O(1)
-// Stable: no (стандартная версия меняет порядок равных элементов)
+// Stable: no (the standard version may reorder equal values)
 // In-place: yes
 // =====================================================================
 
@@ -13,7 +13,7 @@ function selectionSort(arr) {
     const n = arr.length;
 
     for (let i = 0; i < n - 1; i++) {
-        // Индекс минимума в "хвосте" [i..n-1]
+        // Index of the minimum in the remaining range [i..n-1].
         let minIdx = i;
 
         for (let j = i + 1; j < n; j++) {
@@ -22,7 +22,7 @@ function selectionSort(arr) {
             }
         }
 
-        // Меняем только если нашли что-то меньше (микро-оптимизация)
+        // Swap only if a smaller value was found (a small optimization).
         if (minIdx !== i) {
             [arr[i], arr[minIdx]] = [arr[minIdx], arr[i]];
         }

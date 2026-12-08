@@ -2,8 +2,8 @@
 =====================================================================
 Union-Find / DSU
 ---------------------------------------------------------------------
-С path compression + union by rank: амортизированно O(α(n)) ≈ O(1).
-Применение: Kruskal MST, connectivity, cycles detection.
+With path compression and union by rank: amortized O(α(n)) ≈ O(1).
+Applications: Kruskal MST, connectivity, and cycle detection.
 =====================================================================
 """
 

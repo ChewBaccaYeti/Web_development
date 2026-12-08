@@ -1,20 +1,20 @@
 // =====================================================================
-// Queue / Очередь — FIFO (First In, First Out)
+// Queue — FIFO (First In, First Out)
 // ---------------------------------------------------------------------
-// Операции:
+// Operations:
 //   enqueue(x) — O(1)
 //   dequeue()  — O(1)
 //   peek()     — O(1)
 //
-// Реализация на массиве с shift даёт O(n) на dequeue. Здесь правильная
-// реализация через индекс-указатель (амортизированно O(1)).
-// Применение: BFS, очереди задач, scheduling, event loop.
+// An array implementation with shift makes dequeue O(n). This implementation
+// uses an index pointer for amortized O(1) dequeue.
+// Applications: BFS, task queues, scheduling, and the event loop.
 // =====================================================================
 
 class Queue {
     constructor() {
         this.items = [];
-        this.head = 0; // индекс начала очереди
+        this.head = 0; // Index of the queue's first item.
     }
 
     enqueue(item) {
@@ -24,10 +24,10 @@ class Queue {
     dequeue() {
         if (this.isEmpty()) return undefined;
         const item = this.items[this.head];
-        this.items[this.head] = undefined; // освобождаем ссылку (GC)
+        this.items[this.head] = undefined; // Release the reference for garbage collection.
         this.head++;
 
-        // Периодически "сжимаем" массив, чтобы не рос бесконечно
+        // Periodically compact the array so it does not grow without bound.
         if (this.head > 50 && this.head * 2 > this.items.length) {
             this.items = this.items.slice(this.head);
             this.head = 0;
@@ -49,7 +49,7 @@ class Queue {
     }
 }
 
-// --- Circular Queue (ring buffer) — фиксированный размер, без пересоздания ---
+// --- Circular Queue (ring buffer) — fixed capacity, no array recreation ---
 class CircularQueue {
     constructor(capacity) {
         this.buffer = new Array(capacity);

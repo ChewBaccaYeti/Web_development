@@ -1,19 +1,19 @@
 // =====================================================================
-// Edit Distance / Levenshtein Distance / Расстояние редактирования
+// Edit Distance / Levenshtein Distance
 // ---------------------------------------------------------------------
-// Минимальное число операций (вставка, удаление, замена) чтобы
-// превратить одну строку в другую.
+// Minimum number of insertions, deletions, and replacements needed
+// to transform one string into another.
 //
-// dp[i][j] = расст. между A[:i] и B[:j]
-//   A[i-1] === B[j-1] → dp[i-1][j-1] (без операции)
-//   иначе:             1 + min(dp[i-1][j],    // удалить A[i-1]
-//                              dp[i][j-1],    // вставить B[j-1]
-//                              dp[i-1][j-1])  // заменить
+// dp[i][j] = distance between A[:i] and B[:j]
+//   A[i-1] === B[j-1] → dp[i-1][j-1] (no operation)
+//   otherwise:        1 + min(dp[i-1][j],    // delete A[i-1]
+//                             dp[i][j-1],    // insert B[j-1]
+//                             dp[i-1][j-1])  // replace
 //
 // Time:  O(n * m)
 // Space: O(n * m) → O(min(n, m))
 //
-// Применение: spell-check, fuzzy matching, биоинформатика, diff.
+// Applications: spell checking, fuzzy matching, bioinformatics, and diff tools.
 // =====================================================================
 
 function editDistance(a, b) {
@@ -22,9 +22,9 @@ function editDistance(a, b) {
 
     const dp = Array.from({ length: n + 1 }, () => new Array(m + 1).fill(0));
 
-    // Базовые случаи
-    for (let i = 0; i <= n; i++) dp[i][0] = i; // удалить i символов
-    for (let j = 0; j <= m; j++) dp[0][j] = j; // вставить j символов
+    // Base cases.
+    for (let i = 0; i <= n; i++) dp[i][0] = i; // Delete i characters.
+    for (let j = 0; j <= m; j++) dp[0][j] = j; // Insert j characters.
 
     for (let i = 1; i <= n; i++) {
         for (let j = 1; j <= m; j++) {

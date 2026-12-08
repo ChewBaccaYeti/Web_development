@@ -1,9 +1,9 @@
 """
 =====================================================================
-Insertion Sort / Сортировка вставками
+Insertion Sort
 ---------------------------------------------------------------------
-Идея: как карты в руке — берём элемент и вставляем в правильное место
-      отсортированной левой части.
+Idea: like sorting cards in your hand — take an item and insert it into the
+      correct position in the sorted left part.
 Time:  O(n²) worst/avg, O(n) best
 Space: O(1)
 Stable: yes
@@ -17,7 +17,7 @@ def insertion_sort(arr: list[int]) -> list[int]:
         current = arr[i]
         j = i - 1
 
-        # Сдвигаем большие элементы вправо
+        # Shift larger values to the right.
         while j >= 0 and arr[j] > current:
             arr[j + 1] = arr[j]
             j -= 1

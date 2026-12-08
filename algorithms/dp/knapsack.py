@@ -1,8 +1,8 @@
 """
 =====================================================================
-0/1 Knapsack / Рюкзак
+0/1 Knapsack
 ---------------------------------------------------------------------
-dp[i][c] = max value, первые i предметов, вместимость c
+dp[i][c] = max value using the first i items with capacity c
 Time:  O(n * W)
 Space: O(W) (1D rolling)
 =====================================================================
@@ -13,7 +13,7 @@ def knapsack(weights: list[int], values: list[int], capacity: int) -> int:
     dp = [0] * (capacity + 1)
 
     for i in range(len(weights)):
-        # Справа налево — чтобы не использовать предмет дважды
+        # Iterate right to left so the same item is not used twice.
         for c in range(capacity, weights[i] - 1, -1):
             dp[c] = max(dp[c], dp[c - weights[i]] + values[i])
 
@@ -32,7 +32,7 @@ def knapsack_2d(
             if weights[i - 1] <= c:
                 dp[i][c] = max(dp[i][c], dp[i - 1][c - weights[i - 1]] + values[i - 1])
 
-    # Восстановление выбора
+    # Reconstruct the selected items.
     picked, c = [], capacity
     for i in range(n, 0, -1):
         if dp[i][c] != dp[i - 1][c]:

@@ -1,11 +1,11 @@
 // =====================================================================
-// Factorial / Факториал
+// Factorial
 // ---------------------------------------------------------------------
-// n! = 1 * 2 * 3 * ... * n;   0! = 1 (по определению)
+// n! = 1 * 2 * 3 * ... * n;   0! = 1 (by definition)
 // Time:  O(n)
-// Space: O(1) iterative, O(n) recursive (стек)
-// Внимание: n! растёт стремительно. 21! уже не помещается в Number.MAX_SAFE_INTEGER.
-//   Для больших n используй BigInt.
+// Space: O(1) iterative, O(n) recursive (call stack)
+// Note: n! grows quickly. 21! exceeds Number.MAX_SAFE_INTEGER.
+//   Use BigInt for larger n.
 // =====================================================================
 
 function factorialIterative(n) {
@@ -23,7 +23,7 @@ function factorialRecursive(n) {
     return n * factorialRecursive(n - 1);
 }
 
-// Версия для очень больших n
+// Version for very large n.
 function factorialBigInt(n) {
     let result = 1n;
     for (let i = 2n; i <= BigInt(n); i++) {

@@ -1,12 +1,12 @@
 """
 =====================================================================
-Binary Search / Бинарный поиск
+Binary Search
 ---------------------------------------------------------------------
 Time:  O(log n)
 Space: O(1) iterative, O(log n) recursive
-Условие: отсортированный массив
+Requirement: sorted array
 =====================================================================
-Заметка: в реальности используй модуль bisect:
+Note: in production, use the bisect module:
    bisect.bisect_left(arr, target)
    bisect.insort(arr, value)
 """

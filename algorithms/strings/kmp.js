@@ -1,26 +1,26 @@
 // =====================================================================
-// KMP / Knuth-Morris-Pratt — поиск подстроки
+// KMP / Knuth-Morris-Pratt — substring search
 // ---------------------------------------------------------------------
-// Наивный поиск: O(n*m). KMP: O(n + m).
+// Naive search: O(n*m). KMP: O(n + m).
 //
-// Идея: при несовпадении символа НЕ начинаем заново от следующей позиции,
-//       а используем LPS-таблицу (Longest Proper Prefix which is Suffix),
-//       чтобы пропустить уже сравнённые символы.
+// Idea: on a character mismatch, do NOT restart at the next position.
+//       Use the LPS table (Longest Proper Prefix which is Suffix)
+//       to skip characters that have already been compared.
 //
-// LPS[i] = длина наибольшего собственного префикса pattern[0..i],
-//          совпадающего с суффиксом
+// LPS[i] = length of the longest proper prefix of pattern[0..i]
+//          that is also a suffix.
 //
 // Time:  O(n + m)
 // Space: O(m)
 // =====================================================================
 
 /**
- * Строим LPS-таблицу для pattern.
+ * Build the LPS table for pattern.
  */
 function buildLPS(pattern) {
     const m = pattern.length;
     const lps = new Array(m).fill(0);
-    let len = 0; // длина текущего совпадающего префикса
+    let len = 0; // Length of the current matching prefix.
     let i = 1;
 
     while (i < m) {
@@ -29,7 +29,7 @@ function buildLPS(pattern) {
             lps[i] = len;
             i++;
         } else if (len !== 0) {
-            // Отступаем — пробуем более короткий префикс
+            // Fall back and try a shorter prefix.
             len = lps[len - 1];
         } else {
             lps[i] = 0;
@@ -41,15 +41,15 @@ function buildLPS(pattern) {
 }
 
 /**
- * Возвращает все индексы вхождений pattern в text.
+ * Return all starting indices where pattern occurs in text.
  */
 function kmpSearch(text, pattern) {
     if (pattern.length === 0) return [0];
 
     const lps = buildLPS(pattern);
     const matches = [];
-    let i = 0; // указатель в text
-    let j = 0; // указатель в pattern
+    let i = 0; // Pointer into text.
+    let j = 0; // Pointer into pattern.
 
     while (i < text.length) {
         if (text[i] === pattern[j]) {
@@ -57,10 +57,10 @@ function kmpSearch(text, pattern) {
             j++;
             if (j === pattern.length) {
                 matches.push(i - j);
-                j = lps[j - 1]; // продолжаем искать перекрывающиеся
+                j = lps[j - 1]; // Continue searching for overlapping matches.
             }
         } else if (j !== 0) {
-            j = lps[j - 1]; // используем LPS — главная фишка KMP
+            j = lps[j - 1]; // Use LPS — the key idea behind KMP.
         } else {
             i++;
         }

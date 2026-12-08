@@ -1,9 +1,9 @@
 """
 =====================================================================
-Prime Check / Проверка на простоту
+Prime Check
 ---------------------------------------------------------------------
-Trial division до √n — O(√n)
-Для больших n: Miller-Rabin.
+Trial division up to √n — O(√n).
+For larger n: Miller-Rabin.
 =====================================================================
 """
 
@@ -18,7 +18,7 @@ def is_prime(n: int) -> bool:
     if n % 2 == 0 or n % 3 == 0:
         return False
 
-    # Все простые > 3 имеют вид 6k ± 1
+    # All primes > 3 have the form 6k ± 1.
     i = 5
     while i * i <= n:
         if n % i == 0 or n % (i + 2) == 0:
@@ -28,7 +28,7 @@ def is_prime(n: int) -> bool:
 
 
 def miller_rabin(n: int, k: int = 10) -> bool:
-    """Вероятностный тест. k раундов → ошибка ≤ (1/4)^k."""
+    """Probabilistic test. k rounds give an error probability <= (1/4)^k."""
     if n < 2:
         return False
     for p in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):

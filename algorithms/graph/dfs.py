@@ -1,8 +1,8 @@
 """
 =====================================================================
-DFS / Depth-First Search / Поиск в глубину
+DFS / Depth-First Search
 ---------------------------------------------------------------------
-Стек (рекурсивный или явный).
+Uses a stack (recursive calls or an explicit stack).
 Time:  O(V + E)
 Space: O(V)
 =====================================================================
@@ -34,7 +34,7 @@ def dfs_iterative(graph: dict, start) -> list:
         visited.add(node)
         order.append(node)
 
-        # reversed чтобы совпасть с рекурсивным порядком
+        # Reverse to match the recursive traversal order.
         for neighbor in reversed(graph.get(node, [])):
             if neighbor not in visited:
                 stack.append(neighbor)

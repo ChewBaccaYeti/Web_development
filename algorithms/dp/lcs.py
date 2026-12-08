@@ -34,7 +34,7 @@ def lcs(a: str, b: str) -> str:
                 else max(dp[i - 1][j], dp[i][j - 1])
             )
 
-    # Восстановление
+    # Reconstruct the subsequence.
     i, j = n, m
     chars = []
     while i > 0 and j > 0:

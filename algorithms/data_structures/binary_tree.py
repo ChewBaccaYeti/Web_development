@@ -2,9 +2,9 @@
 =====================================================================
 Binary Search Tree / BST
 ---------------------------------------------------------------------
-Свойство: left < root < right (рекурсивно).
+Property: left < root < right (recursively).
 insert/search/delete: O(log n) avg, O(n) worst.
-Обходы: inorder, preorder, postorder, level-order (BFS).
+Traversals: inorder, preorder, postorder, and level-order (BFS).
 =====================================================================
 """
 
@@ -58,7 +58,7 @@ class BST:
             if node.right is None:
                 return node.left
 
-            # In-order successor — мин. в правом поддереве
+            # In-order successor — minimum in the right subtree.
             succ = node.right
             while succ.left:
                 succ = succ.left
