@@ -1,11 +1,11 @@
 // =====================================================================
-// Linked List Visualizer / Визуализация односвязного списка через D3.js
+// Linked List Visualizer / Singly linked list visualization with D3.js
 // ---------------------------------------------------------------------
-// Логика — та же, что в algorithms/data_structures/linked_list.js.
-// Рисуем узлы горизонтально, стрелки next между ними.
+// Logic matches algorithms/data_structures/linked_list.js.
+// Draw nodes horizontally, with arrows between their next references.
 // =====================================================================
 
-// ---------- 1. Модель ----------
+// ---------- 1. Data model ----------
 class ListNode {
     constructor(value, next = null) {
         this.value = value;
@@ -75,7 +75,7 @@ class LinkedList {
         this.head = prev;
     }
 
-    // Возвращаем массив узлов (для подсветки по ссылке)
+    // Return node references so the UI can highlight them.
     toNodes() {
         const arr = [];
         let curr = this.head;
@@ -98,13 +98,13 @@ class LinkedList {
     }
 }
 
-// ---------- 2. D3 рендер ----------
+// ---------- 2. D3 rendering ----------
 const LL_CANVAS = '#ll-canvas';
 const LL_NODE_W = 60;
 const LL_NODE_H = 40;
-const LL_GAP = 40; // расстояние между узлами
-const LL_ROW_Y = 60; // вертикальный сдвиг ряда
-const LL_HEAD_PAD = 60; // место под "head" стрелку
+const LL_GAP = 40; // Spacing between nodes.
+const LL_ROW_Y = 60; // Vertical offset for the row.
+const LL_HEAD_PAD = 60; // Space for the head arrow.
 
 const list = new LinkedList();
 
@@ -128,7 +128,7 @@ function llRender() {
         .attr('width', totalW)
         .attr('height', totalH);
 
-    // Определяем маркер стрелки (arrowhead)
+    // Define the arrowhead marker.
     svg.append('defs')
         .append('marker')
         .attr('id', 'll-arrow')
@@ -142,7 +142,7 @@ function llRender() {
         .attr('d', 'M0,-5L10,0L0,5')
         .attr('fill', '#4fc3f7');
 
-    // "head" label + стрелка к первому узлу
+    // Add the head label and an arrow to the first node.
     svg.append('text')
         .attr('x', 10)
         .attr('y', LL_ROW_Y + LL_NODE_H / 2)
@@ -160,7 +160,7 @@ function llRender() {
         .attr('stroke-width', 2)
         .attr('marker-end', 'url(#ll-arrow)');
 
-    // Узлы
+    // Draw nodes.
     const nodeG = svg
         .selectAll('g.ll-node')
         .data(nodes)
@@ -173,14 +173,14 @@ function llRender() {
                 `translate(${LL_HEAD_PAD + i * (LL_NODE_W + LL_GAP)}, ${LL_ROW_Y})`,
         );
 
-    // Прямоугольник каждого узла (два "отсека": value | next)
+    // Draw each node as two compartments: value | next.
     nodeG
         .append('rect')
         .attr('width', LL_NODE_W)
         .attr('height', LL_NODE_H)
         .attr('rx', 4);
 
-    // Разделитель между value и next
+    // Add a divider between value and next.
     nodeG
         .append('line')
         .attr('x1', LL_NODE_W * 0.6)
@@ -189,7 +189,7 @@ function llRender() {
         .attr('y2', LL_NODE_H)
         .attr('stroke', '#2d3651');
 
-    // Значение
+    // Add the value.
     nodeG
         .append('text')
         .attr('class', 'll-value')
@@ -197,7 +197,7 @@ function llRender() {
         .attr('y', LL_NODE_H / 2)
         .text(d => d.value);
 
-    // Метка "next"
+    // Add the next marker.
     nodeG
         .append('text')
         .attr('class', 'll-next')
@@ -205,7 +205,7 @@ function llRender() {
         .attr('y', LL_NODE_H / 2)
         .text('•');
 
-    // Индекс под узлом
+    // Add the index below the node.
     nodeG
         .append('text')
         .attr('class', 'll-index')
@@ -213,7 +213,7 @@ function llRender() {
         .attr('y', LL_NODE_H + 18)
         .text((_, i) => `[${i}]`);
 
-    // Стрелки между узлами
+    // Draw arrows between nodes.
     for (let i = 0; i < nodes.length - 1; i++) {
         const x1 = LL_HEAD_PAD + i * (LL_NODE_W + LL_GAP) + LL_NODE_W;
         const x2 = LL_HEAD_PAD + (i + 1) * (LL_NODE_W + LL_GAP) - 2;
@@ -228,7 +228,7 @@ function llRender() {
             .attr('marker-end', 'url(#ll-arrow)');
     }
 
-    // Финальный NULL
+    // Draw the final null pointer.
     const lastX =
         LL_HEAD_PAD + (nodes.length - 1) * (LL_NODE_W + LL_GAP) + LL_NODE_W;
     svg.append('line')
@@ -248,7 +248,7 @@ function llRender() {
         .text('null');
 }
 
-// ---------- 3. Подсветка + анимации ----------
+// ---------- 3. Highlighting and animations ----------
 function llNodeEl(idx) {
     return document.querySelector(`${LL_CANVAS} .ll-node[data-idx="${idx}"]`);
 }
@@ -289,8 +289,8 @@ async function llFind(value) {
 }
 
 async function llReverseAnimated() {
-    // Подсветка "swapping" — по одному узлу.
-    // Реальный reverse делаем сразу, потом просто рендерим.
+    // Highlight nodes one at a time to show the operation.
+    // Reverse the list immediately, then render the new links.
     llClearClasses();
     const nodes = list.toNodes();
     for (let i = 0; i < nodes.length; i++) {
@@ -303,7 +303,7 @@ async function llReverseAnimated() {
     setLLStatus(`Reversed in-place. O(n) time, O(1) space.`);
 }
 
-// ---------- 4. UI ----------
+// ---------- 4. UI handlers ----------
 function setLLStatus(msg) {
     document.getElementById('ll-status').textContent = msg;
 }
@@ -391,6 +391,6 @@ document.querySelectorAll('[data-ll-action]').forEach(btn => {
     });
 });
 
-// Начальный список
+// Create the initial list.
 [10, 20, 30, 40, 50].forEach(v => list.append(v));
 llRender();

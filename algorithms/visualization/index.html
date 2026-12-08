@@ -11,17 +11,28 @@
     <body>
         <aside class="sidebar">
             <h1>Algorithms</h1>
-            <nav>
+            <nav aria-label="Algorithm visualizations">
                 <ul>
                     <li>
-                        <a href="#binary-tree" class="active"
+                        <a
+                            href="#binary-tree"
+                            class="active"
+                            aria-current="page"
                             >Binary Search Tree</a
                         >
                     </li>
                     <li>
                         <a href="#linked-list">Linked List</a>
                     </li>
-                    <!-- Future: sorting, graph, dp, etc. -->
+                    <li>
+                        <a href="#bubble-sort">Bubble Sort</a>
+                    </li>
+                    <li>
+                        <a href="#selection-sort">Selection Sort</a>
+                    </li>
+                    <li>
+                        <a href="#insertion-sort">Insertion Sort</a>
+                    </li>
                 </ul>
             </nav>
         </aside>
@@ -139,9 +150,176 @@
 
                 <div id="ll-canvas" class="canvas"></div>
             </section>
+
+            <!-- ============ BUBBLE SORT ============ -->
+            <section id="bubble-sort" class="algo-section">
+                <header>
+                    <h2>Bubble Sort</h2>
+                    <p class="meta">
+                        Time: <code>O(n²)</code> &middot; Space:
+                        <code>O(1)</code>.
+                    </p>
+                    <p class="desc">
+                        Compare adjacent elements. If the left value is larger,
+                        swap them. Repeat passes until the array is sorted.
+                    </p>
+                </header>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="bubble-values">Array</label>
+                        <input
+                            id="bubble-values"
+                            type="text"
+                            value="8, 3, 5, 1, 7"
+                            aria-describedby="bubble-hint"
+                        />
+                        <button id="bubble-load" type="button">
+                            Load array
+                        </button>
+                        <button id="bubble-reset" type="button">
+                            Restore sample
+                        </button>
+                    </div>
+                    <div class="control-group">
+                        <button id="bubble-pass" type="button">
+                            Run one pass
+                        </button>
+                    </div>
+                </div>
+
+                <p id="bubble-hint" class="desc">
+                    Exercise: add adjacent-value comparisons and swaps in
+                    <code>performBubbleSortPass</code> in
+                    <code>bubble_sort.js</code>.
+                </p>
+                <div class="output" aria-live="polite">
+                    <span id="bubble-status">The array is ready to visualize.</span>
+                </div>
+                <div
+                    id="bubble-canvas"
+                    class="canvas sorting-canvas"
+                    role="img"
+                    aria-label="Bar chart representation of the array"
+                ></div>
+            </section>
+
+            <!-- ============ SELECTION SORT ============ -->
+            <section id="selection-sort" class="algo-section">
+                <header>
+                    <h2>Selection Sort</h2>
+                    <p class="meta">
+                        Time: <code>O(n²)</code> &middot; Space:
+                        <code>O(1)</code>.
+                    </p>
+                    <p class="desc">
+                        Find the smallest value in the unsorted part of the
+                        array, then swap it into the first unsorted position.
+                    </p>
+                </header>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="selection-values">Array</label>
+                        <input
+                            id="selection-values"
+                            type="text"
+                            value="64, 25, 12, 22, 11"
+                            aria-describedby="selection-hint"
+                        />
+                        <button id="selection-load" type="button">
+                            Load array
+                        </button>
+                        <button id="selection-reset" type="button">
+                            Restore sample
+                        </button>
+                    </div>
+                    <div class="control-group">
+                        <button id="selection-pass" type="button">
+                            Run one pass
+                        </button>
+                    </div>
+                </div>
+
+                <p id="selection-hint" class="desc">
+                    Exercise: find the minimum in the unsorted range, swap it
+                    with the first unsorted value, and return its index from
+                    <code>performSelectionSortPass</code> in
+                    <code>selection_sort.js</code>.
+                </p>
+                <div class="output" aria-live="polite">
+                    <span id="selection-status">The array is ready to visualize.</span>
+                </div>
+                <div
+                    id="selection-canvas"
+                    class="canvas sorting-canvas"
+                    role="img"
+                    aria-label="Bar chart representation of the array"
+                ></div>
+            </section>
+
+            <!-- ============ INSERTION SORT ============ -->
+            <section id="insertion-sort" class="algo-section">
+                <header>
+                    <h2>Insertion Sort</h2>
+                    <p class="meta">
+                        Average and worst time: <code>O(n²)</code> &middot;
+                        Best time: <code>O(n)</code> &middot; Space:
+                        <code>O(1)</code>.
+                    </p>
+                    <p class="desc">
+                        Grow a sorted prefix from left to right. Take the next
+                        value and insert it into the correct position in that
+                        prefix.
+                    </p>
+                </header>
+
+                <div class="controls">
+                    <div class="control-group">
+                        <label for="insertion-values">Array</label>
+                        <input
+                            id="insertion-values"
+                            type="text"
+                            value="8, 3, 5, 1, 7"
+                            aria-describedby="insertion-hint"
+                        />
+                        <button id="insertion-load" type="button">
+                            Load array
+                        </button>
+                        <button id="insertion-reset" type="button">
+                            Restore sample
+                        </button>
+                    </div>
+                    <div class="control-group">
+                        <button id="insertion-step" type="button">
+                            Insert next value
+                        </button>
+                    </div>
+                </div>
+
+                <p id="insertion-hint" class="desc">
+                    Exercise: shift larger values right, place the current
+                    value in the gap, and return its index from
+                    <code>performInsertionSortStep</code> in
+                    <code>insertion_sort.js</code>.
+                </p>
+                <div class="output" aria-live="polite">
+                    <span id="insertion-status">The array is ready to visualize.</span>
+                </div>
+                <div
+                    id="insertion-canvas"
+                    class="canvas sorting-canvas"
+                    role="img"
+                    aria-label="Bar chart representation of the array"
+                ></div>
+            </section>
         </main>
 
         <script src="binary_tree.js"></script>
         <script src="linked_list.js"></script>
+        <script src="bubble_sort.js"></script>
+        <script src="selection_sort.js"></script>
+        <script src="insertion_sort.js"></script>
+        <script src="navigation.js"></script>
     </body>
 </html>

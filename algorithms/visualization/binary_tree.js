@@ -1,11 +1,11 @@
 // =====================================================================
-// BST Visualizer / Визуализация двоичного дерева поиска через D3.js
+// BST Visualizer / Binary search tree visualization with D3.js
 // ---------------------------------------------------------------------
-// Логика BST — та же, что в algorithms/data_structures/binary_tree.js.
-// Здесь мы оборачиваем её в UI и рисуем через d3.tree() layout.
+// BST logic matches algorithms/data_structures/binary_tree.js.
+// This file adds the UI and draws the tree with the d3.tree() layout.
 // =====================================================================
 
-// ---------- 1. Модель данных (BST) ----------
+// ---------- 1. BST data model ----------
 class TreeNode {
     constructor(value) {
         this.value = value;
@@ -30,7 +30,7 @@ class BST {
         return node;
     }
 
-    // Возвращает путь узлов, пройденных при поиске (для подсветки).
+    // Return the nodes visited during search so the UI can highlight them.
     // Path of visited nodes — used for highlight animation.
     searchPath(value) {
         const path = [];
@@ -63,8 +63,8 @@ class BST {
         return node;
     }
 
-    // Traversals — возвращают массив узлов (не значений),
-    // чтобы визуализация могла подсветить каждый по очереди.
+    // Traversals return node objects instead of values so the visualization
+    // can highlight each node in sequence.
     inorder(node = this.root, out = []) {
         if (!node) return out;
         this.inorder(node.left, out);
@@ -100,15 +100,15 @@ class BST {
     }
 }
 
-// ---------- 2. D3 рендер ----------
-// d3.tree() ожидает hierarchy — у нас "sparse" бинарное дерево
-// (левый может быть null, правый есть). Оборачиваем в объекты,
-// где children всегда массив (пустые слоты — placeholder для симметрии).
+// ---------- 2. D3 rendering ----------
+// d3.tree() expects a hierarchy. This sparse binary tree can have a missing
+// left child and an existing right child. Wrap nodes so children is always
+// an array; empty slots preserve the tree's symmetry.
 function toHierarchy(node) {
     if (!node) return null;
     const h = { value: node.value, ref: node, children: [] };
-    // Симметричная раскладка: если есть только правый, добавляем "фантом" слева.
-    // Без этого правый ребёнок ушёл бы под родителя.
+    // Keep the layout symmetric by adding a phantom left child when only
+    // the right child exists. Otherwise, the right child would move under its parent.
     const hasL = !!node.left,
         hasR = !!node.right;
     if (hasL || hasR) {
@@ -131,7 +131,7 @@ const bst = new BST();
 
 function render() {
     const container = document.querySelector(CANVAS_ID);
-    container.innerHTML = ''; // очищаем перед перерисовкой
+    container.innerHTML = ''; // Clear the canvas before redrawing.
 
     if (!bst.root) {
         container.innerHTML =
@@ -142,12 +142,12 @@ function render() {
     const rootData = toHierarchy(bst.root);
     const root = d3.hierarchy(rootData);
 
-    // d3.tree layout — раскладывает узлы, чтобы не пересекались.
-    // .nodeSize([x, y]): фиксированное расстояние независимо от размера контейнера.
+    // d3.tree lays out nodes so they do not overlap.
+    // .nodeSize([x, y]) sets fixed spacing regardless of the container size.
     const treeLayout = d3.tree().nodeSize([HORIZ_GAP, LEVEL_H]);
     treeLayout(root);
 
-    // Считаем границы, чтобы отцентровать SVG.
+    // Calculate the bounds to center the SVG.
     const xs = root.descendants().map(d => d.x);
     const minX = Math.min(...xs);
     const maxX = Math.max(...xs);
@@ -167,7 +167,7 @@ function render() {
             `translate(${width / 2 - (minX + maxX) / 2}, ${NODE_R + 10})`,
         );
 
-    // Links — соединения (фантомы не рисуем)
+    // Draw links, excluding phantom nodes.
     g.append('g')
         .selectAll('path')
         .data(root.links().filter(l => !l.target.data.phantom))
@@ -181,7 +181,7 @@ function render() {
                 .y(d => d.y),
         );
 
-    // Nodes — реальные узлы (не фантомы)
+    // Draw real nodes and exclude phantoms.
     const nodes = g
         .append('g')
         .selectAll('g.node')
@@ -195,7 +195,7 @@ function render() {
     nodes.append('text').text(d => d.data.value);
 }
 
-// ---------- 3. Подсветка узла по значению ----------
+// ---------- 3. Highlight nodes by value ----------
 function nodeEl(value) {
     return document.querySelector(`${CANVAS_ID} .node[data-value="${value}"]`);
 }
@@ -230,7 +230,7 @@ async function animateSearch(value) {
         if (el) el.classList.add('highlight');
         await sleep(400);
     }
-    // Последний в path — либо найденный, либо тупик.
+    // The last node in path is either the match or the point where search stopped.
     if (found) {
         const last = path[path.length - 1];
         nodeEl(last.value)?.classList.remove('highlight');
@@ -241,7 +241,7 @@ async function animateSearch(value) {
     }
 }
 
-// ---------- 4. UI обвязка ----------
+// ---------- 4. UI handlers ----------
 function setStatus(msg) {
     document.getElementById('bst-status').textContent = msg;
 }
@@ -311,6 +311,6 @@ document.querySelectorAll('[data-traverse]').forEach(btn => {
     });
 });
 
-// Инициализация — сразу подсунуть sample, чтобы было что смотреть.
+// Load sample values so the tree is visible on first open.
 [50, 30, 70, 20, 40, 60, 80].forEach(v => bst.insert(v));
 render();

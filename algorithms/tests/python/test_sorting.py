@@ -1,9 +1,9 @@
-"""Pytest для sorting/*. Запуск: pytest algorithms/tests/python -v"""
+"""Pytest tests for sorting/*. Run with: pytest algorithms/tests/python -v"""
 
 import sys
 from pathlib import Path
 
-# Добавляем algorithms/ в path
+# Add algorithms/ to the path.
 sys.path.insert(0, str(Path(__file__).parent.parent.parent))
 
 import pytest

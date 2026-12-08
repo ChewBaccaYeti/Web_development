@@ -1,63 +1,62 @@
 # Algorithm Tests
 
-Tests for both JS and Python implementations. Add new test files here as
-algorithms get verified.
+Tests for JavaScript and Python implementations. Add test files here as algorithms are verified.
 
-## Запуск
+## Running tests
 
 ### JavaScript (Jest)
 
 ```bash
-# Все JS-тесты алгоритмов
+# All JavaScript algorithm tests
 npm run algo:test
 
-# Конкретный файл
+# A specific file
 npx jest algorithms/tests/js/sorting.test.js
 
-# С watch-режимом
+# Watch mode
 npx jest algorithms/tests/js --watch
 ```
 
 ### Python (pytest)
 
 ```bash
-# Установить pytest один раз (в .venv или глобально)
+# Install pytest once (in .venv or globally)
 python3 -m pip install pytest
 
-# Все Python-тесты алгоритмов
+# All Python algorithm tests
 npm run algo:pytest
-# или напрямую:
+# Or run directly:
 pytest algorithms/tests/python -v
 
-# Конкретный файл
+# A specific file
 pytest algorithms/tests/python/test_sorting.py -v
 
-# Один тест
+# One test
 pytest algorithms/tests/python/test_sorting.py::test_sort -v
 ```
 
-## Структура
+## Structure
 
 ```
 algorithms/tests/
-├── js/        # Jest-тесты для JS-реализаций (.test.js)
-└── python/    # pytest-тесты для Python-реализаций (test_*.py)
+├── js/        # Jest tests for JavaScript implementations (.test.js)
+└── python/    # pytest tests for Python implementations (test_*.py)
 ```
 
-## Добавление новых тестов
+## Adding tests
 
-**JS** — создавай файл `*.test.js`, требуй модули через
+**JavaScript** — create a `*.test.js` file and require modules with
 `require('../../<dir>/<file>')`.
 
-**Python** — создавай файл `test_*.py`. `conftest.py` уже добавляет
-`algorithms/` в `sys.path`, импортируй как
+**Python** — create a `test_*.py` file. `conftest.py` already adds
+`algorithms/` to `sys.path`; import with
 `from sorting.bubble import bubble_sort`.
 
-Все алгоритмы должны иметь хотя бы:
+Every algorithm should cover at least:
 
--   пустой вход
--   единственный элемент
--   отсортированный вход
--   обратный порядок
--   дубликаты
--   случайный вход
+- Empty input
+- A single element
+- Already sorted input
+- Reverse order
+- Duplicates
+- Random input
