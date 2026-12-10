@@ -67,3 +67,39 @@ function getCount(str) {
 function getFirstChar(array) {
     return array.map(item => item[0])
 }; console.log(getFirstChar(fruits));
+
+function len(head) {
+    let items = []
+
+    for (let i = 0; i < head.length; i++) {
+        head[i]
+    }
+
+    items = [...head]
+
+    if (items.length < 0) {
+        return null
+    }
+
+    return items.length
+}; console.log(len([1, 2, 3, 4, 5]));
+
+function length(head) {
+    if (head === null) {
+        return 0
+    }
+
+    let count = 0
+    let curr = head
+
+    while (curr !== null) {
+        count++
+        curr = curr.next
+    }
+    return count
+}; // console.log(length([1, 2, 3, 4, 5, 6, 7, 8, 9]));
+
+function length(head) {
+    if (head == null) return 0;
+    return 1 + length(head.next);
+};
