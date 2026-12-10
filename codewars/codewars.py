@@ -165,3 +165,26 @@ def pizzaOrder():
 
 
 pizzaOrder()
+
+
+print(">->->->->->->->->->->->->->->->->->->->->->->->->->->->->")
+def treasureIsland():
+    print("Welcome to the Treasure Island, lets find the one")
+
+    left_or_right = input("Left of Right? L/R ").strip().upper()
+
+    if left_or_right == "L":
+        swim_or_wait = input("Swim or Wait? S/W ").strip().upper()
+        if swim_or_wait == "W":
+            which_door = input("Which door? Red, Yellow or Blue? R/Y/B ").strip().upper()
+            if which_door == "Y":
+                print("You Win!")
+            else:
+                print("Game Over.")
+        else:
+            print("Game Over.")
+    else:
+        print("Game Over.")
+
+
+treasureIsland()
