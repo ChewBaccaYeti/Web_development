@@ -137,3 +137,31 @@ def checkHeightAge():
 checkHeightAge()
 
 
+print(">->->->->->->->->->->->->->->->->->->->->->->->->->->->->")
+def pizzaOrder():
+    total = 0
+    pizza_size = input("Which size do you want? S, M, L: ").strip().upper()
+    pepperoni = input("Do you want pepperoni? Y/N: ").strip().upper()
+    extra_chees = input("Do you want extrachees? Y/N: ").strip().upper()
+
+    if pizza_size == "S":
+        total += 15
+    elif pizza_size == "M":
+        total += 20
+    elif pizza_size == "L":
+        total += 25
+    else:
+        print("Invalid size")
+    
+    if pepperoni == "Y":
+        if pizza_size == "S":
+            total += 2
+        else:
+            total += 3
+    if extra_chees == "Y":
+        total += 1
+    print(f"Your total price is {total}")
+    return total
+
+
+pizzaOrder()
