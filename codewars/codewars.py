@@ -101,3 +101,39 @@ def what_is_the_time(time_in_mirror):
 
 
 what_is_the_time("05:35")
+
+
+print(">->->->->->->->->->->->->->->->->->->->->->->->->->->->->")
+def checkHeightAge():
+    height = 170
+    age = 16
+    ticket_price = 0
+    is_photo = True
+    
+    if height >= 120:
+        print("You can ride")
+        if age <= 12:
+            ticket_price += 5
+            print (f"${ticket_price}")
+        elif age <= 18:
+            ticket_price += 7
+            print(f"${ticket_price}")
+        elif age >= 45 and age <= 55:
+            ticket_price = 0
+            print(f"${ticket_price}")
+        else:
+            ticket_price += 12
+            print (f"${ticket_price}")
+        
+        if is_photo:
+            ticket_price += 3
+            print (f"additional $3, full price is {ticket_price}")
+        else:
+            print("no photo")
+    else:
+        print("no")
+
+
+checkHeightAge()
+
+

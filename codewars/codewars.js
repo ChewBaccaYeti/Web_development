@@ -103,3 +103,22 @@ function length(head) {
     if (head == null) return 0;
     return 1 + length(head.next);
 };
+
+function indexOf(head, value) {
+    if (head === null) {
+        return -1
+    }
+
+    let count = 0
+    let curr = head
+
+    while (curr !== null) {
+        if (curr.data === value) {
+            return count
+        } else {
+            curr = curr.next
+            count++
+        }
+    }
+    return -1;
+}; // console.log(indexOf());
