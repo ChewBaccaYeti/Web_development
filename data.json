@@ -1,0 +1,438 @@
+[
+    {
+        "id": 1,
+        "name": "MacBook Pro 16",
+        "category": "Electronics",
+        "price": 2499.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Apple",
+            "country": "USA"
+        },
+        "specifications": {
+            "processor": "M3 Pro",
+            "ram": 36,
+            "storage": 1024
+        },
+        "tags": [
+            "laptop",
+            "premium",
+            "work"
+        ],
+        "reviews": [
+            {
+                "user": "Alex",
+                "rating": 5,
+                "comment": "Excellent performance"
+            },
+            {
+                "user": "John",
+                "rating": 4,
+                "comment": "Great device"
+            }
+        ]
+    },
+    {
+        "id": 2,
+        "name": "Samsung Galaxy S25",
+        "category": "Smartphones",
+        "price": 899.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Samsung",
+            "country": "South Korea"
+        },
+        "specifications": {
+            "processor": "Snapdragon 8 Elite",
+            "ram": 12,
+            "storage": 256
+        },
+        "tags": [
+            "smartphone",
+            "android"
+        ],
+        "reviews": []
+    },
+    {
+        "id": 3,
+        "name": "Sony WH-1000XM5",
+        "category": "Audio",
+        "price": 349.99,
+        "inStock": false,
+        "manufacturer": {
+            "name": "Sony",
+            "country": "Japan"
+        },
+        "specifications": null,
+        "tags": [
+            "headphones",
+            "wireless"
+        ],
+        "reviews": [
+            {
+                "user": "Mike",
+                "rating": 5,
+                "comment": "Amazing noise cancellation"
+            }
+        ]
+    },
+    {
+        "id": 4,
+        "name": "Logitech MX Master 3S",
+        "category": "Accessories",
+        "price": 99.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Logitech",
+            "country": "Switzerland",
+            "website": "logitech.com"
+        },
+        "specifications": {
+            "connection": [
+                "Bluetooth",
+                "USB"
+            ],
+            "battery": "70 days",
+            "dpi": 8000
+        },
+        "tags": [],
+        "reviews": [],
+        "warranty": {
+            "duration": 24,
+            "unit": "months"
+        }
+    },
+    {
+        "id": 5,
+        "name": "Dell UltraSharp U2723QE",
+        "category": "Monitors",
+        "price": 579.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Dell",
+            "country": "USA"
+        },
+        "specifications": {
+            "resolution": "4K",
+            "refreshRate": 60,
+            "size": 27
+        },
+        "tags": [
+            "monitor",
+            "4k"
+        ],
+        "reviews": null,
+        "relatedProducts": [
+            {
+                "id": 10,
+                "name": "Dell Monitor Stand"
+            },
+            {
+                "id": 11,
+                "name": "USB-C Cable"
+            }
+        ]
+    },
+    {
+        "id": 6,
+        "name": "Keychron K8 Pro",
+        "category": "Accessories",
+        "price": 119.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Keychron",
+            "country": "Hong Kong"
+        },
+        "specifications": {
+            "switches": "Brown",
+            "layout": "TKL",
+            "wireless": true
+        },
+        "tags": [
+            "keyboard",
+            "mechanical"
+        ],
+        "reviews": [
+            {
+                "user": "David",
+                "rating": 5
+            }
+        ],
+        "discount": {
+            "percentage": 10,
+            "valid": true
+        }
+    },
+    {
+        "id": 7,
+        "name": "Apple iPad Air",
+        "category": "Tablets",
+        "price": 699,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Apple",
+            "country": "USA"
+        },
+        "specifications": {
+            "chip": "M3",
+            "display": {
+                "size": 11,
+                "technology": "Liquid Retina"
+            }
+        },
+        "tags": [
+            "tablet",
+            "ios"
+        ],
+        "reviews": [],
+        "accessories": []
+    },
+    {
+        "id": 8,
+        "name": "ASUS ROG Zephyrus G16",
+        "category": "Laptops",
+        "price": 1899.99,
+        "inStock": false,
+        "manufacturer": {
+            "name": "ASUS",
+            "country": "Taiwan"
+        },
+        "specifications": {
+            "processor": "Intel Core Ultra 9",
+            "gpu": "RTX 4070",
+            "ram": 32,
+            "display": {
+                "resolution": "2560x1600",
+                "refreshRate": 240
+            }
+        },
+        "tags": [
+            "gaming",
+            "laptop"
+        ],
+        "reviews": null,
+        "shipping": {
+            "available": false,
+            "estimatedDays": null
+        }
+    },
+    {
+        "id": 9,
+        "name": "JBL Flip 6",
+        "category": "Audio",
+        "price": 129.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "JBL",
+            "country": "USA"
+        },
+        "specifications": {
+            "waterproof": true,
+            "batteryHours": 12
+        },
+        "tags": [
+            "speaker",
+            "bluetooth"
+        ],
+        "reviews": [
+            {
+                "user": "Anna",
+                "rating": 4,
+                "comment": "Good sound"
+            }
+        ],
+        "colors": [
+            "Black",
+            "Blue",
+            "Red"
+        ]
+    },
+    {
+        "id": 10,
+        "name": "Samsung T7 SSD",
+        "category": "Storage",
+        "price": 89.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Samsung",
+            "country": "South Korea"
+        },
+        "specifications": {
+            "capacity": 1000,
+            "interface": "USB 3.2",
+            "speed": {
+                "read": 1050,
+                "write": 1000,
+                "unit": "MB/s"
+            }
+        },
+        "tags": [
+            "ssd",
+            "portable"
+        ],
+        "reviews": [],
+        "stock": {
+            "warehouse": "Sofia",
+            "quantity": 35
+        }
+    },
+    {
+        "id": 11,
+        "name": "Canon EOS R6",
+        "category": "Cameras",
+        "price": 2199,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Canon",
+            "country": "Japan"
+        },
+        "specifications": {
+            "sensor": "Full Frame",
+            "resolution": 24.2,
+            "video": [
+                "4K",
+                "Full HD"
+            ]
+        },
+        "tags": [
+            "camera",
+            "photography"
+        ],
+        "reviews": [
+            {
+                "user": "Peter",
+                "rating": 5,
+                "comment": "Professional quality"
+            }
+        ],
+        "bundle": {
+            "included": [
+                "Body",
+                "Battery",
+                "Charger"
+            ],
+            "extra": null
+        }
+    },
+    {
+        "id": 12,
+        "name": "Razer DeathAdder V3",
+        "category": "Accessories",
+        "price": 69.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "Razer",
+            "country": "Singapore"
+        },
+        "specifications": {
+            "dpi": 30000,
+            "weight": 59,
+            "connection": "Wired"
+        },
+        "tags": [
+            "mouse",
+            "gaming"
+        ],
+        "reviews": [],
+        "compatibleDevices": [
+            "Windows",
+            "MacOS",
+            "Linux"
+        ]
+    },
+    {
+        "id": 13,
+        "name": "LG OLED C4",
+        "category": "TV",
+        "price": 1499,
+        "inStock": false,
+        "manufacturer": {
+            "name": "LG",
+            "country": "South Korea"
+        },
+        "specifications": {
+            "display": {
+                "technology": "OLED",
+                "resolution": "4K",
+                "size": 55
+            },
+            "refreshRate": 144
+        },
+        "tags": [
+            "television",
+            "oled"
+        ],
+        "reviews": null,
+        "delivery": {}
+    },
+    {
+        "id": 14,
+        "name": "AMD Ryzen 9 9950X",
+        "category": "Components",
+        "price": 649.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "AMD",
+            "country": "USA"
+        },
+        "specifications": {
+            "cores": 16,
+            "threads": 32,
+            "socket": "AM5"
+        },
+        "tags": [
+            "cpu",
+            "processor"
+        ],
+        "reviews": [
+            {
+                "user": "Robert",
+                "rating": 5
+            },
+            {
+                "user": "Mark",
+                "rating": 4
+            }
+        ],
+        "compatibility": {
+            "motherboards": [
+                "X670",
+                "B650"
+            ],
+            "biosUpdateRequired": false
+        }
+    },
+    {
+        "id": 15,
+        "name": "NVIDIA RTX 4080 Super",
+        "category": "Components",
+        "price": 999.99,
+        "inStock": true,
+        "manufacturer": {
+            "name": "NVIDIA",
+            "country": "USA"
+        },
+        "specifications": {
+            "vram": 16,
+            "memoryType": "GDDR6X",
+            "architecture": "Ada Lovelace"
+        },
+        "tags": [
+            "gpu",
+            "gaming"
+        ],
+        "reviews": [],
+        "performance": {
+            "benchmarks": [
+                {
+                    "game": "Cyberpunk 2077",
+                    "fps": 110
+                },
+                {
+                    "game": "Baldur's Gate 3",
+                    "fps": 145
+                }
+            ]
+        }
+    }
+]

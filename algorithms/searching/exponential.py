@@ -1,0 +1,41 @@
+"""
+=====================================================================
+Exponential Search
+---------------------------------------------------------------------
+Idea: double the boundary until it passes the target, then run binary search
+      in the resulting window.
+Time:  O(log n)
+Space: O(1)
+Application: unbounded lists.
+=====================================================================
+"""
+
+
+def _binary_search(arr: list[int], target: int, lo: int, hi: int) -> int:
+    while lo <= hi:
+        mid = lo + (hi - lo) // 2
+        if arr[mid] == target:
+            return mid
+        if arr[mid] < target:
+            lo = mid + 1
+        else:
+            hi = mid - 1
+    return -1
+
+
+def exponential_search(arr: list[int], target: int) -> int:
+    n = len(arr)
+    if n == 0:
+        return -1
+    if arr[0] == target:
+        return 0
+
+    i = 1
+    while i < n and arr[i] < target:
+        i *= 2
+
+    return _binary_search(arr, target, i // 2, min(i, n - 1))
+
+
+if __name__ == "__main__":
+    print(exponential_search([2, 3, 4, 10, 40], 10))  # 3

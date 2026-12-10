@@ -1,0 +1,15 @@
+Faker
+Pillow
+art
+flask
+flask_sqlalchemy
+matplotlib
+numpy
+psutil>=6.0.0
+pymysql
+python-dotenv
+pywifi
+scipy
+speedtest-cli
+wifi-qrcode-generator
+PyQt5
