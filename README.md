@@ -243,6 +243,7 @@ written to deploy under the repo's GitHub Pages path.
 ![SOLID](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SOLID.png?raw=true)
 ![SQL_JOINS](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SQL_JOINS.jpg?raw=true)
 ![Big_O](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/Big_O.png?raw=true)
+![Binary_tree](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/Binary_tree.png?raw=true)
 
 ```text
 .
