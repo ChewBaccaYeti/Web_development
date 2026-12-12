@@ -1,6 +1,7 @@
 # Algorithm Tests
 
-Tests for JavaScript and Python implementations. Add test files here as algorithms are verified.
+Tests for JavaScript and Python implementations. Add test files here as
+algorithms are verified.
 
 ## Running tests
 
@@ -48,15 +49,14 @@ algorithms/tests/
 **JavaScript** — create a `*.test.js` file and require modules with
 `require('../../<dir>/<file>')`.
 
-**Python** — create a `test_*.py` file. `conftest.py` already adds
-`algorithms/` to `sys.path`; import with
-`from sorting.bubble import bubble_sort`.
+**Python** — create a `test_*.py` file. `conftest.py` already adds `algorithms/`
+to `sys.path`; import with `from sorting.bubble import bubble_sort`.
 
 Every algorithm should cover at least:
 
-- Empty input
-- A single element
-- Already sorted input
-- Reverse order
-- Duplicates
-- Random input
+-   Empty input
+-   A single element
+-   Already sorted input
+-   Reverse order
+-   Duplicates
+-   Random input

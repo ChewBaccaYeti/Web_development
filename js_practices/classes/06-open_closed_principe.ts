@@ -7,7 +7,7 @@ class Weapon implements Attacker {
     damage: number;
     range: number;
 
-    constructor(type: string, damage: number, range: number){
+    constructor(type: string, damage: number, range: number) {
         // this.type = type;
         this.damage = damage;
         this.range = range;
@@ -20,13 +20,17 @@ class Weapon implements Attacker {
 
 class Sword extends Weapon {
     attack() {
-        console.log(`Attack by sword with ${this.damage} damage on ${this.range} range.`)
+        console.log(
+            `Attack by sword with ${this.damage} damage on ${this.range} range.`,
+        );
     }
 }
 
 class CrossBow extends Weapon {
     attack() {
-        console.log(`Attack by crossbow with ${this.damage} damage on ${this.range} range..`)
+        console.log(
+            `Attack by crossbow with ${this.damage} damage on ${this.range} range..`,
+        );
     }
 }
 

@@ -57,7 +57,8 @@ function loadBubbleValues() {
     const nextValues = parseBubbleValues(bubbleValuesInput.value);
 
     if (nextValues === null) {
-        bubbleStatus.textContent = 'Enter comma-separated numbers with no empty values.';
+        bubbleStatus.textContent =
+            'Enter comma-separated numbers with no empty values.';
         return false;
     }
 

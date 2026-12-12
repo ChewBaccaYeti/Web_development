@@ -68,8 +68,7 @@ function loadSelectionValues() {
     selectionValues.splice(0, selectionValues.length, ...nextValues);
     sortedBoundary = 0;
     renderSelectionValues(selectionValues, sortedBoundary);
-    selectionStatus.textContent =
-        `Items: ${selectionValues.length}. Click "Run one pass".`;
+    selectionStatus.textContent = `Items: ${selectionValues.length}. Click "Run one pass".`;
     return true;
 }
 
@@ -115,8 +114,7 @@ document.getElementById('selection-pass').addEventListener('click', () => {
 
     sortedBoundary++;
     renderSelectionValues(selectionValues, sortedBoundary);
-    selectionStatus.textContent =
-        `Pass complete. Minimum at index ${minIndex} moved to index ${sortedBoundary - 1}.`;
+    selectionStatus.textContent = `Pass complete. Minimum at index ${minIndex} moved to index ${sortedBoundary - 1}.`;
 });
 
 loadSelectionValues();
