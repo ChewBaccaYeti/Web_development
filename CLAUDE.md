@@ -30,15 +30,16 @@ npm run test:watch
 npm run format          # --write
 npm run format:check    # --check, the CI gate
 
-# Type-check (scoped: nested_projects/Pipe + nested_projects/mock)
+# Type-check (scoped: nested_projects/Pipe)
 npm run typecheck
 
 # Dev servers (nodemon, auto-reload)
-npm run mock            # nested_projects/mock/mock.js
 npm run transporter     # nested_projects/nodemailer/transporter.js
 npm run pipe            # nested_projects/Pipe/Pipeline.js
-npm run loop_exer       # js_practices/Scripts/loops/exercises.js
+npm run loop_exer       # js_practices/Scripts/loops/doWhileFor_break-continue.js
 npm run loops           # js_practices/Scripts/loops/Loops.js
+npm run venv            # interactive Bash shell with venv311 active
+npm run readme:structure # refresh README directory listing
 
 # Run a single arbitrary file
 node js_practices/Scripts/Arrays.js
@@ -59,7 +60,7 @@ npx jest --testPathPattern=<pattern>
 | Dir                | What it is                                                                                                                                                                                                                                                             |
 | ------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `js_practices/`    | Core: the language-reference topic folders + small browser/Node demo apps under `js_practices/apps/`                                                                                                                                                                   |
-| `nested_projects/` | Larger self-contained Node/tooling projects (Express, Mongoose, JWT, WebSockets, nodemailer, Pipe, multer, etc.)                                                                                                                                                       |
+| `nested_projects/` | Larger self-contained Node/tooling projects (Express, Mongoose, JWT, nodemailer, Pipe, multer, etc.)                                                                                                                                                                  |
 | `algorithms/`      | Classic interview algorithms paired in **JavaScript + Python**. Subdirs: `sorting/`, `searching/`, `math/`, `graph/`, `dp/`, `strings/`, `data_structures/`, plus `visualization/` (D3) and `tests/`. See `algorithms/README.md` for full complexity tables and index. |
 | `tasks/`           | Standalone front-end task exercises (`task_1`..`task_4`); `task_3`/`task_4` have own `package.json` + Parcel                                                                                                                                                           |
 | `.github/`         | CI (`ci.yml`), CodeQL (`codeql.yml`), `CODEOWNERS`, `dependabot.yml`, PR/issue templates                                                                                                                                                                               |
@@ -78,7 +79,7 @@ of covered methods at the bottom where present):
 | `Scripts/Arrays.js`       | Array methods catalog (access, mutate, iterate, search, immutable copies, statics)                                                               |
 | `Scripts/Objects.js`      | `Object.*` statics, descriptors, prototypes, freeze/seal, clone (shallow vs `structuredClone`)                                                   |
 | `Scripts/DataTypes.js`    | Primitives, `typeof`, coercion/conversion, `==` vs `===`, falsy, `?.`/`??`, symbols                                                              |
-| `Scripts/variables.js`    | `var`/`let`/`const`/`using` — scope, hoisting/TDZ, redeclare, reassign, loop trap, `Symbol.dispose`                                              |
+| `Scripts/Variables.js`    | `var`/`let`/`const`/`using` — scope, hoisting/TDZ, redeclare, reassign, loop trap, `Symbol.dispose`                                              |
 | `Scripts/Math.js`         | `Math.*` (trig/log, rounding, max/min/sqrt/sign/trunc/hypot, constants)                                                                          |
 | `Scripts/Recursion.js`    | Factorial, fibonacci, memoization, iterative form, tree/nested recursion                                                                         |
 | `Scripts/Callback.js`     | Callbacks, callback-style async chains (error-first)                                                                                             |
@@ -93,8 +94,7 @@ of covered methods at the bottom where present):
 | `this/`                   | `this` binding rules, method vs standalone, `call`/`apply`/`bind`, arrow lexical `this`                                                          |
 | `callback_closures/`      | Callbacks, closures (factories, private state, currying, counter, var/let loop trap), arrow fns (+ `00-lecture.js`)                              |
 | `browser/`                | DOM / events / delegation / lazy-load exercises, each driven by `index.html` with `css/` + `js/` siblings                                        |
-| `quests/`                 | Small algorithm challenges                                                                                                                       |
-| `scratch/`                | Loose experiments (`roman-numerals.js`, `check_RAM.py`)                                                                                          |
+| `quests/`                 | Small algorithm challenges, including `roman-numerals.js`                                                                                        |
 
 ### `js_practices/apps/` — small demo apps
 
@@ -111,11 +111,8 @@ SASS). No build tool: `colorPalette`, `crewings` (email scraping/filtering),
 | `Pipe/`         | Data pipeline over SWAPI, **own `package.json` + Jest** (`Pipeline.js`/`.ts`) |
 | `mongoose/`     | Express + MongoDB/Mongoose REST API (api / controller / service)              |
 | `JWT_token/`    | JWT auth with passport-jwt                                                    |
-| `WebSockets/`   | Socket.io + raw WebSocket + Chat servers                                      |
 | `nodemailer/`   | Email via nodemailer + SendGrid + Handlebars, **own `package.json`**          |
 | `multer/`       | File upload example                                                           |
-| `mock/`         | Mock data generators (JS + TS), **own `package.json`**                        |
-| `jest/`         | Standalone Jest example (`pow`)                                               |
 | `scrollLodash/` | Lodash throttle/debounce demo via CDN                                         |
 
 ## Mermaid
@@ -151,8 +148,7 @@ node ids.
     `@babel/preset-env`, and `babel-jest` must stay in devDependencies or every
     Jest suite fails to run.
 -   **TypeScript**: `tsconfig.json` — target ES2016, commonjs, JSX react,
-    `strict: true`. `tsconfig.check.json` is the CI scope (`Pipe/` + `mock/`
-    only).
+    `strict: true`. `tsconfig.check.json` scopes CI to `Pipe/` only.
 -   **nodemon** (`nodemon.json`): `ts-node` for `.ts`, `python3` for `.py`.
 -   **Python** (`pyproject.toml`): pytest paths, ruff (line 100,
     `E,F,W,I,B,UP`), mypy, pyright/basedpyright pinned to `venv311`.
@@ -162,9 +158,12 @@ node ids.
 Jest runs from the root config and picks up every suite:
 
 -   `algorithms/tests/js/sorting.test.js`
+-   `algorithms/tests/js/data_structures.test.js`
+-   `algorithms/tests/js/insertion_sort_visualization.test.js`
 -   `algorithms/tests/js/searching.test.js`
+-   `algorithms/tests/js/selection_sort_visualization.test.js`
+-   `algorithms/tests/js/visualization.test.js`
 -   `nested_projects/Pipe/Pipeline.test.js`
--   `nested_projects/jest/pow.test.js`
 -   `js_practices/apps/npm/src/jest/sum.test.js`
 
 Python tests live in `algorithms/tests/python/`; `conftest.py` puts

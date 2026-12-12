@@ -66,7 +66,7 @@ algorithms/visualization/index.html          # D3 algorithm visualiser
 
 | Script                 | What it does                                                |
 | ---------------------- | ----------------------------------------------------------- |
-| `npm test`             | Jest across the whole repo (5 suites, 75 tests)             |
+| `npm test`             | Jest across the repository test files                       |
 | `npm run test:watch`   | Same, in watch mode                                         |
 | `npm run format`       | Prettier `--write` over everything not in `.prettierignore` |
 | `npm run format:check` | Prettier `--check` — the CI gate                            |
@@ -74,9 +74,11 @@ algorithms/visualization/index.html          # D3 algorithm visualiser
 | `npm run algo:test`    | Jest, algorithms only (own config)                          |
 | `npm run algo:pytest`  | pytest, `algorithms/tests/python`                           |
 | `npm run loops`        | nodemon `js_practices/Scripts/loops/Loops.js`               |
-| `npm run loop_exer`    | nodemon `js_practices/Scripts/loops/exercises.js`           |
+| `npm run loop_exer`    | nodemon `js_practices/Scripts/loops/doWhileFor_break-continue.js` |
 | `npm run pipe`         | nodemon `nested_projects/Pipe/Pipeline.js`                  |
 | `npm run transporter`  | nodemon `nested_projects/nodemailer/transporter.js`         |
+| `npm run venv`         | Interactive Bash shell with `venv311` active; run `exit` to leave |
+| `npm run readme:structure` | Refreshes the `ls -l` and `tree` block in this README       |
 
 Run one test file: `npx jest <path>` or `npx jest --testPathPattern=<pattern>`.
 
@@ -140,7 +142,7 @@ covered methods at the bottom where one is present.
 | `Scripts/Arrays.js`     | Array methods: access, mutate, iterate, search, immutable copies, statics                       |
 | `Scripts/Objects.js`    | `Object.*` statics, descriptors, prototypes, freeze/seal, shallow clone vs `structuredClone`    |
 | `Scripts/DataTypes.js`  | Primitives, `typeof`, coercion, `==` vs `===`, falsy, `?.` / `??`, symbols                      |
-| `Scripts/variables.js`  | `var`/`let`/`const`/`using` — scope, hoisting/TDZ, loop trap, `Symbol.dispose`                  |
+| `Scripts/Variables.js`  | `var`/`let`/`const`/`using` — scope, hoisting/TDZ, loop trap, `Symbol.dispose`                  |
 | `Scripts/Math.js`       | `Math.*` — trig/log, rounding, `max`/`min`/`sqrt`/`sign`/`trunc`/`hypot`, constants             |
 | `Scripts/Recursion.js`  | Factorial, fibonacci, memoization, iterative form, tree/nested recursion                        |
 | `Scripts/Callback.js`   | Callbacks and error-first async chains                                                          |
@@ -150,9 +152,8 @@ covered methods at the bottom where one is present.
 | `Scripts/functions/`    | Declarations vs expressions, hoisting, arrow fns, rest/default params, spread, IIFE             |
 | `Scripts/loops/`        | for / while / do-while / for-in / for-of / Set+Map iteration / switch / break-continue / labels |
 
-Three orphan files sit at the `js_practices/` root (not inside `Scripts/`):
-`alert_prompt_confirm.js` (browser dialogs), `counters-iterations.js`,
-`multi_tab.js`.
+Browser dialogs live in `Scripts/alert_prompt_confirm.js`. Loop counters and the
+multiplication-table example live in `Scripts/loops/` with the other loop lessons.
 
 ### Topic folders
 
@@ -240,14 +241,74 @@ written to deploy under the repo's GitHub Pages path.
 
 ## Structure & Architecture
 
-![SOLID](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SOLID.png?raw=true)
-![SQL_JOINS](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/SQL_JOINS.jpg?raw=true)
-![Big_O](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/Big_O.png?raw=true)
-![Binary_tree](https://github.com/ChewBaccaYeti/Web_development/blob/main/assets/Binary_tree.png?raw=true)
+The repository is a learning archive, not one deployable application. Keep each
+topic or demo in its owning folder. Nested apps keep their own manifests when
+they have independent dependencies.
+
+<!-- BEGIN GENERATED STRUCTURE -->
+
+### Root listing
 
 ```text
+$ ls -l | grep -Ev " (README[.]md|understood[.]md|node_modules|venv311|venv|[.]venv|env|dist|build|coverage)$"
+total 1592
+-rw-r--r--@  1 venedyktmitishov  staff   13935 Dec 12 23:51 CLAUDE.md
+-rw-r--r--@  1 venedyktmitishov  staff    1654 Oct 20 16:09 SECURITY.md
+drwxr-xr-x@ 13 venedyktmitishov  staff     416 Dec 12 18:44 algorithms
+drwxr-xr-x@ 10 venedyktmitishov  staff     320 Dec 11 15:21 assets
+-rw-r--r--@  1 venedyktmitishov  staff     204 Oct 20 16:16 babel.config.json
+drwxr-xr-x@  4 venedyktmitishov  staff     128 Dec 12 18:44 codewars
+-rw-r--r--@  1 venedyktmitishov  staff    9175 Dec 12 18:44 data.json
+-rw-r--r--@  1 venedyktmitishov  staff   37879 Dec 12 18:44 index.html
+-rw-r--r--@  1 venedyktmitishov  staff   57699 Dec 12 18:44 index.js
+drwxr-xr-x@ 14 venedyktmitishov  staff     448 Dec 12 23:35 js_practices
+-rw-r--r--@  1 venedyktmitishov  staff   13418 Dec  5 23:33 main.py
+drwxr-xr-x   8 venedyktmitishov  staff     256 Nov 11 22:25 nested_projects
+-rw-r--r--@  1 venedyktmitishov  staff     464 Oct 20 16:16 nodemon.json
+-rw-r--r--@  1 venedyktmitishov  staff  543174 Dec 12 23:35 package-lock.json
+-rw-r--r--@  1 venedyktmitishov  staff    2656 Dec 12 23:48 package.json
+drwxr-xr-x@ 11 venedyktmitishov  staff     352 Dec 12 17:33 py_practices
+-rw-r--r--@  1 venedyktmitishov  staff     900 Nov 12 16:24 pyproject.toml
+-rw-r--r--@  1 venedyktmitishov  staff     147 Nov 18 16:27 requirements.in
+-rw-r--r--@  1 venedyktmitishov  staff    1585 Nov 17 19:25 requirements.txt
+drwxr-xr-x@  5 venedyktmitishov  staff     160 Dec 12 23:48 scripts
+-rw-r--r--@  1 venedyktmitishov  staff    4882 Dec 12 18:44 styles.css
+drwxr-xr-x@  6 venedyktmitishov  staff     192 Mar  5  2026 tasks
+-rw-r--r--@  1 venedyktmitishov  staff     251 Dec 12 23:38 tsconfig.check.json
+-rw-r--r--@  1 venedyktmitishov  staff   12392 Aug 12 14:29 tsconfig.json
+-rwxr-xr-x@  1 venedyktmitishov  staff      41 Dec 12 23:49 venv.sh
+```
+
+### Repository tree
+
+```text
+$ tree -a -L 3 -I '.git|node_modules|venv311|.venv|venv|env|__pycache__|.pytest_cache|.mypy_cache|.ruff_cache|.DS_Store|.env|.claude|.idea|.vscode|.cache|.parcel-cache|dist|build|coverage|understood.md'
 .
+├── .browserslistrc
+├── .githooks
+│   └── pre-commit
+├── .github
+│   ├── CODEOWNERS
+│   ├── ISSUE_TEMPLATE
+│   │   ├── bug_report.yml
+│   │   ├── config.yml
+│   │   └── new_reference.yml
+│   ├── dependabot.yml
+│   ├── pull_request_template.md
+│   └── workflows
+│       ├── ci.yml
+│       └── codeql.yml
+├── .gitignore
+├── .markdownlint.jsonc
+├── .postman
+│   └── resources.yaml
+├── .prettierignore
+├── .prettierrc.json
+├── CLAUDE.md
+├── README.md
+├── SECURITY.md
 ├── algorithms
+│   ├── README.md
 │   ├── data_structures
 │   │   ├── binary_tree.js
 │   │   ├── binary_tree.mmd
@@ -267,6 +328,8 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── union_find.js
 │   │   ├── union_find.mmd
 │   │   └── union_find.py
+│   ├── docs
+│   │   └── superpowers
 │   ├── dp
 │   │   ├── coin_change.js
 │   │   ├── coin_change.py
@@ -304,14 +367,7 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── prime.py
 │   │   ├── sieve.js
 │   │   └── sieve.py
-│   ├── README.md
 │   ├── searching
-│   │   ├── __pycache__
-│   │   │   ├── binary.cpython-39.pyc
-│   │   │   ├── exponential.cpython-39.pyc
-│   │   │   ├── interpolation.cpython-39.pyc
-│   │   │   ├── jump.cpython-39.pyc
-│   │   │   └── linear.cpython-39.pyc
 │   │   ├── binary.js
 │   │   ├── binary.py
 │   │   ├── exponential.js
@@ -323,15 +379,6 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── linear.js
 │   │   └── linear.py
 │   ├── sorting
-│   │   ├── __pycache__
-│   │   │   ├── bubble.cpython-39.pyc
-│   │   │   ├── counting.cpython-39.pyc
-│   │   │   ├── heap.cpython-39.pyc
-│   │   │   ├── insertion.cpython-39.pyc
-│   │   │   ├── merge.cpython-39.pyc
-│   │   │   ├── quick.cpython-39.pyc
-│   │   │   ├── radix.cpython-39.pyc
-│   │   │   └── selection.cpython-39.pyc
 │   │   ├── bubble.js
 │   │   ├── bubble.py
 │   │   ├── counting.js
@@ -349,8 +396,6 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── selection.js
 │   │   └── selection.py
 │   ├── strings
-│   │   ├── __pycache__
-│   │   │   └── z_algorithm.cpython-311.pyc
 │   │   ├── kmp.js
 │   │   ├── kmp.py
 │   │   ├── rabin_karp.js
@@ -358,317 +403,73 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── z_algorithm.js
 │   │   └── z_algorithm.py
 │   ├── tests
+│   │   ├── README.md
 │   │   ├── js
-│   │   │   ├── jest.config.js
-│   │   │   ├── searching.test.js
-│   │   │   └── sorting.test.js
-│   │   ├── python
-│   │   │   ├── __pycache__
-│   │   │   │   ├── conftest.cpython-39-pytest-8.3.5.pyc
-│   │   │   │   ├── test_searching.cpython-39-pytest-8.3.5.pyc
-│   │   │   │   └── test_sorting.cpython-39-pytest-8.3.5.pyc
-│   │   │   ├── conftest.py
-│   │   │   ├── test_searching.py
-│   │   │   └── test_sorting.py
-│   │   └── README.md
+│   │   └── python
 │   └── visualization
 │       ├── binary_tree.js
+│       ├── bubble_sort.js
 │       ├── index.html
+│       ├── insertion_sort.js
 │       ├── linked_list.js
+│       ├── navigation.js
+│       ├── selection_sort.js
 │       └── styles.css
 ├── assets
-│   └── SQL_JOINS.jpg
+│   ├── Big_O.png
+│   ├── Binary_tree.png
+│   ├── SOLID.png
+│   ├── SQL_JOINS.jpg
+│   ├── _.jpeg
+│   ├── bonk.mp3
+│   └── fonts
+│       └── ds_digital
 ├── babel.config.json
-├── CLAUDE.md
+├── codewars
+│   ├── codewars.js
+│   └── codewars.py
+├── data.json
 ├── index.html
 ├── index.js
 ├── js_practices
-│   ├── alert_prompt_confirm.js
+│   ├── MathUtils.js
+│   ├── Scripts
+│   │   ├── Arrays.js
+│   │   ├── Callback.js
+│   │   ├── DataTypes.js
+│   │   ├── Math.js
+│   │   ├── Middleware.js
+│   │   ├── Objects.js
+│   │   ├── Recursion.js
+│   │   ├── Strings.js
+│   │   ├── Variables.js
+│   │   ├── alert_prompt_confirm.js
+│   │   ├── fCC-notes.js
+│   │   ├── functions
+│   │   ├── index.html
+│   │   └── loops
 │   ├── apps
-│   │   ├── async
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── 01-timeout.html
-│   │   │       ├── 02-interval.html
-│   │   │       ├── 03-notification.html
-│   │   │       ├── 04-subscription.html
-│   │   │       ├── 05-date.html
-│   │   │       ├── 06-timer.html
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       └── js
-│   │   │           ├── 01-timeout.js
-│   │   │           ├── 02-interval.js
-│   │   │           ├── 03-notification.js
-│   │   │           ├── 04-subscription.js
-│   │   │           ├── 05-date.js
-│   │   │           └── 06-timer.js
-│   │   ├── async-await
-│   │   │   ├── db.json
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── 01-try-catch.html
-│   │   │       ├── 02-json-parse.html
-│   │   │       ├── 03-async.html
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       └── js
-│   │   │           ├── 01-try-catch.js
-│   │   │           ├── 02-json-parse.js
-│   │   │           ├── 03-async.js
-│   │   │           ├── async-crud.js
-│   │   │           ├── crud.js
-│   │   │           └── ui.js
-│   │   ├── colorPalette
-│   │   │   ├── index.html
-│   │   │   ├── palette.js
-│   │   │   └── styles.css
-│   │   ├── crewings
-│   │   │   ├── crewings_email.js
-│   │   │   ├── emails_filtration.js
-│   │   │   └── ua_crewings_emails.js
 │   │   ├── CRUD
-│   │   │   ├── db.json
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       └── js
-│   │   │           ├── C - POST.js
-│   │   │           ├── D - DELETE.js
-│   │   │           ├── R - GET.js
-│   │   │           └── U - PATCH.js
+│   │   ├── async
+│   │   ├── async-await
+│   │   ├── colorPalette
+│   │   ├── crewings
 │   │   ├── football-game
-│   │   │   ├── football.css
-│   │   │   ├── football.html
-│   │   │   └── football.js
 │   │   ├── http-requests
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── 01-fetch-api.html
-│   │   │       ├── 02-cors.html
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       ├── js
-│   │   │       │   ├── 01-fetch-api.js
-│   │   │       │   ├── 02-cors.js
-│   │   │       │   ├── api-service.js
-│   │   │       │   └── get-refs.js
-│   │   │       └── templates
-│   │   │           └── pokemon-card.hbs
 │   │   ├── localStorage
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── 01-localstorage.html
-│   │   │       ├── 02-feedback.html
-│   │   │       ├── 03-colorpicker.html
-│   │   │       ├── 04-gallery.html
-│   │   │       ├── css
-│   │   │       │   ├── colorpicker.css
-│   │   │       │   ├── common.css
-│   │   │       │   ├── feedback-form.css
-│   │   │       │   └── gallery.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       ├── js
-│   │   │       │   ├── 01-localstorage.js
-│   │   │       │   ├── 02-feedback.js
-│   │   │       │   ├── 03-colorpicker.js
-│   │   │       │   ├── 04-gallery.js
-│   │   │       │   ├── colors.json
-│   │   │       │   └── countries.json
-│   │   │       ├── storage.js
-│   │   │       └── templates
-│   │   │           ├── color-card.hbs
-│   │   │           ├── color-cards.hbs
-│   │   │           └── gallery-items.hbs
 │   │   ├── npm
-│   │   │   ├── index.html
-│   │   │   ├── index.js
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── app.js
-│   │   │       ├── jest
-│   │   │       │   ├── sum.js
-│   │   │       │   └── sum.test.js
-│   │   │       └── js
-│   │   │           ├── api-service.js
-│   │   │           ├── server.js
-│   │   │           ├── validateJoiPassword.js
-│   │   │           └── validator.js
 │   │   ├── pagination
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── fetchKeysParamsNewsAPI.js
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       ├── js
-│   │   │       │   ├── components
-│   │   │       │   │   └── load-more-btn.js
-│   │   │       │   └── news-service.js
-│   │   │       └── templates
-│   │   │           └── articles.hbs
 │   │   ├── promises
-│   │   │   ├── package-lock.json
-│   │   │   ├── package.json
-│   │   │   └── src
-│   │   │       ├── 01-promise-api.html
-│   │   │       ├── 02-promisification.html
-│   │   │       ├── 03-racetrack.html
-│   │   │       ├── css
-│   │   │       │   └── common.css
-│   │   │       ├── index.html
-│   │   │       ├── index.js
-│   │   │       └── js
-│   │   │           ├── 01-promise-api.js
-│   │   │           ├── 02-promisification.js
-│   │   │           └── 03-racetrack.js
 │   │   └── webpack
-│   │       ├── babel.config.json
-│   │       ├── index.html
-│   │       ├── package-lock.json
-│   │       ├── package.json
-│   │       ├── src
-│   │       │   ├── css
-│   │       │   │   ├── button.scss
-│   │       │   │   ├── common.scss
-│   │       │   │   ├── landing.scss
-│   │       │   │   └── main.scss
-│   │       │   └── index.js
-│   │       └── webpack.config.js
 │   ├── arrays
 │   │   ├── array_methods
-│   │   │   ├── 01-foreach.js
-│   │   │   ├── 02-map.js
-│   │   │   ├── 03-filter.js
-│   │   │   ├── 04-find.js
-│   │   │   ├── 05-every-some.js
-│   │   │   ├── 06-reduce.js
-│   │   │   ├── 07-sort.js
-│   │   │   ├── 08-flat.js
-│   │   │   ├── 09-chaining.js
-│   │   │   ├── 10-lodash.js
-│   │   │   └── index.html
 │   │   ├── arrays_examples
-│   │   │   ├── 1-basics.js
-│   │   │   ├── 10-cards.js
-│   │   │   ├── 2-paymnet.js
-│   │   │   ├── 3-even.js
-│   │   │   ├── 4-find-login.js
-│   │   │   ├── 5-smallest-number.js
-│   │   │   ├── 6-transform.js
-│   │   │   ├── 7-change-register.js
-│   │   │   ├── 8-slug.js
-│   │   │   └── 9-array-sum.js
 │   │   └── index.html
 │   ├── browser
 │   │   ├── delegation
-│   │   │   ├── css
-│   │   │   │   ├── colorpicker.css
-│   │   │   │   └── styles.css
-│   │   │   ├── html
-│   │   │   │   ├── 01-bubbling.html
-│   │   │   │   ├── 02-delegation.html
-│   │   │   │   ├── 03-tags.html
-│   │   │   │   └── 04-colorpicker.html
-│   │   │   ├── index.html
-│   │   │   └── js
-│   │   │       ├── 01-bubbling.js
-│   │   │       ├── 02-delegation.js
-│   │   │       ├── 03-tags.js
-│   │   │       └── 04-colorpicker.js
 │   │   ├── dom
-│   │   │   ├── css
-│   │   │   │   └── style.css
-│   │   │   ├── html
-│   │   │   │   ├── 01-query-selectors.html
-│   │   │   │   ├── 02-properties.html
-│   │   │   │   ├── 03-classlist.html
-│   │   │   │   ├── 04-dom-traversal.html
-│   │   │   │   ├── 05-creating-elements.html
-│   │   │   │   ├── 06-collections.html
-│   │   │   │   ├── 07-products.html
-│   │   │   │   ├── 08-templating.html
-│   │   │   │   └── 09-transactions.html
-│   │   │   ├── index.html
-│   │   │   └── js
-│   │   │       ├── 00-lecture.js
-│   │   │       ├── 01-query-selectors.js
-│   │   │       ├── 02-properties.js
-│   │   │       ├── 03-classlist.js
-│   │   │       ├── 04-dom-traversal.js
-│   │   │       ├── 05-creating-elements.js
-│   │   │       ├── 06-collections.js
-│   │   │       ├── 07-products.js
-│   │   │       ├── 08-templating.js
-│   │   │       ├── 09-transactions.js
-│   │   │       └── data
-│   │   │           ├── products.js
-│   │   │           └── transactions.js
 │   │   ├── events
-│   │   │   ├── css
-│   │   │   │   ├── modal.css
-│   │   │   │   └── styles.css
-│   │   │   ├── html
-│   │   │   │   ├── 01-event-listeners.html
-│   │   │   │   ├── 02-forms.html
-│   │   │   │   ├── 03-input-events.html
-│   │   │   │   ├── 04-keyboard-events.html
-│   │   │   │   ├── 05-mouse-events.html
-│   │   │   │   └── 06-modal.html
-│   │   │   ├── index.html
-│   │   │   └── js
-│   │   │       ├── 00-lecture.js
-│   │   │       ├── 01-event-listeners.js
-│   │   │       ├── 02-forms.js
-│   │   │       ├── 03-input-events.js
-│   │   │       ├── 04-keyboard-events.js
-│   │   │       ├── 05-mouse-events.js
-│   │   │       └── 06-modal.js
 │   │   └── lazy-load
-│   │       ├── css
-│   │       │   └── styles.css
-│   │       ├── html
-│   │       │   ├── 01-chatty-events.html
-│   │       │   ├── 02-filter.html
-│   │       │   ├── 03-lazy-load.html
-│   │       │   └── 04-lazysizes.html
-│   │       ├── images
-│   │       │   ├── avocado-cooked-delicious-dish-262959.jpg
-│   │       │   ├── black-frying-pan-with-spaghetti-sauce-near-brown-wooden-691114.jpg
-│   │       │   ├── blueberries-cake-chocolate-chocolate-cake-291528.jpg
-│   │       │   ├── blur-breakfast-close-up-dairy-product-376464.jpg
-│   │       │   ├── flat-lay-photography-of-vegetable-salad-on-plate-1640777.jpg
-│   │       │   ├── food-dinner-lunch-unhealthy-70497.jpg
-│   │       │   ├── food-plate-chocolate-dessert-132694.jpg
-│   │       │   ├── selective-focus-photography-of-beef-steak-with-sauce-675951.jpg
-│   │       │   ├── selective-focus-photography-of-pasta-with-tomato-and-basil-1279330.jpg
-│   │       │   ├── sliced-vegetable-and-cooked-food-on-white-ceramic-plate-1234535.jpg
-│   │       │   ├── steak-food-769289.jpg
-│   │       │   └── top-view-photo-of-food-dessert-1099680.jpg
-│   │       ├── index.html
-│   │       └── js
-│   │           ├── 01-chatty-events.js
-│   │           ├── 02-filter.js
-│   │           ├── 03-lazy-load.js
-│   │           └── 04-lazysizes.js
 │   ├── callback_closures
 │   │   ├── 00-lecture.js
 │   │   ├── 01-callbacks.js
@@ -683,10 +484,9 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── 03-OOP.js
 │   │   ├── 04-new.js
 │   │   ├── 05-class_reference.js
+│   │   ├── 06-open_closed_principe.ts
 │   │   ├── data.json
 │   │   └── index.html
-│   ├── counters-iterations.js
-│   ├── multi_tab.js
 │   ├── objects
 │   │   ├── 00-lecture.js
 │   │   ├── 01-creation.js
@@ -698,16 +498,8 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── 07-destructuring.js
 │   │   ├── 08-markup.js
 │   │   ├── exercises
-│   │   │   ├── 01-basics.js
-│   │   │   ├── 02-calculate-price.js
-│   │   │   ├── 03-log-items.js
-│   │   │   ├── 04-find-login.js
-│   │   │   ├── 05-smallest-number.js
-│   │   │   ├── 06-change-cases.js
-│   │   │   ├── 07-slugify.js
-│   │   │   ├── 08-arguments.js
-│   │   │   └── index.html
 │   │   └── index.html
+│   ├── playground.js
 │   ├── prototypes
 │   │   ├── 01-object-prototype.js
 │   │   ├── 02-constructors.js
@@ -717,73 +509,42 @@ written to deploy under the repo's GitHub Pages path.
 │   │   ├── largest_triangle.js
 │   │   ├── roman-numerals.js
 │   │   └── sum_of_nums.js
-│   ├── Scripts
-│   │   ├── Arrays.js
-│   │   ├── Callback.js
-│   │   ├── DataTypes.js
-│   │   ├── fCC-notes.js
-│   │   ├── functions
-│   │   │   ├── func_arrow.js
-│   │   │   ├── func_decl_expr.js
-│   │   │   └── func.js
-│   │   ├── index.html
-│   │   ├── loops
-│   │   │   ├── doWhileFor_break-continue.js
-│   │   │   ├── Loops.js
-│   │   │   ├── Loops.mmd
-│   │   │   └── switch_case.js
-│   │   ├── Math.js
-│   │   ├── Middleware.js
-│   │   ├── Objects.js
-│   │   ├── Recursion.js
-│   │   ├── Strings.js
-│   │   └── Variables.js
 │   └── this
 │       ├── 01-this.js
 │       ├── 02-fn-methods.js
 │       ├── 03-counter.js
 │       └── index.html
+├── main.py
 ├── nested_projects
 │   ├── JWT_token
-│   │   ├── api
-│   │   │   └── index.js
-│   │   ├── config
-│   │   │   └── config.js
 │   │   ├── JWT.js
+│   │   ├── api
+│   │   ├── config
 │   │   ├── server.js
 │   │   └── user.js
-│   ├── mongoose
-│   │   ├── api
-│   │   │   └── index.js
-│   │   ├── controller
-│   │   │   └── index.js
-│   │   ├── server.js
-│   │   └── service
-│   │       ├── index.js
-│   │       └── schemas
-│   │           └── task.js
-│   ├── multer
-│   │   └── multer.js
-│   ├── nodemailer
-│   │   ├── package-lock.json
-│   │   ├── package.json
-│   │   ├── public
-│   │   │   └── css
-│   │   │       └── styles.css
-│   │   ├── transporter.js
-│   │   └── views
-│   │       ├── contact.handlebars
-│   │       └── layouts
-│   │           └── main.handlebars
 │   ├── Pipe
-│   │   ├── index.html
-│   │   ├── package-lock.json
-│   │   ├── package.json
 │   │   ├── Pipeline.js
 │   │   ├── Pipeline.test.js
 │   │   ├── Pipeline.ts
 │   │   ├── SWapiTypes.js
-│   │   └── SWapiTypes.ts
+│   │   ├── SWapiTypes.ts
+│   │   ├── index.html
+│   │   ├── package-lock.json
+│   │   └── package.json
+│   ├── mongoose
+│   │   ├── api
+│   │   ├── controller
+│   │   ├── server.js
+│   │   └── service
+│   ├── multer
+│   │   └── multer.js
+│   ├── nodemailer
+│   │   ├── .env.example
+│   │   ├── package-lock.json
+│   │   ├── package.json
+│   │   ├── public
+│   │   ├── transporter.js
+│   │   └── views
 │   └── scrollLodash
 │       ├── index.html
 │       ├── lodash.js
@@ -791,125 +552,81 @@ written to deploy under the repo's GitHub Pages path.
 ├── nodemon.json
 ├── package-lock.json
 ├── package.json
-├── playground.js
 ├── py_practices
-│   ├── __pycache__
-│   │   └── collections.cpython-311.pyc
+│   ├── exception.py
+│   ├── lists.py
 │   ├── main.py
 │   ├── man.py
 │   ├── my_collections.py
 │   ├── progs
+│   │   ├── API_fetch.py
 │   │   ├── ASCII_art.py
-│   │   ├── check_RAM.py
-│   │   ├── exer
-│   │   │   ├── __pycache__
-│   │   │   │   ├── car_class.cpython-311.pyc
-│   │   │   │   └── my_module.cpython-311.pyc
-│   │   │   ├── calculator_module.py
-│   │   │   ├── car_class.py
-│   │   │   ├── encryption_module.py
-│   │   │   ├── my_module.py
-│   │   │   ├── prod_cart.py
-│   │   │   ├── radius.py
-│   │   │   ├── rec_area.py
-│   │   │   ├── rectangle_.py
-│   │   │   └── validUserInput.py
-│   │   ├── internet_speed.py
 │   │   ├── QR_wifi_code.py
-│   │   ├── random_characters_generator.py
+│   │   ├── RPS.py
 │   │   ├── Voronoi_Crystal_World.py
+│   │   ├── alarm_clock.py
+│   │   ├── check_RAM.py
+│   │   ├── digital_clock_program.py
+│   │   ├── exer
+│   │   ├── internet_speed.py
+│   │   ├── random_characters_generator.py
+│   │   ├── stopwatch.py
 │   │   └── wifi_scanner.py
 │   ├── py_data_types.py
 │   └── strings.py
 ├── pyproject.toml
-├── README.md
 ├── requirements.in
 ├── requirements.txt
-├── SECURITY.md
+├── scripts
+│   ├── sync-version.js
+│   ├── update-readme-structure.sh
+│   └── venv-shell.sh
 ├── styles.css
 ├── tasks
 │   ├── task_1
 │   │   ├── css
-│   │   │   └── common.css
 │   │   ├── html
-│   │   │   ├── task-01.html
-│   │   │   ├── task-02.html
-│   │   │   ├── task-03.html
-│   │   │   ├── task-04.html
-│   │   │   ├── task-05.html
-│   │   │   ├── task-06.html
-│   │   │   ├── task-07.html
-│   │   │   ├── task-08.html
-│   │   │   ├── task-09.html
-│   │   │   └── task-10.html
 │   │   ├── index.html
 │   │   └── js
-│   │       ├── task-01.js
-│   │       ├── task-02.js
-│   │       ├── task-03.js
-│   │       ├── task-04.js
-│   │       ├── task-05.js
-│   │       ├── task-06.js
-│   │       ├── task-07.js
-│   │       ├── task-08.js
-│   │       ├── task-09.js
-│   │       └── task-10.js
 │   ├── task_2
 │   │   ├── 01-gallery.html
 │   │   ├── 02-lightbox.html
 │   │   ├── css
-│   │   │   ├── common.css
-│   │   │   └── styles.css
 │   │   ├── index.html
 │   │   └── js
-│   │       ├── 01-gallery.js
-│   │       ├── 02-lightbox.js
-│   │       └── gallery-items.js
 │   ├── task_3
+│   │   ├── .editorconfig
+│   │   ├── .github
+│   │   ├── .gitignore
+│   │   ├── .htmlnanorc
+│   │   ├── .parcelrc
+│   │   ├── .posthtmlrc
+│   │   ├── .prettierrc
+│   │   ├── .sassrc
 │   │   ├── package-lock.json
 │   │   ├── package.json
 │   │   └── src
-│   │       ├── 01-gallery.html
-│   │       ├── 02-video.html
-│   │       ├── 03-feedback.html
-│   │       ├── css
-│   │       │   ├── 01-gallery.css
-│   │       │   ├── 03-feedback.css
-│   │       │   └── common.css
-│   │       ├── index.html
-│   │       ├── index.js
-│   │       ├── js
-│   │       │   ├── 01-gallery.js
-│   │       │   ├── 02-video.js
-│   │       │   ├── 03-feedback.js
-│   │       │   └── gallery-items.js
-│   │       ├── partials
-│   │       │   └── example.html
-│   │       └── sass
-│   │           ├── _common.scss
-│   │           ├── _example.scss
-│   │           └── index.scss
 │   └── task_4
+│       ├── .editorconfig
+│       ├── .gitignore
+│       ├── .htmlnanorc
+│       ├── .parcelrc
+│       ├── .posthtmlrc
+│       ├── .prettierrc
+│       ├── .sassrc
 │       ├── package-lock.json
 │       ├── package.json
 │       └── src
-│           ├── 01-color-switcher.html
-│           ├── 02-timer.html
-│           ├── 03-promises.html
-│           ├── css
-│           │   └── common.css
-│           ├── index.html
-│           └── js
-│               ├── 01-color-switcher.js
-│               ├── 02-timer.js
-│               └── 03-promises.js
-├── tree.txt
 ├── tsconfig.check.json
 ├── tsconfig.json
-└── understood.md
+└── venv.sh
 
-134 directories, 527 files
+87 directories, 250 files
 ```
+<!-- END GENERATED STRUCTURE -->
+
+Root-level examples and configuration stay at the root. Generated environments
+and Python caches are ignored and do not belong in the tracked tree.
 
 ## Mermaid diagrams
 
@@ -932,15 +649,16 @@ Inline diagrams in Markdown use fenced ` ```mermaid ` blocks — see the
 
 ## Tests
 
-Jest runs from the root config (`npm test`) and picks up every suite in the
-repo:
+`npm test` discovers these eight Jest suites:
 
-| Suite                                        | Covers                        |
-| -------------------------------------------- | ----------------------------- |
-| `algorithms/tests/js/sorting.test.js`        | All sorting implementations   |
-| `algorithms/tests/js/searching.test.js`      | All searching implementations |
-| `nested_projects/Pipe/Pipeline.test.js`      | SWAPI pipeline, mocked axios  |
-| `js_practices/apps/npm/src/jest/sum.test.js` | Express + Joi demo app        |
+-   `algorithms/tests/js/data_structures.test.js`
+-   `algorithms/tests/js/insertion_sort_visualization.test.js`
+-   `algorithms/tests/js/searching.test.js`
+-   `algorithms/tests/js/selection_sort_visualization.test.js`
+-   `algorithms/tests/js/sorting.test.js`
+-   `algorithms/tests/js/visualization.test.js`
+-   `nested_projects/Pipe/Pipeline.test.js`
+-   `js_practices/apps/npm/src/jest/sum.test.js`
 
 Python tests live in `algorithms/tests/python/` — `conftest.py` puts
 `algorithms/` on `sys.path`, so imports read
