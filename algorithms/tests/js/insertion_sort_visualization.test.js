@@ -68,9 +68,7 @@ describe('Insertion Sort visualizer', () => {
         const { context } = runInsertionVisualizer();
 
         expect(Array.from(context.parseInsertionValues('8, 3, -1'))).toEqual([
-            8,
-            3,
-            -1,
+            8, 3, -1,
         ]);
     });
 
@@ -94,13 +92,11 @@ describe('Insertion Sort visualizer', () => {
 
         elements.stepButton.listeners.click();
 
-        expect(elements.status.textContent).toMatch(/Complete performInsertionSortStep/);
-        expect(Array.from(vm.runInNewContext('insertionValues', context))).toEqual([
-            8,
-            3,
-            5,
-            1,
-            7,
-        ]);
+        expect(elements.status.textContent).toMatch(
+            /Complete performInsertionSortStep/,
+        );
+        expect(
+            Array.from(vm.runInNewContext('insertionValues', context)),
+        ).toEqual([8, 3, 5, 1, 7]);
     });
 });
