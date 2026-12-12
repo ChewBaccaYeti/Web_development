@@ -1,4 +1,4 @@
-# JavaScript reference database
+# Web development reference database
 
 [![CI](https://github.com/ChewBaccaYeti/JavaScript/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/ChewBaccaYeti/JavaScript/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/ChewBaccaYeti/JavaScript/actions/workflows/codeql.yml/badge.svg?branch=main)](https://github.com/ChewBaccaYeti/JavaScript/actions/workflows/codeql.yml)
