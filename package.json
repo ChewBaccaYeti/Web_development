@@ -1,6 +1,6 @@
 {
     "name": "Web_development",
-    "version": "3.7.0",
+    "version": "3.7.1",
     "description": "JS practice repo",
     "scripts": {
         "algo:js": "node",
