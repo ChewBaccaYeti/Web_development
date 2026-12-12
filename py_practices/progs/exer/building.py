@@ -16,7 +16,7 @@ class EducationalFacility(Building):
     def __init__(self, pupils, city, year):
         super(EducationalFacility, self).__init__(city, year)
         self.pupils = pupils
-        
+
     def get_info(self):
         print(f"Pupils: {self.pupils}, City: {self.city}, Year: {self.year}")
 
@@ -27,7 +27,7 @@ class School(EducationalFacility):
     def __init__(self, loyal_behaviour, pupils, city, year):
         super(School, self).__init__(pupils, city, year)
         self.loyal_behaviour = loyal_behaviour
-    
+
     def get_info(self):
         super().get_info()
         print(f"Behaviour: {self.loyal_behaviour}")

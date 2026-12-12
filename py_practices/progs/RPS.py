@@ -1,7 +1,8 @@
 import random
 
-
-user_choice = input("Enter your choice: Rock/R, Paper/P, Scissors/S: -> \n").strip().upper()
+user_choice = (
+    input("Enter your choice: Rock/R, Paper/P, Scissors/S: -> \n").strip().upper()
+)
 user_accum = None
 
 
@@ -31,7 +32,10 @@ elif user_accum == 0 and comp_accum == 2:
     print(comp_choice, comp_accum)
 elif user_accum is not None and user_accum > comp_accum:
     print("You win!")
-    print(comp_choice, comp_accum, )
+    print(
+        comp_choice,
+        comp_accum,
+    )
 elif user_accum is not None and user_accum == comp_accum:
     print("NEUTRAL*")
     print(user_choice, user_accum)
