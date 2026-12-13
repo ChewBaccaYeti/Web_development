@@ -1,20 +1,20 @@
 // =====================================================================
-// Trie / Префиксное дерево (бор)
+// Trie / Prefix tree
 // ---------------------------------------------------------------------
-// Дерево, где каждый узел = символ. Путь от корня = строка.
-// Операции (L = длина слова):
+// A tree where each node is a character. A path from the root forms a string.
+// Operations (L = word length):
 //   insert        — O(L)
 //   search        — O(L)
 //   startsWith    — O(L)
 //   delete        — O(L)
 //
-// Применение: автодополнение, T9, словари, IP routing, проверка орфографии.
+// Applications: autocomplete, T9, dictionaries, IP routing, and spell checking.
 // =====================================================================
 
 class TrieNode {
     constructor() {
         this.children = new Map();
-        this.isEnd = false; // помечает конец слова
+        this.isEnd = false; // Marks the end of a word.
     }
 }
 
@@ -53,7 +53,7 @@ class Trie {
     }
 
     /**
-     * Находит все слова с данным префиксом.
+     * Finds all words with the given prefix.
      */
     autocomplete(prefix) {
         const node = this._traverse(prefix);
@@ -75,7 +75,7 @@ class Trie {
 const trie = new Trie();
 ['apple', 'app', 'apricot', 'banana'].forEach(w => trie.insert(w));
 console.log(trie.search('app')); // true
-console.log(trie.search('appl')); // false (не полное слово)
+console.log(trie.search('appl')); // false (not a complete word)
 console.log(trie.startsWith('appl')); // true
 console.log(trie.autocomplete('ap')); // ['apple', 'app', 'apricot']
 

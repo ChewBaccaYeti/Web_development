@@ -1,18 +1,18 @@
 """
 =====================================================================
-BFS / Breadth-First Search / Поиск в ширину
+BFS / Breadth-First Search
 ---------------------------------------------------------------------
-Очередь (FIFO). Применение: кратч. путь в невзв. графе, уровни,
-двудольность, компоненты связности.
+Queue (FIFO). Applications: shortest path in an unweighted graph, levels,
+bipartite checks, and connected components.
 Time:  O(V + E)
 Space: O(V)
 =====================================================================
 """
+
 from collections import deque
-from typing import Dict, List, Optional
 
 
-def bfs(graph: Dict, start) -> dict:
+def bfs(graph: dict, start) -> dict:
     visited = {start}
     order = []
     distance = {start: 0}
@@ -34,7 +34,7 @@ def bfs(graph: Dict, start) -> dict:
     return {"order": order, "distance": distance, "parent": parent}
 
 
-def reconstruct_path(parent: Dict, target) -> Optional[List]:
+def reconstruct_path(parent: dict, target) -> list | None:
     if target not in parent:
         return None
     path = []
@@ -55,6 +55,6 @@ if __name__ == "__main__":
         "F": ["C", "E"],
     }
     res = bfs(graph, "A")
-    print(res["order"])                              # ['A','B','C','D','E','F']
+    print(res["order"])  # ['A','B','C','D','E','F']
     print(res["distance"])
-    print(reconstruct_path(res["parent"], "F"))      # путь A → F
+    print(reconstruct_path(res["parent"], "F"))  # Path A → F.

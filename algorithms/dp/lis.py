@@ -2,14 +2,14 @@
 =====================================================================
 LIS / Longest Increasing Subsequence
 ---------------------------------------------------------------------
-Версии: O(n²) DP и O(n log n) patience sorting + binary search.
+Versions: O(n²) DP and O(n log n) patience sorting + binary search.
 =====================================================================
 """
+
 from bisect import bisect_left
-from typing import List
 
 
-def lis_quadratic(arr: List[int]) -> int:
+def lis_quadratic(arr: list[int]) -> int:
     n = len(arr)
     if n == 0:
         return 0
@@ -23,8 +23,8 @@ def lis_quadratic(arr: List[int]) -> int:
     return max(dp)
 
 
-def lis_fast(arr: List[int]) -> int:
-    """O(n log n) — bisect_left заменяет ручной binary search."""
+def lis_fast(arr: list[int]) -> int:
+    """O(n log n) — bisect_left replaces a manual binary search."""
     tails = []
     for x in arr:
         idx = bisect_left(tails, x)
@@ -37,4 +37,4 @@ def lis_fast(arr: List[int]) -> int:
 
 if __name__ == "__main__":
     print(lis_quadratic([10, 9, 2, 5, 3, 7, 101, 18]))  # 4
-    print(lis_fast([10, 9, 2, 5, 3, 7, 101, 18]))       # 4
+    print(lis_fast([10, 9, 2, 5, 3, 7, 101, 18]))  # 4

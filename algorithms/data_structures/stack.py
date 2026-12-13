@@ -1,9 +1,9 @@
 """
 =====================================================================
-Stack / Стек — LIFO
+Stack — LIFO
 ---------------------------------------------------------------------
 push/pop/peek — O(1)
-В Python list работает как стек (append/pop). collections.deque тоже.
+In Python, a list works as a stack (append/pop). collections.deque works too.
 =====================================================================
 """
 
@@ -44,8 +44,10 @@ def is_balanced(s: str) -> bool:
 
 if __name__ == "__main__":
     s = Stack()
-    s.push(1); s.push(2); s.push(3)
-    print(s.pop())   # 3
+    s.push(1)
+    s.push(2)
+    s.push(3)
+    print(s.pop())  # 3
     print(s.peek())  # 2
 
     print(is_balanced("({[]})"))  # True

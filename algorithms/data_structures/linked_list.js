@@ -1,14 +1,14 @@
 // =====================================================================
-// Singly Linked List / Односвязный список
+// Singly Linked List
 // ---------------------------------------------------------------------
-// Узел: { value, next }
-// Операции:
+// Node: { value, next }
+// Operations:
 //   prepend       — O(1)
-//   append        — O(n) без tail, O(1) если хранить tail
+//   append        — O(n) without a tail, O(1) when a tail is stored
 //   insertAt(k)   — O(n)
 //   removeAt(k)   — O(n)
 //   reverse       — O(n)
-// Применение: реализация стека/очереди, LRU cache, hash table chaining.
+// Applications: stack/queue implementation, LRU cache, hash table chaining.
 // =====================================================================
 
 class ListNode {
@@ -70,7 +70,7 @@ class LinkedList {
         return removed.value;
     }
 
-    // Классическая задача — разворот односвязного списка in-place
+    // A classic interview problem: reverse a singly linked list in place.
     reverse() {
         let prev = null;
         let curr = this.head;

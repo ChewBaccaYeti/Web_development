@@ -1,31 +1,31 @@
 """
 =====================================================================
-Fibonacci / Числа Фибоначчи
+Fibonacci
 ---------------------------------------------------------------------
 F(0)=0, F(1)=1, F(n)=F(n-1)+F(n-2)
-4 реализации — классический собес-вопрос про trade-offs.
+Four implementations demonstrate the trade-offs in a classic interview question.
 =====================================================================
 """
-from functools import lru_cache
-from typing import List
+
+from functools import cache
 
 
-# 1) Наивная — O(2^n)
+# 1) Naive recursion — O(2^n).
 def fib_naive(n: int) -> int:
     if n < 2:
         return n
     return fib_naive(n - 1) + fib_naive(n - 2)
 
 
-# 2) Мемоизация через декоратор — O(n)
-@lru_cache(maxsize=None)
+# 2) Memoization with a decorator — O(n).
+@cache
 def fib_memo(n: int) -> int:
     if n < 2:
         return n
     return fib_memo(n - 1) + fib_memo(n - 2)
 
 
-# 3) Итеративная — O(n) время, O(1) память. Лучший практичный вариант.
+# 3) Iterative — O(n) time, O(1) space. Best practical option.
 def fib_iterative(n: int) -> int:
     if n < 2:
         return n
@@ -35,16 +35,14 @@ def fib_iterative(n: int) -> int:
     return curr
 
 
-# 4) Матричное возведение в степень — O(log n)
-Matrix = List[List[int]]
+# 4) Matrix exponentiation — O(log n).
+Matrix = list[list[int]]
 
 
 def _mat_mul(a: Matrix, b: Matrix) -> Matrix:
     return [
-        [a[0][0] * b[0][0] + a[0][1] * b[1][0],
-         a[0][0] * b[0][1] + a[0][1] * b[1][1]],
-        [a[1][0] * b[0][0] + a[1][1] * b[1][0],
-         a[1][0] * b[0][1] + a[1][1] * b[1][1]],
+        [a[0][0] * b[0][0] + a[0][1] * b[1][0], a[0][0] * b[0][1] + a[0][1] * b[1][1]],
+        [a[1][0] * b[0][0] + a[1][1] * b[1][0], a[1][0] * b[0][1] + a[1][1] * b[1][1]],
     ]
 
 
@@ -67,5 +65,5 @@ def fib_matrix(n: int) -> int:
 
 if __name__ == "__main__":
     print(fib_iterative(10))  # 55
-    print(fib_memo(50))       # 12586269025
-    print(fib_matrix(10))     # 55
+    print(fib_memo(50))  # 12586269025
+    print(fib_matrix(10))  # 55

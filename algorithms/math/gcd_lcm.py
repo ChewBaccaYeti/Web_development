@@ -5,10 +5,9 @@ GCD / LCM — Euclidean algorithm
 GCD(a,0)=a;  GCD(a,b)=GCD(b, a%b)
 LCM(a,b) = |a*b| / GCD(a,b)
 Time: O(log min(a,b))
-В stdlib: math.gcd, math.lcm
+Standard library functions: math.gcd and math.lcm.
 =====================================================================
 """
-from typing import Tuple
 
 
 def gcd(a: int, b: int) -> int:
@@ -24,8 +23,8 @@ def lcm(a: int, b: int) -> int:
     return abs(a // gcd(a, b)) * abs(b)
 
 
-def gcd_extended(a: int, b: int) -> Tuple[int, int, int]:
-    """Возвращает (g, x, y), где a*x + b*y = g = gcd(a, b)."""
+def gcd_extended(a: int, b: int) -> tuple[int, int, int]:
+    """Return (g, x, y), where a*x + b*y = g = gcd(a, b)."""
     if b == 0:
         return a, 1, 0
     g, x1, y1 = gcd_extended(b, a % b)
@@ -33,6 +32,6 @@ def gcd_extended(a: int, b: int) -> Tuple[int, int, int]:
 
 
 if __name__ == "__main__":
-    print(gcd(48, 18))         # 6
-    print(lcm(4, 6))           # 12
+    print(gcd(48, 18))  # 6
+    print(lcm(4, 6))  # 12
     print(gcd_extended(30, 12))  # (6, 1, -2)

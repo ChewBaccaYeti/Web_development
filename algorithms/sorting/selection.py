@@ -1,19 +1,18 @@
 """
 =====================================================================
-Selection Sort / Сортировка выбором
+Selection Sort
 ---------------------------------------------------------------------
-Идея: ищем минимум в "хвосте" и ставим в начало. Граница отсортированной
-      части растёт слева направо.
-Time:  O(n²) во всех случаях
+Idea: find the minimum in the remaining range and place it at the beginning.
+      The sorted boundary moves from left to right.
+Time:  O(n²) in all cases
 Space: O(1)
 Stable: no
 In-place: yes
 =====================================================================
 """
-from typing import List
 
 
-def selection_sort(arr: List[int]) -> List[int]:
+def selection_sort(arr: list[int]) -> list[int]:
     n = len(arr)
 
     for i in range(n - 1):

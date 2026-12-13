@@ -1,18 +1,17 @@
 """
 =====================================================================
-Exponential Search / Экспоненциальный поиск
+Exponential Search
 ---------------------------------------------------------------------
-Идея: удваиваем границу пока не перешагнули target, потом binary search
-      в найденном окне.
+Idea: double the boundary until it passes the target, then run binary search
+      in the resulting window.
 Time:  O(log n)
 Space: O(1)
-Применение: неограниченные списки.
+Application: unbounded lists.
 =====================================================================
 """
-from typing import List
 
 
-def _binary_search(arr: List[int], target: int, lo: int, hi: int) -> int:
+def _binary_search(arr: list[int], target: int, lo: int, hi: int) -> int:
     while lo <= hi:
         mid = lo + (hi - lo) // 2
         if arr[mid] == target:
@@ -24,7 +23,7 @@ def _binary_search(arr: List[int], target: int, lo: int, hi: int) -> int:
     return -1
 
 
-def exponential_search(arr: List[int], target: int) -> int:
+def exponential_search(arr: list[int], target: int) -> int:
     n = len(arr)
     if n == 0:
         return -1

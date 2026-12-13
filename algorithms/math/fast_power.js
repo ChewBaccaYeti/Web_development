@@ -1,9 +1,9 @@
 // =====================================================================
-// Fast Power / Быстрое возведение в степень (binary exponentiation)
+// Fast Power (binary exponentiation)
 // ---------------------------------------------------------------------
-// Идея: a^b считаем через двоичное представление b.
-//   a^13 = a^(1101 в двоичной) = a^8 * a^4 * a^1
-//   Возводим в квадрат и умножаем по битам.
+// Idea: compute a^b using the binary representation of b.
+//   a^13 = a^(1101 in binary) = a^8 * a^4 * a^1
+//   Square the base and multiply for each set bit.
 // Time:  O(log b)
 // Space: O(1) iterative
 // =====================================================================
@@ -13,17 +13,17 @@ function fastPow(base, exp) {
 
     let result = 1;
     while (exp > 0) {
-        // Если младший бит = 1 — умножаем
+        // Multiply when the least significant bit is 1.
         if (exp & 1) result *= base;
-        // Возводим в квадрат
+        // Square the base.
         base *= base;
-        // Сдвиг — следующий бит
+        // Shift to the next bit.
         exp = Math.floor(exp / 2);
     }
     return result;
 }
 
-// Модульное возведение — нужно в криптографии
+// Modular exponentiation — used in cryptography.
 function fastPowMod(base, exp, mod) {
     if (mod === 1) return 0;
     let result = 1;

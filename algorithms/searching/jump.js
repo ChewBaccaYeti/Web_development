@@ -1,12 +1,12 @@
 // =====================================================================
-// Jump Search / Прыжковый поиск
+// Jump Search
 // ---------------------------------------------------------------------
-// Идея: прыгаем по блокам √n, пока не перепрыгнули target.
-//       Потом линейный поиск назад в последнем блоке.
-// Time:  O(√n) — оптимальный размер прыжка именно √n
+// Idea: jump by blocks of √n until the target is passed.
+//       Then search linearly within the last block.
+// Time:  O(√n) — √n is the optimal jump size
 // Space: O(1)
-// Условие: отсортированный массив
-// Применение: когда сравнения дороже jumping (редко на практике)
+// Requirement: sorted array.
+// Application: when comparisons are more expensive than jumps (rare in practice).
 // =====================================================================
 
 function jumpSearch(arr, target) {
@@ -17,13 +17,13 @@ function jumpSearch(arr, target) {
     let prev = 0;
     let curr = step;
 
-    // Прыгаем, пока конец блока меньше target
+    // Jump while the end of the block is less than target.
     while (curr < n && arr[curr - 1] < target) {
         prev = curr;
         curr += step;
     }
 
-    // Линейный поиск в блоке [prev, min(curr, n))
+    // Search linearly in the block [prev, min(curr, n)).
     for (let i = prev; i < Math.min(curr, n); i++) {
         if (arr[i] === target) return i;
     }

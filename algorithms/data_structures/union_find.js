@@ -1,29 +1,29 @@
 // =====================================================================
-// Union-Find / Disjoint Set Union (DSU) / Система непересекающихся множеств
+// Union-Find / Disjoint Set Union (DSU)
 // ---------------------------------------------------------------------
-// Операции:
-//   find(x)        — найти представителя множества x
-//   union(x, y)    — объединить множества x и y
-//   connected(x,y) — в одном ли множестве
+// Operations:
+//   find(x)        — find the representative of set x
+//   union(x, y)    — merge the sets containing x and y
+//   connected(x,y) — check whether x and y are in the same set
 //
-// С двумя оптимизациями (path compression + union by rank/size):
-//   амортизированно O(α(n)) ≈ O(1)  (α — обратная функция Аккермана)
+// With two optimizations (path compression + union by rank/size):
+//   amortized O(α(n)) ≈ O(1)  (α is the inverse Ackermann function)
 //
-// Применение: Kruskal MST, проверка связности, динамическая connectivity,
+// Applications: Kruskal MST, connectivity checks, dynamic connectivity,
 //             cycles detection.
 // =====================================================================
 
 class UnionFind {
     constructor(n) {
-        // Можно инициализировать from elements тоже. Здесь — 0..n-1
+        // Could also initialize from elements. This version uses 0..n-1.
         this.parent = Array.from({ length: n }, (_, i) => i);
         this.rank = new Array(n).fill(0);
         this.size = new Array(n).fill(1);
-        this.count = n; // число компонент
+        this.count = n; // Number of components.
     }
 
     /**
-     * Find с path compression — flattens дерево
+     * Find with path compression flattens the tree.
      */
     find(x) {
         if (this.parent[x] !== x) {
@@ -33,8 +33,8 @@ class UnionFind {
     }
 
     /**
-     * Union by rank — присоединяем меньшее дерево к большему
-     * Возвращает false если уже в одном множестве
+     * Union by rank attaches the smaller tree to the larger one.
+     * Returns false if both values are already in the same set.
      */
     union(x, y) {
         const rx = this.find(x);

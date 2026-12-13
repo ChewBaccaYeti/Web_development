@@ -1,22 +1,22 @@
 // =====================================================================
-// Dijkstra's Algorithm / Алгоритм Дейкстры
+// Dijkstra's Algorithm
 // ---------------------------------------------------------------------
-// Кратчайшие пути от стартовой вершины во ВЗВЕШЕННОМ графе.
-// УСЛОВИЕ: все веса НЕОТРИЦАТЕЛЬНЫЕ. Иначе — Bellman-Ford.
+// Find shortest paths from the start vertex in a WEIGHTED graph.
+// REQUIREMENT: all weights must be NON-NEGATIVE. Otherwise, use Bellman-Ford.
 //
-// Идея:
-//   1. dist[start] = 0, остальные = ∞
-//   2. На каждом шаге берём непосещённую вершину с минимальным dist
-//   3. Релаксируем рёбра: если dist[v] > dist[u] + w(u,v), обновляем
+// Idea:
+//   1. Set dist[start] = 0 and all other distances to ∞.
+//   2. At each step, choose the unvisited vertex with the smallest distance.
+//   3. Relax its edges: if dist[v] > dist[u] + w(u,v), update dist[v].
 //
-// Time:  O((V + E) log V) с binary heap (priority queue)
-//        O(V²) с массивом
+// Time:  O((V + E) log V) with a binary heap (priority queue)
+//        O(V²) with an array
 // Space: O(V)
 //
-// Граф: { node: [[neighbor, weight], ...] }
+// Graph: { node: [[neighbor, weight], ...] }
 // =====================================================================
 
-// Простой min-heap для приоритетной очереди
+// Simple min-heap for the priority queue.
 class MinHeap {
     constructor() {
         this.heap = [];
@@ -79,7 +79,7 @@ function dijkstra(graph, start) {
     while (heap.size > 0) {
         const [d, u] = heap.pop();
 
-        // Lazy deletion: пропускаем устаревшие записи
+        // Lazy deletion: skip stale entries.
         if (d > dist.get(u)) continue;
 
         for (const [v, w] of graph[u] || []) {

@@ -1,13 +1,12 @@
 """
 =====================================================================
-Kruskal MST / Минимальное остовное дерево
+Kruskal MST / Minimum Spanning Tree
 ---------------------------------------------------------------------
-1. Сортируем рёбра
-2. Добавляем по порядку, проверяя цикл через Union-Find
+1. Sort the edges.
+2. Add them in order, checking for cycles with Union-Find.
 Time:  O(E log E)
 =====================================================================
 """
-from typing import List, Tuple
 
 
 class UnionFind:
@@ -24,7 +23,7 @@ class UnionFind:
     def union(self, x, y) -> bool:
         rx, ry = self.find(x), self.find(y)
         if rx == ry:
-            return False  # уже в одной компоненте → цикл
+            return False  # Already in the same component, so this edge creates a cycle.
 
         # Union by rank
         if self.rank[rx] < self.rank[ry]:
@@ -37,7 +36,7 @@ class UnionFind:
         return True
 
 
-def kruskal(nodes: List, edges: List[Tuple]) -> dict:
+def kruskal(nodes: list, edges: list[tuple]) -> dict:
     edges_sorted = sorted(edges, key=lambda e: e[2])
     uf = UnionFind(nodes)
     mst = []
@@ -56,8 +55,12 @@ def kruskal(nodes: List, edges: List[Tuple]) -> dict:
 if __name__ == "__main__":
     nodes = ["A", "B", "C", "D", "E"]
     edges = [
-        ("A", "B", 1), ("A", "C", 7), ("B", "C", 5),
-        ("B", "D", 4), ("C", "D", 6), ("C", "E", 2),
+        ("A", "B", 1),
+        ("A", "C", 7),
+        ("B", "C", 5),
+        ("B", "D", 4),
+        ("C", "D", 6),
+        ("C", "E", 2),
         ("D", "E", 3),
     ]
     print(kruskal(nodes, edges))

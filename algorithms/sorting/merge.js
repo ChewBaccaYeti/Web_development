@@ -1,21 +1,21 @@
 // =====================================================================
-// Merge Sort / Сортировка слиянием
+// Merge Sort
 // ---------------------------------------------------------------------
-// Идея (divide & conquer):
-//   1. Делим массив пополам рекурсивно до массивов длины 1
-//   2. Сливаем (merge) два отсортированных массива в один отсортированный
-// Time:  O(n log n) во всех случаях
-// Space: O(n) (вспомогательный массив)
+// Idea (divide and conquer):
+//   1. Recursively split the array until each part has length 1.
+//   2. Merge two sorted arrays into one sorted array.
+// Time:  O(n log n) in all cases
+// Space: O(n) (auxiliary array)
 // Stable: yes
 // In-place: no
-// Подходит для: больших данных, связанных списков, внешней сортировки.
+// Suitable for large datasets, linked lists, and external sorting.
 // =====================================================================
 
 function mergeSort(arr) {
-    // Базовый случай: массив из 0 или 1 элемента уже отсортирован
+    // Base case: an array with 0 or 1 elements is already sorted.
     if (arr.length <= 1) return arr;
 
-    // Делим пополам
+    // Split in half.
     const mid = Math.floor(arr.length / 2);
     const left = mergeSort(arr.slice(0, mid));
     const right = mergeSort(arr.slice(mid));
@@ -24,17 +24,17 @@ function mergeSort(arr) {
 }
 
 /**
- * Сливает два отсортированных массива в один отсортированный.
- * Сложность O(n + m) — линейный проход по обоим.
+ * Merge two sorted arrays into one sorted array.
+ * Time complexity is O(n + m), a linear pass through both arrays.
  */
 function merge(left, right) {
     const result = [];
     let i = 0;
     let j = 0;
 
-    // Идём двумя указателями, берём меньший
+    // Use two pointers and take the smaller value.
     while (i < left.length && j < right.length) {
-        // <= даёт стабильность: при равенстве берём элемент из левого
+        // <= preserves stability: ties take the value from the left array.
         if (left[i] <= right[j]) {
             result.push(left[i++]);
         } else {
@@ -42,8 +42,8 @@ function merge(left, right) {
         }
     }
 
-    // Дописываем хвост (один из массивов уже исчерпан)
-    // concat вернёт новый массив, spread тоже подойдёт
+    // Append the remainder; one array is already exhausted.
+    // concat returns a new array; spread would also work.
     return result.concat(left.slice(i)).concat(right.slice(j));
 }
 
