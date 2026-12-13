@@ -2,13 +2,13 @@
 =====================================================================
 Binary Search Tree / BST
 ---------------------------------------------------------------------
-Свойство: left < root < right (рекурсивно).
+Property: left < root < right (recursively).
 insert/search/delete: O(log n) avg, O(n) worst.
-Обходы: inorder, preorder, postorder, level-order (BFS).
+Traversals: inorder, preorder, postorder, and level-order (BFS).
 =====================================================================
 """
+
 from collections import deque
-from typing import List
 
 
 class TreeNode:
@@ -58,7 +58,7 @@ class BST:
             if node.right is None:
                 return node.left
 
-            # In-order successor — мин. в правом поддереве
+            # In-order successor — minimum in the right subtree.
             succ = node.right
             while succ.left:
                 succ = succ.left
@@ -66,7 +66,7 @@ class BST:
             node.right = self._delete(node.right, succ.value)
         return node
 
-    def inorder(self, node=..., result=None) -> List:
+    def inorder(self, node=..., result=None) -> list:
         if node is ...:
             node = self.root
             result = []
@@ -77,7 +77,7 @@ class BST:
         self.inorder(node.right, result)
         return result
 
-    def preorder(self, node=..., result=None) -> List:
+    def preorder(self, node=..., result=None) -> list:
         if node is ...:
             node = self.root
             result = []
@@ -88,7 +88,7 @@ class BST:
         self.preorder(node.right, result)
         return result
 
-    def postorder(self, node=..., result=None) -> List:
+    def postorder(self, node=..., result=None) -> list:
         if node is ...:
             node = self.root
             result = []
@@ -99,7 +99,7 @@ class BST:
         result.append(node.value)
         return result
 
-    def level_order(self) -> List:
+    def level_order(self) -> list:
         result = []
         if not self.root:
             return result
@@ -118,8 +118,8 @@ if __name__ == "__main__":
     tree = BST()
     for v in [5, 3, 7, 1, 4, 6, 8]:
         tree.insert(v)
-    print(tree.inorder())     # [1, 3, 4, 5, 6, 7, 8]
-    print(tree.level_order()) # [5, 3, 7, 1, 4, 6, 8]
-    print(tree.search(4))     # True
+    print(tree.inorder())  # [1, 3, 4, 5, 6, 7, 8]
+    print(tree.level_order())  # [5, 3, 7, 1, 4, 6, 8]
+    print(tree.search(4))  # True
     tree.delete(5)
-    print(tree.inorder())     # [1, 3, 4, 6, 7, 8]
+    print(tree.inorder())  # [1, 3, 4, 6, 7, 8]

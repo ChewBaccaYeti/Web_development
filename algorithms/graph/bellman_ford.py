@@ -1,17 +1,17 @@
 """
 =====================================================================
-Bellman-Ford / Беллман-Форд
+Bellman-Ford
 ---------------------------------------------------------------------
-Работает с ОТРИЦАТЕЛЬНЫМИ весами. Детектирует отрицательные циклы.
+Supports NEGATIVE weights. Detects negative cycles.
 Time:  O(V·E)
 Space: O(V)
 =====================================================================
 """
+
 from math import inf
-from typing import List, Tuple
 
 
-def bellman_ford(nodes: List, edges: List[Tuple], start) -> dict:
+def bellman_ford(nodes: list, edges: list[tuple], start) -> dict:
     dist = {n: inf for n in nodes}
     parent = {}
     dist[start] = 0
@@ -26,7 +26,7 @@ def bellman_ford(nodes: List, edges: List[Tuple], start) -> dict:
         if not updated:
             break
 
-    # Проверка на отрицательный цикл
+    # Check for a negative cycle.
     for u, v, w in edges:
         if dist[u] + w < dist[v]:
             raise ValueError("Negative-weight cycle detected")

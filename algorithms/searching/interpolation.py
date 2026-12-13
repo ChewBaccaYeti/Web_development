@@ -1,15 +1,14 @@
 """
 =====================================================================
-Interpolation Search / Интерполяционный поиск
+Interpolation Search
 ---------------------------------------------------------------------
-Time:  O(log log n) на равномерных данных, O(n) worst
+Time:  O(log log n) for uniformly distributed values, O(n) worst case
 Space: O(1)
 =====================================================================
 """
-from typing import List
 
 
-def interpolation_search(arr: List[int], target: int) -> int:
+def interpolation_search(arr: list[int], target: int) -> int:
     lo, hi = 0, len(arr) - 1
 
     while lo <= hi and arr[lo] <= target <= arr[hi]:

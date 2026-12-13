@@ -1,20 +1,20 @@
 // =====================================================================
-// Rabin-Karp — поиск подстроки через хеширование
+// Rabin-Karp — substring search using hashing
 // ---------------------------------------------------------------------
-// Идея: вычисляем хеш pattern и хеш каждого окна text длины m.
-//       Сравниваем хеши; при совпадении хешей — проверяем посимвольно.
-// Полиномиальный rolling hash:
+// Idea: compute a hash for pattern and for each text window of length m.
+//       Compare hashes; verify characters when hashes match.
+// Polynomial rolling hash:
 //   hash(s) = s[0]*b^(m-1) + s[1]*b^(m-2) + ... + s[m-1]   mod p
-// Скользящее обновление: удаляем старший символ, добавляем новый — O(1).
+// Update the rolling hash in O(1): remove the leading character and add the next one.
 //
-// Time:  O(n + m) average, O(n*m) worst (много коллизий)
+// Time:  O(n + m) average, O(n*m) worst (many collisions)
 // Space: O(1)
 //
-// Применение: поиск нескольких паттернов одновременно, плагиат-чекеры.
+// Applications: searching for multiple patterns and plagiarism detection.
 // =====================================================================
 
-const BASE = 256; // размер алфавита
-const MOD = 1_000_000_007; // большое простое для уменьшения коллизий
+const BASE = 256; // Alphabet size.
+const MOD = 1_000_000_007; // Large prime used to reduce collisions.
 
 function rabinKarp(text, pattern) {
     const n = text.length;
@@ -22,7 +22,7 @@ function rabinKarp(text, pattern) {
     if (m > n) return [];
     if (m === 0) return [0];
 
-    // base^(m-1) % MOD — нужно для удаления старшего символа
+    // base^(m-1) % MOD is used to remove the leading character.
     let highPow = 1;
     for (let i = 0; i < m - 1; i++) highPow = (highPow * BASE) % MOD;
 
@@ -36,7 +36,7 @@ function rabinKarp(text, pattern) {
     const matches = [];
 
     for (let i = 0; i <= n - m; i++) {
-        // Хеши совпали — проверяем посимвольно (на случай коллизий)
+        // Verify character by character when hashes match (to handle collisions).
         if (
             windowHash === patternHash &&
             text.substring(i, i + m) === pattern
@@ -44,13 +44,13 @@ function rabinKarp(text, pattern) {
             matches.push(i);
         }
 
-        // Rolling: убираем text[i], добавляем text[i+m]
+        // Update the rolling hash: remove text[i], add text[i+m].
         if (i < n - m) {
             windowHash =
                 (BASE * (windowHash - text.charCodeAt(i) * highPow) +
                     text.charCodeAt(i + m)) %
                 MOD;
-            // Защита от отрицательного результата в %
+            // Prevent the remainder from becoming negative.
             if (windowHash < 0) windowHash += MOD;
         }
     }

@@ -1,20 +1,19 @@
 """
 =====================================================================
-Radix Sort (LSD) / Поразрядная сортировка
+Radix Sort (LSD)
 ---------------------------------------------------------------------
-Идея: сортируем по разрядам от младшего к старшему. На каждом разряде —
-      стабильная сортировка (counting sort).
-Time:  O(d · (n + k)), d = разряды, k = база
+Idea: sort by digits from least significant to most significant. Use a
+      stable sort (counting sort) for each digit.
+Time:  O(d · (n + k)), d = number of digits, k = base
 Space: O(n + k)
 Stable: yes
 In-place: no
-Условие: неотрицательные целые.
+Requirement: non-negative integers.
 =====================================================================
 """
-from typing import List
 
 
-def radix_sort(arr: List[int]) -> List[int]:
+def radix_sort(arr: list[int]) -> list[int]:
     if not arr:
         return arr
 
@@ -27,7 +26,7 @@ def radix_sort(arr: List[int]) -> List[int]:
     return arr
 
 
-def _counting_by_digit(arr: List[int], exp: int) -> None:
+def _counting_by_digit(arr: list[int], exp: int) -> None:
     n = len(arr)
     output = [0] * n
     count = [0] * 10
@@ -39,7 +38,7 @@ def _counting_by_digit(arr: List[int], exp: int) -> None:
     for i in range(1, 10):
         count[i] += count[i - 1]
 
-    # С конца для стабильности
+    # Iterate from the end to preserve stability.
     for i in range(n - 1, -1, -1):
         digit = (arr[i] // exp) % 10
         count[digit] -= 1

@@ -1,16 +1,15 @@
 """
 =====================================================================
-DFS / Depth-First Search / Поиск в глубину
+DFS / Depth-First Search
 ---------------------------------------------------------------------
-Стек (рекурсивный или явный).
+Uses a stack (recursive calls or an explicit stack).
 Time:  O(V + E)
 Space: O(V)
 =====================================================================
 """
-from typing import Dict, List, Set
 
 
-def dfs_recursive(graph: Dict, start, visited: Set = None, order: List = None) -> List:
+def dfs_recursive(graph: dict, start, visited: set = None, order: list = None) -> list:
     if visited is None:
         visited, order = set(), []
     visited.add(start)
@@ -23,7 +22,7 @@ def dfs_recursive(graph: Dict, start, visited: Set = None, order: List = None) -
     return order
 
 
-def dfs_iterative(graph: Dict, start) -> List:
+def dfs_iterative(graph: dict, start) -> list:
     visited, order = set(), []
     stack = [start]
 
@@ -35,7 +34,7 @@ def dfs_iterative(graph: Dict, start) -> List:
         visited.add(node)
         order.append(node)
 
-        # reversed чтобы совпасть с рекурсивным порядком
+        # Reverse to match the recursive traversal order.
         for neighbor in reversed(graph.get(node, [])):
             if neighbor not in visited:
                 stack.append(neighbor)

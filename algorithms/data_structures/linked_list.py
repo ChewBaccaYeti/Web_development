@@ -1,6 +1,6 @@
 """
 =====================================================================
-Singly Linked List / Односвязный список
+Singly Linked List
 ---------------------------------------------------------------------
 prepend O(1), append O(n), reverse O(n).
 =====================================================================
@@ -62,7 +62,7 @@ class LinkedList:
         return removed.value
 
     def reverse(self):
-        """In-place разворот. Классика собеса."""
+        """Reverse the list in place. A classic interview problem."""
         prev = None
         curr = self.head
         while curr:
@@ -80,7 +80,9 @@ class LinkedList:
 
 if __name__ == "__main__":
     ll = LinkedList()
-    ll.append(1); ll.append(2); ll.append(3)
+    ll.append(1)
+    ll.append(2)
+    ll.append(3)
     ll.prepend(0)
     print(ll.to_list())  # [0, 1, 2, 3]
     ll.reverse()

@@ -2,7 +2,7 @@
 =====================================================================
 Edit Distance / Levenshtein
 ---------------------------------------------------------------------
-Min операций (insert/delete/replace) превратить A в B.
+Minimum number of insert/delete/replace operations to transform A into B.
 Time: O(n*m), Space: O(n*m)
 =====================================================================
 """
@@ -23,8 +23,8 @@ def edit_distance(a: str, b: str) -> int:
                 dp[i][j] = dp[i - 1][j - 1]
             else:
                 dp[i][j] = 1 + min(
-                    dp[i - 1][j],      # delete
-                    dp[i][j - 1],      # insert
+                    dp[i - 1][j],  # delete
+                    dp[i][j - 1],  # insert
                     dp[i - 1][j - 1],  # replace
                 )
 
@@ -33,5 +33,5 @@ def edit_distance(a: str, b: str) -> int:
 
 if __name__ == "__main__":
     print(edit_distance("kitten", "sitting"))  # 3
-    print(edit_distance("horse", "ros"))       # 3
-    print(edit_distance("", "abc"))            # 3
+    print(edit_distance("horse", "ros"))  # 3
+    print(edit_distance("", "abc"))  # 3

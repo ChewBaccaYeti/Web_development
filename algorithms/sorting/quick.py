@@ -1,21 +1,20 @@
 """
 =====================================================================
-Quick Sort / Быстрая сортировка
+Quick Sort
 ---------------------------------------------------------------------
-Идея (divide & conquer):
-  1. Выбираем pivot
-  2. Partition: < pivot влево, >= вправо
-  3. Рекурсивно сортируем части
+Idea (divide and conquer):
+  1. Choose a pivot.
+  2. Partition: values < pivot go left; values >= pivot go right.
+  3. Recursively sort both parts.
 Time:  O(n log n) avg, O(n²) worst
-Space: O(log n) avg (стек рекурсии)
+Space: O(log n) average (recursion stack)
 Stable: no
 In-place: yes
 =====================================================================
 """
-from typing import List
 
 
-def quick_sort(arr: List[int], lo: int = 0, hi: int = None) -> List[int]:
+def quick_sort(arr: list[int], lo: int = 0, hi: int = None) -> list[int]:
     if hi is None:
         hi = len(arr) - 1
 
@@ -27,7 +26,7 @@ def quick_sort(arr: List[int], lo: int = 0, hi: int = None) -> List[int]:
     return arr
 
 
-def partition(arr: List[int], lo: int, hi: int) -> int:
+def partition(arr: list[int], lo: int, hi: int) -> int:
     """Lomuto partition: arr[hi] — pivot."""
     pivot = arr[hi]
     i = lo - 1

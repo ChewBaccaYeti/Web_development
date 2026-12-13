@@ -1,14 +1,14 @@
 // =====================================================================
-// Topological Sort / Топологическая сортировка
+// Topological Sort
 // ---------------------------------------------------------------------
-// Только для DAG (ориентированный граф без циклов).
-// Результат: линейный порядок вершин, где для каждого ребра u→v
-//            u идёт раньше v.
-// Применение: порядок задач с зависимостями, build systems, scheduling.
+// Only for DAGs (directed acyclic graphs).
+// Result: a linear ordering of vertices where u comes before v
+//         for each edge u→v.
+// Applications: ordering dependent tasks, build systems, and scheduling.
 //
-// Два алгоритма:
-//   - Kahn (BFS по in-degree)   — также детектирует цикл
-//   - DFS + стек (post-order)
+// Two algorithms:
+//   - Kahn (BFS by in-degree) — also detects cycles
+//   - DFS + stack (post-order)
 //
 // Time:  O(V + E)
 // Space: O(V)
@@ -25,7 +25,7 @@ function topoKahn(graph) {
         }
     }
 
-    // Очередь из вершин без входящих рёбер
+    // Queue of vertices with no incoming edges.
     const queue = nodes.filter(n => inDegree.get(n) === 0);
     const order = [];
 
@@ -47,7 +47,7 @@ function topoKahn(graph) {
 // --- DFS post-order ---
 function topoDFS(graph) {
     const visited = new Set();
-    const inStack = new Set(); // для детекции цикла
+    const inStack = new Set(); // Used for cycle detection.
     const order = [];
 
     function dfs(u) {
@@ -66,7 +66,7 @@ function topoDFS(graph) {
         if (!visited.has(node)) dfs(node);
     }
 
-    return order.reverse(); // переворачиваем для топологического порядка
+    return order.reverse(); // Reverse to get topological order.
 }
 
 const graph = {

@@ -1,23 +1,23 @@
 // =====================================================================
-// Coin Change / Размен монет
+// Coin Change
 // ---------------------------------------------------------------------
-// Дано: номиналы монет coins, сумма amount.
-// Найти МИНИМАЛЬНОЕ число монет, дающих в сумме amount.
-// Считаем, что монет каждого номинала бесконечно много (unbounded).
+// Given coin denominations coins and a target amount.
+// Find the MINIMUM number of coins that sum to amount.
+// Assume an unlimited supply of each denomination (unbounded).
 //
-// dp[a] = мин. число монет для суммы a
-//   dp[a] = min(dp[a - c] + 1) для каждой монеты c, если a >= c
-//   dp[0] = 0, остальное = Infinity (недостижимо)
+// dp[a] = minimum number of coins for amount a
+//   dp[a] = min(dp[a - c] + 1) for each coin c, if a >= c
+//   dp[0] = 0; all other values = Infinity (unreachable)
 //
 // Time:  O(amount * len(coins))
 // Space: O(amount)
 //
-// Greedy НЕ работает для произвольных номиналов!
-// Пример: coins=[1,3,4], amount=6 → greedy даст 3 (4+1+1), оптимум 2 (3+3).
+// Greedy does NOT work for arbitrary denominations!
+// Example: coins=[1,3,4], amount=6 → greedy returns 3 (4+1+1), optimum is 2 (3+3).
 // =====================================================================
 
 function coinChange(coins, amount) {
-    // Заполняем недостижимым значением (amount + 1 точно > любого ответа)
+    // Initialize with an unreachable value (amount + 1 is larger than any valid answer).
     const dp = new Array(amount + 1).fill(amount + 1);
     dp[0] = 0;
 
@@ -32,12 +32,12 @@ function coinChange(coins, amount) {
     return dp[amount] > amount ? -1 : dp[amount];
 }
 
-// Вариация: сколько СПОСОБОВ набрать сумму (комбинаций)
+// Variation: count the number of combinations that make the amount.
 function coinChangeWays(coins, amount) {
     const dp = new Array(amount + 1).fill(0);
     dp[0] = 1;
 
-    // Порядок важен! Внешний цикл по монетам — считаем комбинации, не перестановки
+    // Order matters! The outer loop over coins counts combinations, not permutations.
     for (const c of coins) {
         for (let a = c; a <= amount; a++) {
             dp[a] += dp[a - c];

@@ -1,45 +1,44 @@
 // =====================================================================
-// Bubble Sort / Сортировка пузырьком
+// Bubble Sort
 // ---------------------------------------------------------------------
-// Идея: на каждом проходе сравниваем соседние элементы и меняем местами,
-//       если они в неправильном порядке. После i-го прохода i наибольших
-//       элементов "всплыли" в конец массива.
-// Time:  O(n²) worst / avg, O(n) best (уже отсортирован, с флагом swapped)
+// Idea: compare adjacent values on each pass and swap them when out of order.
+//       After pass i, the i largest values have "bubbled" to the array's end.
+// Time:  O(n²) worst/average, O(n) best (already sorted, with the swapped flag)
 // Space: O(1)
 // Stable: yes
 // In-place: yes
 // =====================================================================
 
 /**
- * @param {number[]} arr - входной массив
- * @returns {number[]} - тот же массив, отсортированный по возрастанию
+ * @param {number[]} arr - input array
+ * @returns {number[]} - the same array, sorted in ascending order
  */
 function bubbleSort(arr) {
     const n = arr.length;
 
-    // Внешний цикл: n-1 проходов достаточно
+    // Outer loop: n-1 passes are enough.
     for (let i = 0; i < n - 1; i++) {
-        // Флаг: если за проход не было обменов — массив уже отсортирован
+        // If a pass makes no swaps, the array is already sorted.
         let swapped = false;
 
-        // Внутренний цикл: до n-1-i, потому что последние i элементов
-        // уже на своих местах (после каждого прохода "всплывает" максимум)
+        // Stop at n-1-i because the last i values are already in place;
+        // each pass moves the largest remaining value to the end.
         for (let j = 0; j < n - 1 - i; j++) {
             if (arr[j] > arr[j + 1]) {
-                // Деструктуризация — идиоматичный JS swap (без temp переменной)
+                // Destructuring is an idiomatic JavaScript swap without a temporary variable.
                 [arr[j], arr[j + 1]] = [arr[j + 1], arr[j]];
                 swapped = true;
             }
         }
 
-        // Ранний выход: оптимизация для почти отсортированных данных
+        // Early exit for nearly sorted data.
         if (!swapped) break;
     }
 
     return arr;
 }
 
-// --- Пример ---
+// --- Example ---
 console.log(bubbleSort([5, 2, 9, 1, 5, 6])); // [1, 2, 5, 5, 6, 9]
 console.log(bubbleSort([])); // []
 console.log(bubbleSort([1])); // [1]

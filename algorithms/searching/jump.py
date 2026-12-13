@@ -1,17 +1,17 @@
 """
 =====================================================================
-Jump Search / Прыжковый поиск
+Jump Search
 ---------------------------------------------------------------------
 Time:  O(√n)
 Space: O(1)
-Условие: отсортированный массив
+Requirement: sorted array
 =====================================================================
 """
+
 import math
-from typing import List
 
 
-def jump_search(arr: List[int], target: int) -> int:
+def jump_search(arr: list[int], target: int) -> int:
     n = len(arr)
     if n == 0:
         return -1

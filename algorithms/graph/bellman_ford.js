@@ -1,15 +1,15 @@
 // =====================================================================
-// Bellman-Ford / Алгоритм Беллмана-Форда
+// Bellman-Ford
 // ---------------------------------------------------------------------
-// Кратчайшие пути от стартовой вершины. В отличие от Дейкстры —
-// РАБОТАЕТ С ОТРИЦАТЕЛЬНЫМИ ВЕСАМИ и обнаруживает отриц. циклы.
+// Find shortest paths from the start vertex. Unlike Dijkstra, it
+// SUPPORTS NEGATIVE WEIGHTS and detects negative cycles.
 //
-// Идея: V-1 раз релаксируем ВСЕ рёбра. На V-й итерации если что-то
-//       релаксировалось — есть отрицательный цикл.
+// Idea: relax ALL edges V-1 times. If any edge can be relaxed on the Vth
+//       iteration, the graph contains a negative cycle.
 // Time:  O(V·E)
 // Space: O(V)
 //
-// Ввод: список рёбер edges = [[u, v, weight], ...], список вершин nodes
+// Input: edge list edges = [[u, v, weight], ...] and vertex list nodes.
 // =====================================================================
 
 function bellmanFord(nodes, edges, start) {
@@ -18,7 +18,7 @@ function bellmanFord(nodes, edges, start) {
     for (const n of nodes) dist.set(n, Infinity);
     dist.set(start, 0);
 
-    // V-1 итерация релаксации
+    // Relax edges V-1 times.
     for (let i = 0; i < nodes.length - 1; i++) {
         let updated = false;
         for (const [u, v, w] of edges) {
@@ -28,10 +28,10 @@ function bellmanFord(nodes, edges, start) {
                 updated = true;
             }
         }
-        if (!updated) break; // early exit — пути стабилизировались
+        if (!updated) break; // Early exit: distances have stabilized.
     }
 
-    // V-я итерация: если что-то ещё релаксируется → отрицательный цикл
+    // Vth iteration: if any edge can still be relaxed, there is a negative cycle.
     for (const [u, v, w] of edges) {
         if (dist.get(u) + w < dist.get(v)) {
             throw new Error('Graph contains negative-weight cycle');

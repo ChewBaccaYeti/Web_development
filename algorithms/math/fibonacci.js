@@ -1,19 +1,19 @@
 // =====================================================================
-// Fibonacci / Числа Фибоначчи
+// Fibonacci
 // ---------------------------------------------------------------------
 // F(0) = 0, F(1) = 1, F(n) = F(n-1) + F(n-2)
 //
-// Показываем 4 реализации — это классический вопрос на собеседовании
-// именно для демонстрации понимания trade-offs (время/память/стек).
+// Four implementations demonstrate the trade-offs (time, memory, and stack)
+// behind this classic interview question.
 // =====================================================================
 
-// 1) Наивная рекурсия — O(2^n) время, O(n) стек. ПЛОХО, экспонента.
+// 1) Naive recursion — O(2^n) time, O(n) stack. Poor: exponential time.
 function fibNaive(n) {
     if (n < 2) return n;
     return fibNaive(n - 1) + fibNaive(n - 2);
 }
 
-// 2) Мемоизация (top-down DP) — O(n) время, O(n) память
+// 2) Memoization (top-down DP) — O(n) time, O(n) space.
 function fibMemo(n, memo = new Map()) {
     if (n < 2) return n;
     if (memo.has(n)) return memo.get(n);
@@ -23,8 +23,8 @@ function fibMemo(n, memo = new Map()) {
     return value;
 }
 
-// 3) Итеративная (bottom-up) — O(n) время, O(1) память
-//    Лучший практичный вариант
+// 3) Iterative (bottom-up) — O(n) time, O(1) space.
+//    Best practical option.
 function fibIterative(n) {
     if (n < 2) return n;
 
@@ -36,7 +36,7 @@ function fibIterative(n) {
     return curr;
 }
 
-// 4) Матричное возведение в степень — O(log n) (для очень больших n)
+// 4) Matrix exponentiation — O(log n), useful for very large n.
 //    [[F(n+1), F(n)], [F(n), F(n-1)]] = [[1,1],[1,0]]^n
 function fibMatrix(n) {
     if (n < 2) return n;

@@ -1,11 +1,12 @@
 """
 =====================================================================
-Queue / Очередь — FIFO
+Queue — FIFO
 ---------------------------------------------------------------------
-enqueue/dequeue — O(1) через collections.deque.
-list НЕ годится: pop(0) — O(n).
+enqueue/dequeue are O(1) with collections.deque.
+A list is NOT suitable: pop(0) is O(n).
 =====================================================================
 """
+
 from collections import deque
 
 
@@ -32,7 +33,7 @@ class Queue:
 
 
 class CircularQueue:
-    """Ring buffer фиксированного размера."""
+    """Fixed-size ring buffer."""
 
     def __init__(self, capacity: int):
         self.buffer = [None] * capacity
@@ -60,6 +61,8 @@ class CircularQueue:
 
 if __name__ == "__main__":
     q = Queue()
-    q.enqueue("a"); q.enqueue("b"); q.enqueue("c")
+    q.enqueue("a")
+    q.enqueue("b")
+    q.enqueue("c")
     print(q.dequeue())  # 'a'
-    print(q.peek())     # 'b'
+    print(q.peek())  # 'b'

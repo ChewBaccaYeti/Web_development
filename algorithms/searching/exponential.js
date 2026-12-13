@@ -1,13 +1,12 @@
 // =====================================================================
-// Exponential Search / Экспоненциальный поиск
+// Exponential Search
 // ---------------------------------------------------------------------
-// Идея:
-//   1. Удваиваем индекс (1, 2, 4, 8, ...) пока arr[i] < target
-//   2. Когда перешагнули — бинарный поиск в окне [i/2, min(i, n-1)]
+// Idea:
+//   1. Double the index (1, 2, 4, 8, ...) while arr[i] < target.
+//   2. Once past the target, binary search in [i/2, min(i, n-1)].
 // Time:  O(log n)
 // Space: O(1)
-// Условие: отсортированный массив. Особенно полезно для
-//          неограниченных/бесконечных списков (потоков).
+// Requirement: sorted array. Especially useful for unbounded or infinite lists (streams).
 // =====================================================================
 
 function binarySearch(arr, target, lo, hi) {
@@ -25,11 +24,11 @@ function exponentialSearch(arr, target) {
     if (n === 0) return -1;
     if (arr[0] === target) return 0;
 
-    // 1. Удваиваем границу, пока arr[i] < target
+    // 1. Double the boundary while arr[i] < target.
     let i = 1;
     while (i < n && arr[i] < target) i *= 2;
 
-    // 2. Бинарный поиск в окне [i/2 .. min(i, n-1)]
+    // 2. Binary search in the window [i/2 .. min(i, n-1)].
     return binarySearch(arr, target, Math.floor(i / 2), Math.min(i, n - 1));
 }
 

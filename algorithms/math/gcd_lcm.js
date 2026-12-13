@@ -1,11 +1,11 @@
 // =====================================================================
-// GCD (НОД) / LCM (НОК) — Euclidean algorithm
+// GCD / LCM — Euclidean algorithm
 // ---------------------------------------------------------------------
-// GCD(a, b) — greatest common divisor / наибольший общий делитель.
-// LCM(a, b) — least common multiple / наименьшее общее кратное.
+// GCD(a, b) — greatest common divisor.
+// LCM(a, b) — least common multiple.
 //
-// Теорема: GCD(a, b) = GCD(b, a % b);   GCD(a, 0) = a
-// Связь:   LCM(a, b) = |a * b| / GCD(a, b)
+// Identity: GCD(a, b) = GCD(b, a % b);   GCD(a, 0) = a
+// Relation: LCM(a, b) = |a * b| / GCD(a, b)
 //
 // Time:  O(log(min(a, b)))
 // Space: O(1) iterative
@@ -28,11 +28,11 @@ function gcdRecursive(a, b) {
 
 function lcm(a, b) {
     if (a === 0 || b === 0) return 0;
-    // Сначала делим — защита от переполнения
+    // Divide first to avoid overflow.
     return Math.abs(a / gcd(a, b)) * Math.abs(b);
 }
 
-// Extended Euclidean: находит x, y такие что a*x + b*y = gcd(a, b)
+// Extended Euclidean algorithm: find x and y such that a*x + b*y = gcd(a, b).
 function gcdExtended(a, b) {
     if (b === 0) return { gcd: a, x: 1, y: 0 };
     const { gcd: g, x: x1, y: y1 } = gcdExtended(b, a % b);

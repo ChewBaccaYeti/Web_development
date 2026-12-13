@@ -1,24 +1,24 @@
 // =====================================================================
-// Quick Sort / Быстрая сортировка
+// Quick Sort
 // ---------------------------------------------------------------------
-// Идея (divide & conquer):
-//   1. Выбираем опорный (pivot)
-//   2. Partition: элементы < pivot влево, >= вправо
-//   3. Рекурсивно сортируем обе части
-// Time:  O(n log n) avg, O(n²) worst (плохой pivot)
-// Space: O(log n) avg на стек рекурсии
+// Idea (divide and conquer):
+//   1. Choose a pivot.
+//   2. Partition: values < pivot go left; values >= pivot go right.
+//   3. Recursively sort both parts.
+// Time:  O(n log n) average, O(n²) worst (poor pivot)
+// Space: O(log n) average for the recursion stack
 // Stable: no
-// In-place: yes (Lomuto partition ниже)
-// Совет: выбирай pivot случайно или медиану из трёх, чтобы избежать O(n²)
-//        на отсортированных данных.
+// In-place: yes (Lomuto partition below).
+// Tip: choose a random pivot or the median of three to avoid O(n²)
+//      on sorted data.
 // =====================================================================
 
 function quickSort(arr, lo = 0, hi = arr.length - 1) {
     if (lo < hi) {
-        // p — финальная позиция pivot после partition
+        // p is the pivot's final position after partitioning.
         const p = partition(arr, lo, hi);
 
-        // Рекурсивно сортируем левую и правую части (без pivot)
+        // Recursively sort the left and right parts (excluding the pivot).
         quickSort(arr, lo, p - 1);
         quickSort(arr, p + 1, hi);
     }
@@ -27,11 +27,11 @@ function quickSort(arr, lo = 0, hi = arr.length - 1) {
 
 /**
  * Lomuto partition scheme.
- * Кладёт arr[hi] (pivot) на правильное место, возвращает его индекс.
+ * Place arr[hi] (the pivot) in the correct position and return its index.
  */
 function partition(arr, lo, hi) {
     const pivot = arr[hi];
-    let i = lo - 1; // граница "меньше pivot"
+    let i = lo - 1; // Boundary for values smaller than the pivot.
 
     for (let j = lo; j < hi; j++) {
         if (arr[j] <= pivot) {
@@ -40,7 +40,7 @@ function partition(arr, lo, hi) {
         }
     }
 
-    // Ставим pivot на свою позицию
+    // Place the pivot in its final position.
     [arr[i + 1], arr[hi]] = [arr[hi], arr[i + 1]];
     return i + 1;
 }

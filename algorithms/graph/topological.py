@@ -1,16 +1,16 @@
 """
 =====================================================================
-Topological Sort / Топологическая сортировка
+Topological Sort
 ---------------------------------------------------------------------
-DAG → линейный порядок (u раньше v для ребра u→v).
+DAG → linear ordering (u comes before v for edge u→v).
 Time: O(V + E)
 =====================================================================
 """
+
 from collections import deque
-from typing import Dict, List
 
 
-def topo_kahn(graph: Dict) -> List:
+def topo_kahn(graph: dict) -> list:
     nodes = list(graph.keys())
     in_degree = {n: 0 for n in nodes}
 
@@ -34,7 +34,7 @@ def topo_kahn(graph: Dict) -> List:
     return order
 
 
-def topo_dfs(graph: Dict) -> List:
+def topo_dfs(graph: dict) -> list:
     visited = set()
     in_stack = set()
     order = []

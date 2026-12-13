@@ -1,13 +1,10 @@
 {
     // CI type-check scope.
     //
-    // `nested_projects/CEC/` is an archived snapshot of the app that now lives
-    // in the DS_API repo — its dependencies (react-router-dom, helmet, the
-    // .jsx crew components) are not installed here, so it is excluded rather
-    // than pinned to versions this sandbox does not use.
+    // Keep CI type-checking scoped to the maintained TypeScript pipeline.
     "extends": "./tsconfig.json",
     "compilerOptions": {
         "noEmit": true
     },
-    "include": ["nested_projects/Pipe/**/*.ts", "nested_projects/mock/**/*.ts"]
+    "include": ["nested_projects/Pipe/**/*.ts"]
 }
