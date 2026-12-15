@@ -113,13 +113,11 @@ describe('Bubble Sort visualizer', () => {
         const context = runBubbleVisualizer(elements);
 
         expect(Array.from(context.parseBubbleValues('8, 3, -1'))).toEqual([
-            8,
-            3,
-            -1,
+            8, 3, -1,
         ]);
     });
 
-    test.each(['', '2,,5', 'Infinity', '1, nope']) (
+    test.each(['', '2,,5', 'Infinity', '1, nope'])(
         'rejects invalid input: %s',
         input => {
             const context = runBubbleVisualizer(makeBubbleElements());
@@ -135,13 +133,9 @@ describe('Bubble Sort visualizer', () => {
         elements.input.value = '2,,5';
 
         expect(context.loadBubbleValues()).toBe(false);
-        expect(Array.from(vm.runInNewContext('bubbleValues', context))).toEqual([
-            8,
-            3,
-            5,
-            1,
-            7,
-        ]);
+        expect(Array.from(vm.runInNewContext('bubbleValues', context))).toEqual(
+            [8, 3, 5, 1, 7],
+        );
         expect(elements.canvas.children[0]).toBe(originalBars);
     });
 });

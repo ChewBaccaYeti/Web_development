@@ -68,9 +68,7 @@ describe('Selection Sort visualizer', () => {
         const { context } = runSelectionVisualizer();
 
         expect(Array.from(context.parseSelectionValues('7, 2, -1'))).toEqual([
-            7,
-            2,
-            -1,
+            7, 2, -1,
         ]);
     });
 
@@ -94,13 +92,11 @@ describe('Selection Sort visualizer', () => {
 
         elements.passButton.listeners.click();
 
-        expect(elements.status.textContent).toMatch(/Complete performSelectionSortPass/);
-        expect(Array.from(vm.runInNewContext('selectionValues', context))).toEqual([
-            64,
-            25,
-            12,
-            22,
-            11,
-        ]);
+        expect(elements.status.textContent).toMatch(
+            /Complete performSelectionSortPass/,
+        );
+        expect(
+            Array.from(vm.runInNewContext('selectionValues', context)),
+        ).toEqual([64, 25, 12, 22, 11]);
     });
 });

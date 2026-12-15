@@ -14,11 +14,7 @@
             "ram": 36,
             "storage": 1024
         },
-        "tags": [
-            "laptop",
-            "premium",
-            "work"
-        ],
+        "tags": ["laptop", "premium", "work"],
         "reviews": [
             {
                 "user": "Alex",
@@ -47,10 +43,7 @@
             "ram": 12,
             "storage": 256
         },
-        "tags": [
-            "smartphone",
-            "android"
-        ],
+        "tags": ["smartphone", "android"],
         "reviews": []
     },
     {
@@ -64,10 +57,7 @@
             "country": "Japan"
         },
         "specifications": null,
-        "tags": [
-            "headphones",
-            "wireless"
-        ],
+        "tags": ["headphones", "wireless"],
         "reviews": [
             {
                 "user": "Mike",
@@ -88,10 +78,7 @@
             "website": "logitech.com"
         },
         "specifications": {
-            "connection": [
-                "Bluetooth",
-                "USB"
-            ],
+            "connection": ["Bluetooth", "USB"],
             "battery": "70 days",
             "dpi": 8000
         },
@@ -117,10 +104,7 @@
             "refreshRate": 60,
             "size": 27
         },
-        "tags": [
-            "monitor",
-            "4k"
-        ],
+        "tags": ["monitor", "4k"],
         "reviews": null,
         "relatedProducts": [
             {
@@ -148,10 +132,7 @@
             "layout": "TKL",
             "wireless": true
         },
-        "tags": [
-            "keyboard",
-            "mechanical"
-        ],
+        "tags": ["keyboard", "mechanical"],
         "reviews": [
             {
                 "user": "David",
@@ -180,10 +161,7 @@
                 "technology": "Liquid Retina"
             }
         },
-        "tags": [
-            "tablet",
-            "ios"
-        ],
+        "tags": ["tablet", "ios"],
         "reviews": [],
         "accessories": []
     },
@@ -206,10 +184,7 @@
                 "refreshRate": 240
             }
         },
-        "tags": [
-            "gaming",
-            "laptop"
-        ],
+        "tags": ["gaming", "laptop"],
         "reviews": null,
         "shipping": {
             "available": false,
@@ -230,10 +205,7 @@
             "waterproof": true,
             "batteryHours": 12
         },
-        "tags": [
-            "speaker",
-            "bluetooth"
-        ],
+        "tags": ["speaker", "bluetooth"],
         "reviews": [
             {
                 "user": "Anna",
@@ -241,11 +213,7 @@
                 "comment": "Good sound"
             }
         ],
-        "colors": [
-            "Black",
-            "Blue",
-            "Red"
-        ]
+        "colors": ["Black", "Blue", "Red"]
     },
     {
         "id": 10,
@@ -266,10 +234,7 @@
                 "unit": "MB/s"
             }
         },
-        "tags": [
-            "ssd",
-            "portable"
-        ],
+        "tags": ["ssd", "portable"],
         "reviews": [],
         "stock": {
             "warehouse": "Sofia",
@@ -289,15 +254,9 @@
         "specifications": {
             "sensor": "Full Frame",
             "resolution": 24.2,
-            "video": [
-                "4K",
-                "Full HD"
-            ]
+            "video": ["4K", "Full HD"]
         },
-        "tags": [
-            "camera",
-            "photography"
-        ],
+        "tags": ["camera", "photography"],
         "reviews": [
             {
                 "user": "Peter",
@@ -306,11 +265,7 @@
             }
         ],
         "bundle": {
-            "included": [
-                "Body",
-                "Battery",
-                "Charger"
-            ],
+            "included": ["Body", "Battery", "Charger"],
             "extra": null
         }
     },
@@ -329,16 +284,9 @@
             "weight": 59,
             "connection": "Wired"
         },
-        "tags": [
-            "mouse",
-            "gaming"
-        ],
+        "tags": ["mouse", "gaming"],
         "reviews": [],
-        "compatibleDevices": [
-            "Windows",
-            "MacOS",
-            "Linux"
-        ]
+        "compatibleDevices": ["Windows", "MacOS", "Linux"]
     },
     {
         "id": 13,
@@ -358,10 +306,7 @@
             },
             "refreshRate": 144
         },
-        "tags": [
-            "television",
-            "oled"
-        ],
+        "tags": ["television", "oled"],
         "reviews": null,
         "delivery": {}
     },
@@ -380,10 +325,7 @@
             "threads": 32,
             "socket": "AM5"
         },
-        "tags": [
-            "cpu",
-            "processor"
-        ],
+        "tags": ["cpu", "processor"],
         "reviews": [
             {
                 "user": "Robert",
@@ -395,10 +337,7 @@
             }
         ],
         "compatibility": {
-            "motherboards": [
-                "X670",
-                "B650"
-            ],
+            "motherboards": ["X670", "B650"],
             "biosUpdateRequired": false
         }
     },
@@ -417,10 +356,7 @@
             "memoryType": "GDDR6X",
             "architecture": "Ada Lovelace"
         },
-        "tags": [
-            "gpu",
-            "gaming"
-        ],
+        "tags": ["gpu", "gaming"],
         "reviews": [],
         "performance": {
             "benchmarks": [
