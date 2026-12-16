@@ -47,11 +47,11 @@ def dicts():
 
     travel_log = {
         "France": {
-            "cities_visited": ["Paris", "Lille", "Dijon"], 
+            "cities_visited": ["Paris", "Lille", "Dijon"],
             "total_visits": 7,
         },
         "Germany": {
-            "cities_visited": ["Berlin", "Munich", "Stuttgart"], 
+            "cities_visited": ["Berlin", "Munich", "Stuttgart"],
             "total_visits": 5,
         },
         "Ukraine": {
@@ -59,19 +59,25 @@ def dicts():
             "total_visits": 12,
         },
     }
-    
+
     rows = []
 
     for country, details in travel_log.items():
-        rows.append([
-            country,
-            ", ".join(details["cities_visited"]),
-            details["total_visits"],
-        ])
+        rows.append(
+            [
+                country,
+                ", ".join(details["cities_visited"]),
+                details["total_visits"],
+            ]
+        )
 
-    print(travel_log["France"]["cities_visited"][1]) # Lille
-    print(travel_log["Germany"]["cities_visited"][2]) # Stuttgart
-    print(tabulate(rows, headers=["Country", "Cities visited", "Total visits"], tablefmt="grid"))
+    print(travel_log["France"]["cities_visited"][1])  # Lille
+    print(travel_log["Germany"]["cities_visited"][2])  # Stuttgart
+    print(
+        tabulate(
+            rows, headers=["Country", "Cities visited", "Total visits"], tablefmt="grid"
+        )
+    )
 
     print("\n======")
 
