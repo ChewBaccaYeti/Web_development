@@ -13,3 +13,4 @@ scipy
 speedtest-cli
 wifi-qrcode-generator
 PyQt5
+tabulate
